@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_facts",
+  "info": {
+    "displayName": "Fact",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "required": true
+    },
+    "confirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "note": {
+      "type": "text"
+    }
+  }
+}

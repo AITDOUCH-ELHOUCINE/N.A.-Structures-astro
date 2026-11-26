@@ -1,0 +1,38 @@
+---
+type Props = { text: string };
+const { text } = Astro.props;
+---
+
+<section class="answer" aria-label="Summary" data-reveal>
+  <div class="wrap">
+    <p>{text}</p>
+  </div>
+</section>
+
+<style>
+  .answer {
+    padding: 0 0 64px;
+    background: var(--slate);
+  }
+
+  .answer p {
+    margin: 0;
+    max-width: 760px;
+    padding: 0 0 0 20px;
+    border-left: 3px solid var(--green);
+    color: rgba(255, 255, 255, 0.78);
+    font: 400 17px / 30px var(--font-sans);
+  }
+
+  @media (max-width: 720px) {
+    .answer {
+      padding-bottom: 40px;
+    }
+
+    .answer p {
+      font-size: 16px;
+      line-height: 28px;
+      padding-left: 16px;
+    }
+  }
+</style>

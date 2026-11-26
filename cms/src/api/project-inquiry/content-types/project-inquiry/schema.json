@@ -1,0 +1,83 @@
+{
+  "kind": "collectionType",
+  "collectionName": "project_inquiries",
+  "info": {
+    "singularName": "project-inquiry",
+    "pluralName": "project-inquiries",
+    "displayName": "Project Inquiry",
+    "description": "Start a Project form submissions"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "role": {
+      "type": "enumeration",
+      "enum": [
+        "architect",
+        "general_contractor",
+        "owners_representative",
+        "other"
+      ],
+      "required": true
+    },
+    "region": {
+      "type": "enumeration",
+      "enum": [
+        "american_east",
+        "mountain_west",
+        "southwest_west",
+        "other"
+      ],
+      "required": true
+    },
+    "scale": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "string"
+    },
+    "projectType": {
+      "type": "text"
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "firm": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "drawingsUrl": {
+      "type": "string"
+    },
+    "submissionId": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "new",
+        "reviewed",
+        "replied",
+        "won",
+        "lost"
+      ],
+      "default": "new"
+    },
+    "assignedTo": {
+      "type": "string"
+    },
+    "receivedAt": {
+      "type": "datetime"
+    },
+    "source": {
+      "type": "string"
+    }
+  }
+}

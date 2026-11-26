@@ -1,0 +1,179 @@
+---
+import { img } from "../../lib/media";
+import type { Cta } from "../../content/types";
+
+type Props = {
+  id: string;
+  heading: string;
+  body?: string;
+  primaryCta: Cta;
+  secondaryCta?: Cta;
+  band?: "dark" | "light";
+  image?: string;
+};
+
+const {
+  id,
+  heading,
+  body,
+  primaryCta,
+  secondaryCta,
+  band = "dark",
+  image,
+} = Astro.props;
+const hasImage = Boolean(image);
+---
+
+<section
+  class:list={[
+    "cta-band",
+    `cta-band--${band}`,
+    { "cta-band--media": hasImage },
+  ]}
+  id={id}
+>
+  {
+    hasImage && (
+      <div class="cta-band__media" aria-hidden="true">
+        <img decoding="async" {...img(image)} alt="" loading="lazy" />
+        <div class="cta-band__veil" />
+      </div>
+    )
+  }
+  <div class="wrap cta-band__content" data-reveal>
+    <h2 class="display-2">{heading}</h2>
+    {body && <p class="body">{body}</p>}
+    <div class="actions">
+      <a class="nas-btn nas-btn--primary" href={primaryCta.href}
+        >{primaryCta.label}</a
+      >
+      {
+        secondaryCta && (
+          <a
+            class:list={[
+              "nas-btn",
+              hasImage || band === "dark" ? "nas-btn--ghost cta-ghost" : "nas-btn--ghost",
+            ]}
+            href={secondaryCta.href}
+          >
+            {secondaryCta.label}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    padding: 96px 0;
+    overflow: hidden;
+  }
+
+  .cta-band--dark {
+    background: var(--slate);
+    color: #fff;
+  }
+
+  .cta-band--light {
+    background: var(--tint);
+    color: var(--ink-body);
+  }
+
+  .cta-band--media {
+    min-height: 56vh;
+    display: grid;
+    align-items: center;
+    color: #fff;
+  }
+
+  .cta-band--light .display-2 {
+    color: var(--ink-body);
+  }
+
+  .cta-band--media .display-2 {
+    color: #fff;
+  }
+
+  .cta-band__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .cta-band__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cta-band__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(15, 17, 14, 0.88) 0%,
+      rgba(15, 17, 14, 0.55) 60%,
+      rgba(15, 17, 14, 0.35) 100%
+    );
+  }
+
+  .cta-band__content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+
+  .body {
+    margin: -8px 0 28px;
+    max-width: 560px;
+    color: var(--ink-muted);
+    font: 400 17px / 30px var(--font-sans);
+  }
+
+  .cta-band--light .body {
+    color: #565a53;
+  }
+
+  .cta-band--media .body {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .cta-ghost {
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #fff;
+  }
+
+  .cta-band--light :global(.nas-btn--ghost) {
+    color: var(--ink-body);
+    border-color: var(--ink-body);
+  }
+
+  @media (max-width: 720px) {
+    .cta-band {
+      padding: 72px 0;
+    }
+
+    .cta-band--media {
+      min-height: 52vh;
+    }
+
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 320px;
+    }
+
+    .actions :global(.nas-btn) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,82 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Page",
+    "description": "Marketing page. Matched to Astro routes by `path`. Cannot be published while reviewStatus is needs_review or a [CONFIRM]/[NEED]/[TO SOURCE] marker remains."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "path": {
+      "type": "string",
+      "required": true
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "layer": {
+      "type": "enumeration",
+      "enum": [
+        "global",
+        "segment",
+        "market",
+        "product",
+        "project"
+      ],
+      "default": "global"
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.hero",
+      "required": true
+    },
+    "answer": {
+      "type": "text"
+    },
+    "lastReviewed": {
+      "type": "date"
+    },
+    "reviewStatus": {
+      "type": "enumeration",
+      "enum": [
+        "ready",
+        "needs_review"
+      ],
+      "default": "ready"
+    },
+    "reviewNote": {
+      "type": "text"
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.text",
+        "sections.cards",
+        "sections.steps",
+        "sections.links",
+        "sections.faq",
+        "sections.cta"
+      ]
+    }
+  }
+}

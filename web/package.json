@@ -1,0 +1,33 @@
+{
+  "name": "web",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run validate && npm run test:inquiry && npm run test:map && npm run test:health && astro build && node scripts/prune-media.mjs && node scripts/check-budgets.mjs",
+    "validate": "node scripts/validate-content.ts",
+    "validate:strict": "node scripts/validate-content.ts --strict",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test:inquiry": "node --test scripts/test-inquiry.ts",
+    "test:map": "node --test scripts/test-strapi-map.ts",
+    "media": "node scripts/optimize-media.mjs",
+    "a11y": "node scripts/a11y.mjs",
+    "budgets": "node scripts/check-budgets.mjs",
+    "test:health": "node --test scripts/test-health.ts",
+    "synthetic": "node scripts/synthetic.mjs",
+    "i18n": "node scripts/i18n.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.5",
+    "astro": "^5.16.6",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "playwright-core": "^1.65.1"
+  }
+}

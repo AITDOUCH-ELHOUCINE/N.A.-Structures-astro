@@ -1,0 +1,176 @@
+---
+import { img } from "../../lib/media";
+import type { HeroContent } from "../../content/types";
+
+type Props = { content: HeroContent };
+const { content } = Astro.props;
+const id = content.id ?? "hero";
+const hasMedia = Boolean(content.image);
+---
+
+<section class:list={["page-hero", { "page-hero--media": hasMedia }]} id={id}>
+  {
+    hasMedia && (
+      <div class="page-hero__media" aria-hidden="true">
+        <img fetchpriority="high" {...img(content.image)} alt={content.imageAlt ?? ""} />
+        <div class="page-hero__veil" />
+      </div>
+    )
+  }
+  <div class="wrap page-hero__content">
+    {content.kicker && <p class="eyebrow page-hero__kicker">{content.kicker}</p>}
+    <h1 class="page-hero__title" set:html={content.headline} />
+    <p class="page-hero__lead">{content.subhead}</p>
+    {
+      (content.primaryCta || content.secondaryCta) && (
+        <div class="page-hero__actions">
+          {content.primaryCta && (
+            <a class="nas-btn nas-btn--primary" href={content.primaryCta.href}>
+              {content.primaryCta.label}
+            </a>
+          )}
+          {content.secondaryCta && (
+            <a
+              class:list={[
+                "nas-btn",
+                hasMedia ? "nas-btn--ghost page-hero__ghost" : "nas-btn--ghost",
+              ]}
+              href={content.secondaryCta.href}
+            >
+              {content.secondaryCta.label}
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    padding: calc(var(--nav-height) + 40px) 0 80px;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .page-hero--media {
+    min-height: min(72vh, 720px);
+    display: grid;
+    align-items: center;
+    padding-bottom: 72px;
+  }
+
+  .page-hero:not(.page-hero--media) {
+    background: var(--slate);
+  }
+
+  .page-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .page-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.04);
+  }
+
+  .page-hero__veil {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse 85% 75% at 28% 48%,
+        rgba(15, 17, 14, 0.35) 0%,
+        rgba(15, 17, 14, 0.78) 68%,
+        rgba(15, 17, 14, 0.94) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(15, 17, 14, 0.62) 0%,
+        rgba(15, 17, 14, 0.32) 42%,
+        rgba(15, 17, 14, 0.82) 100%
+      );
+  }
+
+  .page-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    width: 100%;
+  }
+
+  .page-hero__kicker {
+    margin-bottom: 18px;
+  }
+
+  .page-hero__title {
+    margin: 0;
+    font: 400 clamp(34px, 5.6vw, 68px) / 1.06 var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .page-hero__title :global(em) {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--green);
+  }
+
+  .page-hero__lead {
+    margin: 20px 0 0;
+    max-width: 42ch;
+    font: 400 17px / 1.65 var(--font-sans);
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .page-hero__ghost {
+    background: rgba(15, 17, 14, 0.28);
+    backdrop-filter: blur(8px);
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #fff;
+  }
+
+  .page-hero__ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  @media (max-width: 720px) {
+    .page-hero {
+      padding-top: calc(var(--nav-height) + 20px);
+      padding-bottom: 56px;
+    }
+
+    .page-hero--media {
+      min-height: min(68vh, 640px);
+      padding-bottom: 56px;
+    }
+
+    .page-hero__lead {
+      max-width: none;
+      font-size: 16px;
+    }
+
+    .page-hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 320px;
+    }
+
+    .page-hero__actions :global(.nas-btn) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

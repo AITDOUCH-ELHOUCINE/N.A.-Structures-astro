@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageSections from "../components/PageSections.astro";
+import { forWhomPage } from "../content/resolved";
+---
+
+<BaseLayout title={forWhomPage.meta.title} description={forWhomPage.meta.description}>
+  <PageSections content={forWhomPage} />
+</BaseLayout>

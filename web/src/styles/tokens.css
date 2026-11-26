@@ -1,0 +1,165 @@
+:root {
+  --slate: #0f110e;
+  --green: #94c953;
+  --grey: #d9d9d9;
+  --white: #ffffff;
+  --tint: #eaf4dd;
+  --ink-body: #333333;
+  --card-dark: #292929ab;
+  --overlay-nav: #000000a1;
+  --on-accent: #0f110e;
+
+  --surface: var(--slate);
+  --surface-raised: #1f211f;
+  --ink: var(--white);
+  --ink-muted: #9fa39b;
+  --accent-text: var(--green);
+  --border: #ffffff33;
+  --focus-ring: var(--green);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --container-max: 1280px;
+  /* Design system measures 130px on the live site. The rebuild intentionally uses 96px
+     (80px on mobile); change here, not per component. */
+  --nav-height: 96px;
+
+  --radius-card: 16px;
+  --radius-button: 24px;
+  --radius-input: 8px;
+  --radius-circle: 50%;
+
+  --font-sans: "Plus Jakarta Sans", Arial, sans-serif;
+  --font-display: "New York", "Newsreader", Georgia, serif;
+}
+
+/* Light bands: mirrors [data-theme="light"] in NA-Structures-Design-System.html */
+[data-theme="light"] {
+  --surface: var(--white);
+  --surface-raised: var(--tint);
+  --ink: var(--ink-body);
+  --ink-muted: #565a53;
+  --accent-text: #3f6b12;
+  --border: #dddddd;
+  --focus-ring: var(--slate);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 16px/28px var(--font-sans);
+}
+
+a {
+  color: var(--accent-text);
+}
+
+img {
+  max-width: 100%;
+  height: auto; /* width/height attributes reserve space; CSS classes still win */
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+}
+
+.eyebrow {
+  font: 600 13px/20px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 var(--space-2);
+}
+
+.display-1 {
+  font: 400 64px/70px var(--font-display);
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.display-2 {
+  font: 400 clamp(28px, 3.6vw, 44px) / 1.12 var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-6);
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 640px;
+  color: var(--ink-muted);
+  margin: var(--space-4) 0 0;
+}
+
+.nas-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font: 600 14px/20px var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nas-btn--primary {
+  background: var(--green);
+  color: var(--on-accent);
+}
+
+.nas-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .display-1 {
+    font-size: 40px;
+    line-height: 46px;
+  }
+
+  :root {
+    --nav-height: 80px;
+  }
+}
+
+@media (max-width: 560px) {
+  .nas-btn {
+    padding: 13px 20px;
+  }
+}

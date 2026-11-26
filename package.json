@@ -1,0 +1,16 @@
+{
+  "name": "na-structures",
+  "private": true,
+  "version": "0.1.0",
+  "description": "N.A. Structures marketing site — Astro frontend + Strapi CMS",
+  "scripts": {
+    "dev": "npm run dev --prefix web",
+    "dev:web": "npm run dev --prefix web",
+    "dev:cms": "npm run develop --prefix cms",
+    "build": "npm run build --prefix web",
+    "build:cms": "npm run build --prefix cms"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

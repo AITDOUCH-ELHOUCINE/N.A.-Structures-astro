@@ -1,0 +1,213 @@
+---
+import { img } from "../../lib/media";
+import type { Cta } from "../../content/types";
+
+type Props = {
+  id: string;
+  heading: string;
+  intro?: string;
+  items: { title: string; body: string; href: string; image?: string }[];
+  band?: "dark" | "light";
+  cta?: Cta;
+};
+
+const { id, heading, intro, items, band = "dark", cta } = Astro.props;
+const hasImages = items.some((item) => item.image);
+---
+
+<section class:list={["band", `band--${band}`]} id={id}>
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2 class="display-2">{heading}</h2>
+      {intro && <p class="intro">{intro}</p>}
+    </div>
+    {
+      hasImages ? (
+        <div class="media-grid">
+          {items.map((item) => (
+            <a class="media-card" href={item.href} data-reveal>
+              <div class="media-card__frame">
+                {item.image && <img decoding="async" {...img(item.image)} alt="" loading="lazy" />}
+                <span class="media-card__label">{item.title}</span>
+              </div>
+              <p>{item.body}</p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <ul class="list">
+          {items.map((item) => (
+            <li data-reveal>
+              <a href={item.href}>
+                <strong>{item.title}</strong>
+                <span>{item.body}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      cta && (
+        <p class="cta" data-reveal>
+          <a class="nas-btn nas-btn--primary" href={cta.href}>
+            {cta.label}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .band {
+    padding: 96px 0;
+  }
+
+  .band--dark {
+    background: var(--slate);
+    color: #fff;
+  }
+
+  .band--light {
+    background: #fff;
+    color: var(--ink-body);
+  }
+
+  .band--light .display-2 {
+    color: var(--ink-body);
+  }
+
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .intro {
+    margin: -8px 0 0;
+    max-width: 640px;
+    color: var(--ink-muted);
+  }
+
+  .band--light .intro {
+    color: #565a53;
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .band--light .list {
+    border-color: #dddddd;
+  }
+
+  .list li a {
+    display: grid;
+    gap: 6px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: padding-left 0.3s ease;
+  }
+
+  .band--light .list li a {
+    border-color: #dddddd;
+  }
+
+  .list strong {
+    font: 600 20px / 28px var(--font-sans);
+    transition: color 0.25s ease;
+  }
+
+  .list span {
+    font: 400 15px / 26px var(--font-sans);
+    color: var(--ink-muted);
+  }
+
+  .band--light .list span {
+    color: #565a53;
+  }
+
+  .list a:hover {
+    padding-left: 10px;
+  }
+
+  .list a:hover strong {
+    color: var(--green);
+  }
+
+  .band--light .list a:hover strong {
+    color: #3f6b12;
+  }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .media-card {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .media-card__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    aspect-ratio: 4 / 3;
+    background: #111;
+    margin-bottom: 14px;
+  }
+
+  .media-card__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .media-card__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(15, 17, 14, 0.72));
+  }
+
+  .media-card__label {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    z-index: 1;
+    font: 600 16px / 1 var(--font-sans);
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+  }
+
+  .media-card p {
+    margin: 0;
+    font: 400 15px / 26px var(--font-sans);
+    color: var(--ink-muted);
+  }
+
+  .band--light .media-card p {
+    color: #565a53;
+  }
+
+  .media-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .cta {
+    margin: 36px 0 0;
+  }
+
+  @media (max-width: 720px) {
+    .media-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

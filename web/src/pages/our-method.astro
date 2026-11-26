@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageSections from "../components/PageSections.astro";
+import { ourMethodPage } from "../content/resolved";
+---
+
+<BaseLayout title={ourMethodPage.meta.title} description={ourMethodPage.meta.description}>
+  <PageSections content={ourMethodPage} />
+</BaseLayout>

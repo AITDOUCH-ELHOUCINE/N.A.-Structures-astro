@@ -1,0 +1,123 @@
+---
+import { img } from "../../lib/media";
+import type { Cta } from "../../content/types";
+
+type Props = {
+  id: string;
+  heading: string;
+  body: string;
+  band?: "dark" | "light";
+  cta?: Cta;
+  image?: string;
+  imageAlt?: string;
+};
+
+const { id, heading, body, band = "dark", cta, image, imageAlt } = Astro.props;
+const hasImage = Boolean(image);
+---
+
+<section class:list={["band", `band--${band}`, { "band--split": hasImage }]} id={id}>
+  <div class:list={["wrap", { split: hasImage }]}>
+    <div class="copy" data-reveal>
+      <h2 class="display-2">{heading}</h2>
+      <p class="body">{body}</p>
+      {
+        cta && (
+          <p class="cta">
+            <a
+              class:list={[
+                "nas-btn",
+                band === "light" ? "nas-btn--primary" : "nas-btn--ghost",
+              ]}
+              href={cta.href}
+            >
+              {cta.label}
+            </a>
+          </p>
+        )
+      }
+    </div>
+    {
+      hasImage && (
+        <div class="visual" data-reveal>
+          <div class="frame">
+            <img decoding="async" {...img(image)} alt={imageAlt ?? ""} loading="lazy" />
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .band {
+    padding: 96px 0;
+  }
+
+  .band--dark {
+    background: var(--slate);
+    color: #fff;
+  }
+
+  .band--light {
+    background: #fff;
+    color: var(--ink-body);
+  }
+
+  .band--light .display-2 {
+    color: var(--ink-body);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .body {
+    margin: 0;
+    max-width: 720px;
+    font: 400 17px / 30px var(--font-sans);
+    opacity: 0.88;
+  }
+
+  .band--light .body {
+    color: #565a53;
+    opacity: 1;
+  }
+
+  .cta {
+    margin: 28px 0 0;
+  }
+
+  .band--light :global(.nas-btn--ghost) {
+    color: var(--ink-body);
+    border-color: var(--ink-body);
+  }
+
+  .frame {
+    overflow: hidden;
+    border-radius: 18px;
+    aspect-ratio: 4 / 5;
+    background: #111;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
+  }
+
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .frame {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

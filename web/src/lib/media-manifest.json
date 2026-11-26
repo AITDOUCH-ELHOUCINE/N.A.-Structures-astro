@@ -1,0 +1,207 @@
+{
+  "images": {
+    "/media/images/FreemanColorado1-p-1600.jpeg": {
+      "src": "/media/images/FreemanColorado1-p-1600.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "/media/images/Green-Project-Mulmur-Ontario-ext-p-1600.jpeg": {
+      "src": "/media/images/Green-Project-Mulmur-Ontario-ext-p-1600.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "/media/images/LakeHuronMI_0560-p-1600.jpg": {
+      "src": "/media/images/LakeHuronMI_0560-p-1600.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "/media/images/MountainVillage_1.jpeg": {
+      "src": "/media/images/MountainVillage_1.webp",
+      "width": 1920,
+      "height": 1440
+    },
+    "/media/images/Quebec-Conference-Centre--p-1600.jpeg": {
+      "src": "/media/images/Quebec-Conference-Centre--p-1600.webp",
+      "width": 1600,
+      "height": 1143
+    },
+    "/media/images/Solid-CAD.png": {
+      "src": "/media/images/Solid-CAD.webp",
+      "width": 366,
+      "height": 80
+    },
+    "/media/images/Trimble_Blanc_Logo-p-500.png": {
+      "src": "/media/images/Trimble_Blanc_Logo-p-500.webp",
+      "width": 500,
+      "height": 113
+    },
+    "/media/images/about-1.jpg": {
+      "src": "/media/images/about-1.webp",
+      "width": 331,
+      "height": 200
+    },
+    "/media/images/about-2.jpg": {
+      "src": "/media/images/about-2.webp",
+      "width": 354,
+      "height": 233
+    },
+    "/media/images/about-3.jpg": {
+      "src": "/media/images/about-3.webp",
+      "width": 334,
+      "height": 217
+    },
+    "/media/images/about-4.jpg": {
+      "src": "/media/images/about-4.webp",
+      "width": 367,
+      "height": 237
+    },
+    "/media/images/advantech.png": {
+      "src": "/media/images/advantech.webp",
+      "width": 307,
+      "height": 80
+    },
+    "/media/images/autocad.png": {
+      "src": "/media/images/autocad.webp",
+      "width": 228,
+      "height": 182
+    },
+    "/media/images/building.png": {
+      "src": "/media/images/building.webp",
+      "width": 153,
+      "height": 112
+    },
+    "/media/images/cad-work.png": {
+      "src": "/media/images/cad-work.webp",
+      "width": 266,
+      "height": 104
+    },
+    "/media/images/cansel.png": {
+      "src": "/media/images/cansel.webp",
+      "width": 241,
+      "height": 56
+    },
+    "/media/images/floor_hero-p-1600.jpeg": {
+      "src": "/media/images/floor_hero-p-1600.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "/media/images/home-hero-temp.jpg": {
+      "src": "/media/images/home-hero-temp.webp",
+      "width": 1680,
+      "height": 1000
+    },
+    "/media/images/huber.png": {
+      "src": "/media/images/huber.webp",
+      "width": 375,
+      "height": 108
+    },
+    "/media/images/michigan-v1.png": {
+      "src": "/media/images/michigan-v1.webp",
+      "width": 1920,
+      "height": 2172
+    },
+    "/media/images/palm-springs-v2-p-1080.jpg": {
+      "src": "/media/images/palm-springs-v2-p-1080.webp",
+      "width": 1080,
+      "height": 720
+    },
+    "/media/images/revit.png": {
+      "src": "/media/images/revit.webp",
+      "width": 226,
+      "height": 190
+    },
+    "/media/images/roof2024-p-1080.jpeg": {
+      "src": "/media/images/roof2024-p-1080.webp",
+      "width": 1080,
+      "height": 756
+    },
+    "/media/images/simpson.png": {
+      "src": "/media/images/simpson.webp",
+      "width": 155,
+      "height": 96
+    },
+    "/media/images/steel-and-lumber-p-1600.jpeg": {
+      "src": "/media/images/steel-and-lumber-p-1600.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "/media/images/tekla.png": {
+      "src": "/media/images/tekla.webp",
+      "width": 361,
+      "height": 48
+    },
+    "/media/images/wall2024-p-1600.jpeg": {
+      "src": "/media/images/wall2024-p-1600.webp",
+      "width": 1600,
+      "height": 2057
+    },
+    "/media/images/weyer.png": {
+      "src": "/media/images/weyer.webp",
+      "width": 421,
+      "height": 80
+    },
+    "/media/partners/Solid-CAD.png": {
+      "src": "/media/partners/Solid-CAD.webp",
+      "width": 366,
+      "height": 80
+    },
+    "/media/partners/Trimble_Blanc_Logo-p-500.png": {
+      "src": "/media/partners/Trimble_Blanc_Logo-p-500.webp",
+      "width": 500,
+      "height": 113
+    },
+    "/media/partners/advantech.png": {
+      "src": "/media/partners/advantech.webp",
+      "width": 307,
+      "height": 80
+    },
+    "/media/partners/autocad.png": {
+      "src": "/media/partners/autocad.webp",
+      "width": 228,
+      "height": 182
+    },
+    "/media/partners/building.png": {
+      "src": "/media/partners/building.webp",
+      "width": 153,
+      "height": 112
+    },
+    "/media/partners/cad-work.png": {
+      "src": "/media/partners/cad-work.webp",
+      "width": 266,
+      "height": 104
+    },
+    "/media/partners/cansel.png": {
+      "src": "/media/partners/cansel.webp",
+      "width": 241,
+      "height": 56
+    },
+    "/media/partners/huber.png": {
+      "src": "/media/partners/huber.webp",
+      "width": 375,
+      "height": 108
+    },
+    "/media/partners/revit.png": {
+      "src": "/media/partners/revit.webp",
+      "width": 226,
+      "height": 190
+    },
+    "/media/partners/simpson.png": {
+      "src": "/media/partners/simpson.webp",
+      "width": 155,
+      "height": 96
+    },
+    "/media/partners/tekla.png": {
+      "src": "/media/partners/tekla.webp",
+      "width": 361,
+      "height": 48
+    },
+    "/media/partners/weyer.png": {
+      "src": "/media/partners/weyer.webp",
+      "width": 421,
+      "height": 80
+    }
+  },
+  "videos": {
+    "/media/videos/hero-alt.mp4": "/media/videos/hero-alt.web.mp4"
+  }
+}

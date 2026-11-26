@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageSections from "../components/PageSections.astro";
+import { aboutPage } from "../content/resolved";
+---
+
+<BaseLayout title={aboutPage.meta.title} description={aboutPage.meta.description}>
+  <PageSections content={aboutPage} />
+</BaseLayout>

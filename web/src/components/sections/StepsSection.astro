@@ -1,0 +1,157 @@
+---
+import type { Cta, StepItem } from "../../content/types";
+
+type Props = {
+  id: string;
+  heading: string;
+  intro?: string;
+  items: StepItem[];
+  band?: "dark" | "light";
+  cta?: Cta;
+};
+
+const { id, heading, intro, items, band = "dark", cta } = Astro.props;
+---
+
+<section class:list={["band", `band--${band}`]} id={id}>
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2 class="display-2">{heading}</h2>
+      {intro && <p class="intro">{intro}</p>}
+    </div>
+    <ol class="steps">
+      {
+        items.map((item, i) => (
+          <li data-reveal>
+            <div class="num">{String(i + 1).padStart(2, "0")}</div>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              {item.receive && <p class="receive">You receive: {item.receive}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    {
+      cta && (
+        <p class="cta" data-reveal>
+          <a class="nas-btn nas-btn--primary" href={cta.href}>
+            {cta.label}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .band {
+    padding: 96px 0;
+  }
+
+  .band--dark {
+    background: var(--slate);
+    color: #fff;
+  }
+
+  .band--light {
+    background: #fff;
+    color: var(--ink-body);
+  }
+
+  .band--light .display-2 {
+    color: var(--ink-body);
+  }
+
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .intro {
+    margin: -8px 0 0;
+    max-width: 720px;
+    color: var(--ink-muted);
+    font: 400 16px / 28px var(--font-sans);
+  }
+
+  .band--light .intro {
+    color: #565a53;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .steps li {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.02);
+    transition:
+      border-color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .band--light .steps li {
+    border-color: #e4e4e0;
+    background: #fafaf8;
+  }
+
+  .steps li:hover {
+    border-color: rgba(148, 201, 83, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .num {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--on-accent);
+    display: grid;
+    place-items: center;
+    font: 500 16px/1 var(--font-display);
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font: 500 20px / 28px var(--font-sans);
+  }
+
+  p {
+    margin: 0;
+    font: 400 15px / 26px var(--font-sans);
+    color: var(--ink-muted);
+  }
+
+  .band--light p {
+    color: #565a53;
+  }
+
+  .receive {
+    margin-top: 14px !important;
+    color: var(--green) !important;
+    font-weight: 500 !important;
+  }
+
+  .band--light .receive {
+    color: #3f6b12 !important;
+  }
+
+  .cta {
+    margin: 36px 0 0;
+  }
+
+  @media (max-width: 900px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

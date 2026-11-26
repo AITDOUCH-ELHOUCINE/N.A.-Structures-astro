@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageSections from "../components/PageSections.astro";
+import { forOwnersRepresentativesPage } from "../content/resolved";
+---
+
+<BaseLayout
+  title={forOwnersRepresentativesPage.meta.title}
+  description={forOwnersRepresentativesPage.meta.description}
+>
+  <PageSections content={forOwnersRepresentativesPage} />
+</BaseLayout>

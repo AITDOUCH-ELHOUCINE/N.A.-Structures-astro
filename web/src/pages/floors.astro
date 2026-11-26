@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageSections from "../components/PageSections.astro";
+import { floorsPage } from "../content/resolved";
+---
+
+<BaseLayout title={floorsPage.meta.title} description={floorsPage.meta.description}>
+  <PageSections content={floorsPage} />
+</BaseLayout>

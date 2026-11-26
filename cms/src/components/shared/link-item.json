@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_shared_link_items",
+  "info": {
+    "displayName": "Link item",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text"
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "string"
+    }
+  }
+}

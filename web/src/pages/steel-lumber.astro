@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageSections from "../components/PageSections.astro";
+import { steelLumberPage } from "../content/resolved";
+---
+
+<BaseLayout title={steelLumberPage.meta.title} description={steelLumberPage.meta.description}>
+  <PageSections content={steelLumberPage} />
+</BaseLayout>

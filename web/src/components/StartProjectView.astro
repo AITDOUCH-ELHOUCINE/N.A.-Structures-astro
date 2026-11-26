@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/sections/Hero.astro";
+import AnswerBlock from "../components/sections/AnswerBlock.astro";
+import TextSection from "../components/sections/TextSection.astro";
+import StepsSection from "../components/sections/StepsSection.astro";
+import FaqSection from "../components/sections/FaqSection.astro";
+import ProjectInquiryForm from "../components/ProjectInquiryForm.astro";
+import type { PageContent, FormField } from "../content/types";
+import { parseLocale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+type Props = { content: PageContent; fields: FormField[] };
+const { content, fields } = Astro.props;
+const { locale } = parseLocale(Astro.url.pathname);
+const t = ui(locale);
+---
+
+<BaseLayout title={content.meta.title} description={content.meta.description}>
+  <Hero content={content.hero} />
+  {content.answer && <AnswerBlock text={content.answer} />}
+  <section class="form-band" id="form">
+    <div class="wrap form-band__inner" data-reveal>
+      <h2 class="display-2">{t.formHeading}</h2>
+      <p class="form-band__lead">{t.formLead}</p>
+      <ProjectInquiryForm fields={fields} locale={locale} />
+    </div>
+  </section>
+  {
+    content.sections
+      .filter((s) => s.id !== "form")
+      .map((section) => {
+        if (section.type === "text") {
+          return (
+            <TextSection
+              id={section.id}
+              heading={section.heading}
+              body={section.body}
+              band={section.band}
+              cta={section.cta}
+              image={section.image}
+              imageAlt={section.imageAlt}
+            />
+          );
+        }
+        if (section.type === "steps") {
+          return (
+            <StepsSection
+              id={section.id}
+              heading={section.heading}
+              intro={section.intro}
+              items={section.items}
+              band={section.band}
+              cta={section.cta}
+            />
+          );
+        }
+        if (section.type === "faq") {
+          return (
+            <FaqSection
+              id={section.id}
+              heading={section.heading}
+              items={section.items}
+              band={section.band}
+            />
+          );
+        }
+        return null;
+      })
+  }
+  <script>
+    import "../scripts/page-motion.ts";
+  </script>
+</BaseLayout>
+
+<style>
+  .form-band {
+    padding: 8px 0 96px;
+    background: var(--slate);
+  }
+
+  .form-band__inner {
+    max-width: 920px;
+  }
+
+  .form-band .display-2 {
+    margin-bottom: 12px;
+  }
+
+  .form-band__lead {
+    margin: 0 0 36px;
+    max-width: 42ch;
+    color: var(--ink-muted);
+    font: 400 17px / 30px var(--font-sans);
+  }
+
+  @media (max-width: 720px) {
+    .form-band {
+      padding: 0 0 72px;
+    }
+
+    .form-band__lead {
+      margin-bottom: 28px;
+      font-size: 16px;
+      line-height: 28px;
+    }
+  }
+
+  :global([data-reveal]) {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global([data-reveal].is-in) {
+    opacity: 1;
+    transform: none;
+  }
+</style>

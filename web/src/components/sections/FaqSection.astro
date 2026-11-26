@@ -1,0 +1,87 @@
+---
+import type { FaqItem } from "../../content/types";
+
+type Props = {
+  id: string;
+  heading?: string;
+  items: FaqItem[];
+  band?: "dark" | "light";
+};
+
+const { id, heading = "Questions", items, band = "dark" } = Astro.props;
+---
+
+<section class:list={["band", `band--${band}`]} id={id}>
+  <div class="wrap narrow">
+    <h2 class="display-2" data-reveal>{heading}</h2>
+    <div class="faqs">
+      {
+        items.map((item) => (
+          <details data-reveal>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    padding: 96px 0;
+  }
+
+  .band--dark {
+    background: var(--slate);
+    color: #fff;
+  }
+
+  .band--light {
+    background: #fff;
+    color: var(--ink-body);
+  }
+
+  .band--light .display-2 {
+    color: var(--ink-body);
+  }
+
+  .narrow {
+    max-width: 820px;
+  }
+
+  .faqs {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+  }
+
+  details {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+
+  .band--light details {
+    border-color: #dddddd;
+  }
+
+  summary {
+    cursor: pointer;
+    font: 600 16px / 24px var(--font-sans);
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details p {
+    margin: 12px 0 0;
+    color: var(--ink-muted);
+    font: 400 16px / 28px var(--font-sans);
+  }
+
+  .band--light details p {
+    color: #565a53;
+  }
+</style>

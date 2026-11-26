@@ -1,0 +1,947 @@
+N.A. STRUCTURES
+Website Copy, Full Rewrite
+Complete copywriting, page by page, with URL paths and section anchors
+English first, the buyer's language for the U.S. target. French maintained in parallel after sign-off.
+Prepared by: Sarra Ridaoui, Senior Consultant, Marketing & Commercial, ACM Canada
+For: N.A. Structures Inc., Lévis / Saint-Nicolas, Québec
+Date: November 4, 2026
+Confidential. N.A. Structures Inc. and ACM Canada only.
+How to read this document
+Each page of the site gets its own section. At the top of every section is a short spec block: the URL path, the nav label, the primary reader, the funnel stage, the in-page section anchors, and the SEO meta title and description. Below it is the copy, section by section, with each section's anchor shown next to its heading (for example, Hero · #hero).
+The anchors map the copy to the page's structure and in-page navigation, so the developer can drop each block into the right place and the client can comment section by section.
+After the copy, each page carries three production blocks. Media lists the photo and video slots to fill, with the alt text to write. AEO gives a short answer-first passage and a few question-and-answer pairs that get published on the page and are what AI engines extract and cite. SEO and structured data lists the target query, the related fan-out queries, the internal links and the Schema.org types to implement. The sitewide SEO / GEO / AEO foundations are set out on their own page before the Contents.
+Markers used
+[CONFIRM]: a fact or claim to verify before publishing, such as AISC certification or company headcount.
+[NEED]: information still required from N.A. Structures, such as a response SLA or project photos.
+[TO SOURCE]: a testimonial or quote to collect. Never invented.
+[wave: ...] / [Phase 2]: content scheduled for a later production wave.
+Positioning and voice standard
+Positioning 
+N.A. Structures is the integrated structural partner for architecturally complex residences. The company engineers, details, fabricates and raises integrated steel-and-wood structural systems off-site. Its value is in owning the interfaces, where steel meets wood, where the structure meets the architecture, where the model meets the field, and in the predictability that comes from resolving them before fabrication begins.
+Brand line kept: “If it isn't a system, it isn't a solution.”
+Information architecture
+Three layers. The global site carries the positioning and the method and mirrors the current nav (Home, Manufactured Products, Engineering, Projects, About). Two new layers convert on top of it: segment pages by reader, and market pages by region.
+Page
+Layer
+Reader
+Role
+Home
+Global
+All
+Positioning and routing
+Our Method
+Global
+Architect / GC
+BIM coordination to erection, in depth
+Engineering
+Global
+Architect / GC
+The six engineering services
+Manufactured Products + Floors / Roofs / Walls / Steel & Lumber
+Global
+Builder
+What we fabricate
+Projects (gallery)
+Global
+Architect / rep
+Indexable proof library
+The Company (About)
+Global
+Owner's rep
+Credibility: facility, ISO, scale
+Start a Project
+Global
+All
+Qualification form
+For Whom + Architects / GCs / Owner's Reps
+Segments
+By reader
+Persona conversion pages
+Markets + American East
+Markets
+By region
+Regional capture and named lead
+Français is maintained as a parallel language layer across all pages.
+SEO / GEO / AEO foundations (sitewide)
+These apply across the whole site. SEO gets the pages ranked in Google. GEO and AEO (Generative and Answer Engine Optimization) get them cited by AI engines like ChatGPT, Perplexity, Gemini and Google AI Overviews. The per-page Media, AEO and SEO blocks implement these page by page.
+Structured data (JSON-LD on every page)
+Organization / LocalBusiness: the canonical entity on every page, with name, Lévis/Saint-Nicolas QC address, founding year 2017, ISO 9001:2015, and sameAs links to LinkedIn and directory profiles. This is the entity anchor AI engines use to recognize the brand.
+BreadcrumbList: on every page, so engines read the site hierarchy.
+FAQPage: on each page that carries an FAQ, which is every page here.
+Service: on Our Method, Engineering, and the segment and market pages.
+Product: on each Manufactured Products page: Floors, Roofs, Walls, Steel & Lumber.
+Person: on named regional leads. ImageObject and VideoObject on media, with captions and alt text.
+Answer-first writing (AEO)
+Each page opens its topic with the 40 to 60 word answer block, a self-contained passage an AI engine can lift whole.
+Headings are phrased as real questions (the FAQ), so they match how people and AI phrase queries.
+Every stat carries its number and, where external, its source. Statistics and citations are the strongest citation levers in GEO research.
+Entity consistency (GEO)
+The same positioning line and the same facts (founded 2017, ISO 9001:2015, 31,000 sq ft facility, 65 000 exterior sq ft around 90 specialists, Lévis QC) must read identically on the site, on LinkedIn, and on any directory or review profile. AI engines cite the consensus across sources, so inconsistency dilutes it.
+Machine-readable access and crawlers
+Publish /llms.txt, a short overview of what N.A. Structures does, who it serves, and links to the key pages.
+Keep every key fact on a public, server-rendered, indexable page (not hidden behind JavaScript), so AI agents can read it.
+robots.txt: allow the AI search and discovery crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot), and decide the training crawlers (GPTBot, ClaudeBot, Google-Extended) separately.
+Freshness, E-E-A-T and topical cluster
+Show a “Last updated” date on key pages and refresh quarterly. AI engines weight recency.
+Attribute engineering content to the in-house team and its credentials. Author expertise is a citation signal.
+The site is built as one topical cluster (method, engineering, four products, segments, markets, projects), so it is retrievable for the related queries AI fans out to around a parent topic.
+Google's own guidance: for AI Overviews, write for people and strong core SEO, with no AI-only content. The structure above helps the non-Google engines (ChatGPT, Perplexity, Claude) without hurting Google.
+Contents
+Front matter
+How to read this document
+Positioning and voice standard
+Information architecture
+SEO / GEO / AEO foundations
+Site pages
+Home  (/)
+Our Method  (/our-method)
+Engineering  (/engineering)
+Manufactured Products (hub)  (/manufactured-products)
+Floors  (/floors)
+Roofs  (/roof)
+Walls  (/walls)
+Steel & Lumber  (/steel-lumber)
+Projects (Project Gallery)  (/projects)
+Project: Lake Michigan (template example)  (/projects/lake-michigan)
+Markets (hub)  (/markets)
+Market: American East  (/markets/american-east)
+For Whom (segments hub)  (/for-whom)
+For Architects  (/for-architects)
+For General Contractors  (/for-builders)
+For Owner's Representatives  (/for-owners-representatives)
+The Company (About Us)  (/about)
+Start a Project (qualification form)  (/start-a-project)
+Appendix
+Open items to confirm
+Home
+URL path:  /
+Nav label:  Home
+Primary reader:  All four segments (routing)
+Funnel stage:  Discovery
+Section anchors:  #hero · #problem · #integrated · #process · #products · #proof · #segments · #markets · #credentials · #cta
+Meta title:  N.A. Structures | Engineered Steel-and-Wood Structures for Complex Homes
+Meta description:  We engineer, fabricate and raise integrated steel-and-wood structural systems for architecturally complex residences. Coordinated in BIM, built off-site, delivered ready to erect.
+Brand kicker (above headline): If it isn't a system, it isn't a solution.
+Hero · #hero
+Headline: Architecturally complex homes, engineered and fabricated to stand exactly as drawn.
+Subhead: N.A. Structures designs, fabricates and raises integrated steel-and-wood structural systems for architecturally demanding residences. We resolve every connection in the model and build it off-site in our own facility, then deliver it in erection sequence. Your crew raises a frame that was solved long before it reached the site.
+Primary CTA: Start a project
+Secondary CTA: See how we engineer it
+The problem · #problem
+Heading: A set of drawings is a hypothesis until someone has to build it.
+On an ambitious residence, the structure is where the architect's intent meets physics, tolerances and a schedule. The steel fabricator, the truss plant and the trades each read the drawings their own way, then reconcile the differences in the field, under weather and under budget, with the architect watching. That reconciliation is where the months and the change orders come from. We close it before anything is cut.
+Why integrated · #integrated
+Heading: A complex home is three projects fighting for the same space.
+The architecture, the structure and the services all want the same inches. On most projects they are drawn by different people, priced by different suppliers, and reconciled by whoever is standing on the site when the conflict appears. We settle those fights in one model, before the steel is ordered. Steel and wood are engineered together, the services are coordinated against the frame, and the whole structure is fabricated by one team that is accountable from the first line of the model to the last piece raised.
+Our process at a glance · #process
+Every project moves through the same four stages. Nothing goes to fabrication until the stage before it is clean.
+Design in BIM: We model the full structure, steel and wood, at the level of detail a shop fabricates from.
+Coordinate and clash-check: We run the model against the architecture, the MEP and HVAC trades, and the window and door suppliers, and resolve every conflict in 3D.
+Fabricate off-site under ISO 9001: We build the steel and the wood systems in our own facility and check every component against the model.
+Deliver in erection sequence: Components arrive labeled, in crane-pick order, with the layouts to build from.
+CTA: See the full method
+What we manufacture · #products
+Heading: The whole frame, fabricated as one package.
+Floors, walls, roofs, and the structural steel and lumber that tie them together. We engineer all of it in one model and fabricate it in one facility, from sill plate to ridge, and deliver it ready to erect. Four coordinated product lines, built by the people who modeled them.
+CTA: See the manufactured products
+Proof · #proof
+Heading: 130,000 lb of steel into a timber frame, lakefront, delivered 10 months early.
+A 15,000 sq ft residence on the Michigan shoreline carried 130,000 pounds of structural steel through a complex timber frame, on an exposed lakefront site with a narrow weather window. We resolved the steel-to-wood connections in the model before a single piece was fabricated, which let us compress the build and hand the general contractor a frame that went up as drawn. It was delivered ten months ahead of the original estimate.
+CTA: Read the Lake Michigan build
+Who we build for · #segments
+Heading: Built around how you carry the risk.
+Architects, builders and owner's representatives each carry a different part of a complex build. Start where you stand.
+Architects: Your design gets built, with the engineering to carry the geometry you drew.
+General contractors: A structural scope that lands on schedule and erects clean.
+Owner's representatives: Capacity you can verify before you attach your name.
+Markets · #markets
+Heading: We go deep where complex residential work clusters.
+We build for complex residential work across North America, from the American East to the Mountain West and the Southwest, with our engineering and fabrication based in Lévis, Québec. Each market has a named lead who knows its sites, codes and build season.
+CTA: Explore the markets
+Credentials · #credentials
+Heading: What stands behind the work.
+ISO 9001 quality management. In-house engineering and BIM detailing in Revit, Tekla and CADwork. A steel shop and wood production under one 30,000 sq ft roof. Founded in 2016. Around 86 specialists. Based in Lévis, Québec, serving architects and builders across North America.
+[CONFIRM] AISC certification was referenced for one project (Freeman / Telluride), and not clearly as a company-wide credential. It is left off the firm credentials for now. See Open items.
+Final CTA · #cta
+Heading: Tell us what you're building.
+Your role, your region, the scale and the timeline. Six questions, and a straight answer on whether we're the right structural partner, before a single call.
+CTA: Start a project
+Media: production slots
+Hero image or 15 to 30s video: a completed complex steel-and-wood residence, or a montage from model to fabrication to erection. Alt: “Steel-and-wood structural frame of a complex residence by N.A. Structures.”
+Process graphic: the four stages as a simple diagram for the #process section.
+Proof visual: the Lake Michigan residence. Alt: “15,000 sq ft Lake Michigan lakefront residence, 130,000 lb structural steel.”
+Segment strip: three thumbnails for architect, builder and owner's-rep contexts.
+Credentials strip: the ISO 9001 mark and a facility photo, with alt text on each.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures is a Québec-based structural engineering and off-site fabrication company that designs, builds and delivers integrated steel-and-wood structural systems for architecturally complex residences across North America. Founded in 2016, it coordinates the full structure in BIM and fabricates it under ISO 9001 in a 30,000 sq ft facility.
+Q: What does N.A. Structures do?
+A: It engineers, fabricates and raises integrated steel-and-wood structural systems for complex residences. It coordinates the full structure in BIM, fabricates it off-site under ISO 9001, and delivers it in erection sequence so the frame goes up as drawn.
+Q: What makes N.A. Structures different from a framing supplier?
+A: Most projects source steel, trusses and lumber separately and reconcile them on site. N.A. Structures engineers the whole frame in one model and fabricates it in one facility, which is how the Lake Michigan residence was delivered 10 months early.
+Q: Does N.A. Structures supply both steel and wood?
+A: Yes. Its steel shop and wood production run under one 30,000 sq ft roof, so one team fabricates and coordinates structural steel and dimensional and engineered lumber in one model.
+SEO and structured data
+Primary target query:  off-site structural systems for complex homes
+Fan-out / cluster queries:  what is off-site structural fabrication  ·  steel and wood hybrid home structure  ·  BIM coordination residential structure  ·  who builds complex residential structures
+Internal links out:  Our Method  ·  Engineering  ·  Manufactured Products  ·  Projects  ·  Start a Project
+Schema.org (JSON-LD):  Organization, WebSite, FAQPage
+Our Method
+URL path:  /our-method
+Nav label:  Our Method (new; replaces the generic 'Our Services')
+Primary reader:  Architects (P1), builders (P2)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #why · #problem · #process · #bim · #deliverables · #iso · #cost · #proof · #cta
+Meta title:  Our Method | BIM Coordination and Off-Site Fabrication | N.A. Structures
+Meta description:  How N.A. Structures de-risks complex residential structures: structural design in BIM, clash detection, ISO 9001 off-site fabrication, and sequenced erection. The full process, stage by stage.
+Hero · #hero
+Headline: Your structure is resolved in the model before it's cut in the shop.
+Subhead: Every project runs through full BIM coordination, at the level of detail a shop fabricates from. We find the conflicts between structure, architecture and services and resolve them in 3D, while a fix still costs an email and not a field change.
+CTA: Start a project
+Why we work this way · #why
+A complex residence is really three projects competing for the same space: the architecture, the structure and the services. Most of the time they are drawn by different people, priced by different suppliers, and reconciled by whoever is on the site when the conflict shows up. We built our process to settle those conflicts in one model, before the first piece of steel is ordered. One team carries the project from the model to the raised frame, so there is no gap where a drawing gets handed off and a detail gets lost.
+The problem we remove · #problem
+Heading: Most structural trouble is coordination trouble.
+A complex residence rarely fails because the engineering was wrong. It fails because the steel shop drawings, the truss layout and the architect's details were never reconciled until the pieces were already on the truck. By then every fix is a field fix: a stop-work, an RFI, a change order, a crew standing around. Field fixes cost weeks, and weeks on a high-end residence cost real money and real goodwill.
+The four stages · #process
+Every project moves through the same four stages. Nothing advances to the next stage until the one before it is clean.
+1. Structural design in BIM
+We model the full structure, every beam, column, header, joist and truss, together with its connections, embeds and load paths. The structure is modeled alongside the architecture, so the engineering serves the design instead of fighting it. We model to the level of detail a shop fabricates from, which means the model carries real connections and real tolerances, not placeholder geometry.
+You receive: a coordinated 3D model of the full structure, steel and wood together.
+2. Coordination and clash detection
+We federate the structural model with the architectural drawings and the inputs from the MEP and HVAC trades and the window and door suppliers, then run clash detection across all of it. Hard clashes (two things in the same space), clearance problems, and buildability conflicts all surface in the model. We resolve each one and re-run until the model is clean. This is the first coordination meeting where an architect watches a problem they would have met on site disappear in 3D instead.
+Real examples from our projects: a bolt-and-plate clearance problem at the ceiling, resolved by adjusting a column height before fabrication; a missing HSS column allowance between two windows, caught in time to amend the window order; HVAC running through the floor joists, resolved with a revised joist layout and an added chase; a toilet wall-mount landing on a stud, resolved by reframing the wall in the model.
+You receive: a clash-free model and a record of the conflicts resolved.
+3. Fabrication off-site under ISO 9001
+The steel is fabricated in our steel shop and the floor, wall and roof systems are built in our wood production, both under one 30,000 sq ft roof and both driven by the same model. Shop drawings come straight from the model, so what the shop builds and what the engineer approved are the same geometry. Every component is measured against the model and checked under our ISO 9001 quality system before it ships, in a controlled environment where tolerances are held instead of chased on an exposed site.
+You receive: the fabricated steel and wood systems, labeled and quality-checked.
+4. Sequenced delivery and erection
+Components leave the plant labeled and loaded in crane-pick order, so the general contractor raises the frame in sequence. Panelized assemblies shorten the time the structure is exposed to weather and cut the field labor to a known number. The layouts the crew builds from come from the same model everything else did.
+You receive: delivery in erection sequence, with the layouts to build from.
+What BIM actually does here · #bim
+Heading: BIM is the structure built once, digitally, before it is built for real.
+A BIM model is not a rendering. It is the whole structure, modeled once, with every part carrying its real geometry and its real data. That single model is what makes the rest of the process hold together:
+Three tools, one model: Architecture and coordination in Revit, steel detailing in Tekla, wood systems in CADwork, all federated into one coordinated model.
+Clash detection: Run against the architecture, the MEP, the HVAC and the window and door suppliers, over and over, until the model is clean.
+Shop drawings from the model: The drawings the shop fabricates from are generated from the model, so the fabricated part matches the approved geometry.
+Layouts from the model: Wall, floor, roof and steel layouts, with recessed lighting, elevator details, interior doors, rough openings and nailing schedules.
+Quantities and mill orders from the model: The steel and lumber ordered match the structure, not an estimate.
+Because the model is the single source, a change made once updates the drawings, the layouts and the quantities together. One change, one place, everything downstream stays in step.
+What you receive at each stage · #deliverables
+The work is visible, not a black box. Across the four stages you get the coordinated model, the clash-resolution record, the shop drawings, the wall, floor, roof and steel layouts, the fabricated steel and wood systems, and a sequenced delivery with the layouts your crew builds from.
+What ISO 9001 buys you · #iso
+Heading: What the certification actually changes.
+ISO 9001 is an audited quality system behind every component: documented procedures, traceability from order to as-built, and consistency that holds whoever is on shift. For your project it means the structure you signed off in the model is the structure that arrives, built to a standard that is checked rather than assumed.
+The fixed-cost model · #cost
+Heading: The number you approve is the number you build to.
+We price the structure as a fixed cost once the model is resolved. The coordination work that removes the conflicts also removes most of the reasons a structural budget moves after it is set. Fewer field fixes means fewer change orders, and fewer change orders means the estimate and the final number look alike.
+Proof · #proof
+Heading: Coordination is why Lake Michigan went up 10 months early.
+130,000 pounds of steel through a complex timber frame, on an exposed lakefront site, delivered ten months ahead of the general contractor's original estimate. Every week of that gain was engineered in the model before it was built in the shop.
+CTA: Read the build · Start a project
+Media: production slots
+Hero: a BIM 3D model or clash-detection view. Alt: “BIM coordination model showing steel-to-wood connections.”
+Process graphic: the four stages as a diagram, each with its 'you receive' output.
+BIM detail visual: a federated model screenshot for the #bim section, or a short model-walkthrough video.
+Supporting photo: the steel shop or wood production floor.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures runs every residential structure through four stages: structural design in BIM, coordination and clash detection, off-site fabrication under ISO 9001, and sequenced delivery and erection. The model is the single source, so the shop drawings, layouts and quantities all come from it and stay in step when the design changes.
+Q: How does N.A. Structures reduce construction risk?
+A: By resolving the structure in a 3D BIM model before fabrication. It catches the conflicts between steel, wood, architecture and services at the desk instead of the field, so the model the client approves is the structure that gets built.
+Q: What is BIM coordination in residential construction?
+A: It converts the 2D architectural plans into a 3D model and runs clash detection against the architecture, MEP, HVAC and the window and door suppliers, resolving interferences before anything is fabricated or ordered.
+Q: What software does N.A. Structures use?
+A: Revit for architecture and coordination, Tekla for steel detailing, and CADwork for the wood systems, federated into one model at the level of detail a shop fabricates from.
+Q: Is the structure built on site or off site?
+A: Off site, in a 30,000 sq ft ISO 9001 facility, then delivered labeled and in erection sequence, which shortens site time and reduces weather exposure.
+SEO and structured data
+Primary target query:  BIM coordination and off-site fabrication for homes
+Fan-out / cluster queries:  how to reduce construction change orders  ·  what is clash detection in construction  ·  BIM LOD for fabrication  ·  off-site vs on-site framing  ·  ISO 9001 structural fabrication
+Internal links out:  Engineering  ·  Manufactured Products  ·  Projects  ·  Start a Project
+Schema.org (JSON-LD):  Service, HowTo (the four stages), FAQPage
+Engineering
+URL path:  /engineering
+Nav label:  Engineering (existing page, revised: content carried over and elevated)
+Primary reader:  Architects (P1), builders (P2)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #why · #services · #conflicts · #software · #deliverables · #facility · #cta
+Meta title:  Structural Engineering and BIM Coordination for Complex Homes | N.A. Structures
+Meta description:  In-house engineering that turns architectural drawings into a buildable structure: 3D coordination, clash detection, shop drawings, layouts, rough openings and foundation details.
+Hero · #hero
+Headline: We find the conflicts in the model, so your trades don't find them on site.
+Subhead: Our in-house engineering team takes your architectural drawings and resolves the structure in 3D: every beam, column, header, joist and truss, before a component is cut. What reaches the site is coordinated and checked.
+CTA: Start a project
+Why coordination · #why
+Heading: One model, checked against everything.
+A residence goes wrong where disciplines meet: structure against architecture, steel against wood, services against framing. We build your structure in BIM and check it against the architectural drawings, the MEP and HVAC trades, and the window and door suppliers. Conflicts surface in the model, where a fix is a mouse-click and not a change order. The engineering is done once, properly, before it drives anything downstream.
+What our engineering covers · #services
+Six services, all produced in-house and all driven by the same model.
+Project coordination: We coordinate builders, trades and architects on one 3D model: floors (joists and trusses), walls and partitions, roofs (rafters, joists and trusses). Everyone works from the same geometry.
+Conflict resolution in 3D: We convert 2D architectural plans into a BIM model and catch the interferences before site work. We re-run clash detection until the model is clean. Four real examples are below.
+Shop drawings: We produce shop drawings for every manufactured component and check the architectural drawings against the engineered drawings, flagging discrepancies before they become field problems.
+Layouts: From the 3D structure we generate wall, floor, roof and steel layouts, including recessed lighting, elevator details, interior doors, rough openings and nailing schedules, so the crew builds from the model.
+Rough openings: We model every window and door opening against supplied measurements to catch conflicts before anything is ordered, which keeps the openings and the orders in step.
+Foundation details: We model the foundation from your plans and, with your as-built survey, position sill plates to absorb the discrepancies every real site has between the drawings and the ground.
+Four conflicts we caught in the model · #conflicts
+Each of these would have been a field fix, a delay or a change order. We found them at the desk.
+A bolt-and-plate clearance problem at the ceiling, resolved by adjusting a column height before fabrication.
+A missing HSS column allowance between two windows, caught in time to amend the window order before it reached the site.
+HVAC running straight through the floor joists, resolved with a revised joist layout and an added chase.
+A toilet wall-mount landing on a stud, resolved by reframing the wall in the model.
+The tools we model in · #software
+We model in BIM using Revit for architecture and coordination, Tekla for steel detailing, and CADwork for the wood systems, federated into one model. Working at the level of detail a shop fabricates from means the model carries real connections and tolerances, so the shop drawings, the layouts and the quantities all come from the same source and stay in step when something changes.
+What you receive · #deliverables
+A coordinated 3D model, a clash-resolution record, shop drawings for every component, the wall, floor, roof and steel layouts, rough-opening and nailing schedules, and the foundation details. The engineering is a set of documents you can hand to your team, not a promise.
+Engineered and built under one roof · #facility
+Heading: The model and the shop are down the hall from each other.
+Our engineering sits in the same 30,000 sq ft facility as our steel shop and wood production. The team that models your structure works steps from the team that fabricates it, which is why the coordination holds all the way from drawing to delivery. We work to a fixed cost, so the surprises stay out of your budget.
+CTA: See our method · Start a project
+Media: production slots
+Hero: an engineer at a BIM workstation or a 3D structural model. Alt: “Structural engineer modeling a residence in BIM.”
+Conflict examples: a small before/after model image for each of the four caught conflicts, with alt text on each.
+Shop drawing and facility: a shop-drawing excerpt and a steel-shop or wood-production photo.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures' in-house engineering turns architectural drawings into a buildable structure. The team models every beam, column, header, joist and truss in BIM, runs clash detection, and produces shop drawings, layouts, rough openings and foundation details, resolving conflicts in the model before any component is fabricated.
+Q: What engineering services does N.A. Structures provide?
+A: Project coordination, 3D conflict resolution (clash detection), shop drawings, structural layouts, rough-opening coordination and foundation details, all produced in-house in BIM and checked against the architectural, MEP and HVAC drawings.
+Q: What software does N.A. Structures use?
+A: The engineering team models in BIM using Revit, Tekla and CADwork, at the level of detail a fabrication shop builds from.
+Q: Can engineering catch conflicts before construction?
+A: Yes. For example, it caught a missing HSS column between two windows in time to amend the window order, and HVAC running through floor joists, resolved with a revised layout and an added chase, both found in the model.
+Q: What do I receive from the engineering?
+A: A coordinated 3D model, a clash-resolution record, shop drawings, the wall, floor, roof and steel layouts, rough-opening and nailing schedules, and the foundation details.
+SEO and structured data
+Primary target query:  structural engineering and BIM coordination for homes
+Fan-out / cluster queries:  clash detection residential structure  ·  shop drawings for home framing  ·  Revit Tekla residential structure  ·  rough opening coordination  ·  foundation sill plate layout
+Internal links out:  Our Method  ·  Manufactured Products  ·  Projects  ·  Start a Project
+Schema.org (JSON-LD):  Service, FAQPage
+Manufactured Products (hub)
+URL path:  /manufactured-products
+Nav label:  Manufactured Products (dropdown: Floors, Roofs, Walls, Steel & Lumber)
+Primary reader:  Builders (P2), architects (P1)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #system · #included · #products · #why · #cta
+Meta title:  Manufactured Structural Products: Floors, Walls, Roofs, Steel & Lumber | N.A. Structures
+Meta description:  Pre-engineered, off-site structural components: floors, walls, roofs, and structural steel and lumber, fabricated as one coordinated framing package for complex residences.
+Hero · #hero
+Headline: The whole frame, fabricated as one package.
+Subhead: Floors, walls, roofs, and the structural steel and lumber that tie them together. We engineer all of it in the same model and fabricate it in the same facility, from sill plate to ridge, and deliver it ready to erect.
+CTA: Start a project
+A framing package, coordinated as one structure · #system
+Most projects assemble their structure from separate suppliers: a steel fabricator here, a truss plant there, lumber from a yard, then reconcile the gaps on site. We fabricate all of it from one model: structural steel, dimensional and engineered lumber, and every framing component from sill plates to rafters and trusses. It arrives as a system, labeled and sequenced, so the crew assembles a package that already fits together instead of a parts order that has to be made to fit.
+What's in the package · #included
+A full structural framing package from N.A. Structures includes:
+Structural steel, fabricated to carry the spans, cantilevers and loads the design demands.
+Floor systems: joists and trusses, laid out and coordinated with the services.
+Wall and partition systems, framed around the openings and the trades inside them.
+Roof structures: rafters, joists and trusses, modeled to the architecture.
+Dimensional and engineered lumber for the framing, from sill plates to rafters.
+The layouts, rough openings and nailing schedules the crew builds from.
+Four product lines, one structure · #products
+Floors: Engineered floor systems. Joists and trusses, sized and laid out in the model, coordinated with the services that run through them. (Floors →)
+Walls: Wall and partition systems, framed around the openings and the trades inside them. (Walls →)
+Roofs: Roof structures. Rafters, joists and trusses, modeled to the architecture. (Roofs →)
+Steel & Lumber: Structural steel and the dimensional and engineered lumber that complete the frame. (Steel & Lumber →)
+Why one package · #why
+When the whole frame comes from one model and one facility, the floor meets the wall meets the steel the way it did in the model. There is one party accountable for the fit, one schedule for the structure, and one quality system behind all of it. The coordination that used to happen on your site happens at our desk.
+CTA: See how it's engineered · Start a project
+Media: production slots
+Hero: panelized components on a truck or a frame being raised. Alt: “Manufactured structural framing package ready to erect.”
+Four product thumbnails: Floors, Walls, Roofs, Steel & Lumber, each linking to its page.
+System diagram: an exploded view from sill plate to ridge for the #included section.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures manufactures a complete residential structural package: engineered floor systems, wall and partition systems, roof structures, and the structural steel and lumber that tie them together. It coordinates all of it in one BIM model and fabricates it in one facility, delivered as a labeled, sequenced framing package.
+Q: What does N.A. Structures manufacture?
+A: Four coordinated product lines: floors (joists and trusses), walls and partitions, roofs (rafters, joists and trusses), and structural steel and lumber. Together they form a complete framing package from sill plate to ridge.
+Q: What is included in a framing package?
+A: Structural steel, floor systems, wall and partition systems, roof structures, dimensional and engineered lumber, and the layouts, rough openings and nailing schedules the crew builds from.
+Q: Does N.A. Structures supply both steel and wood?
+A: Yes. Its steel shop and wood production run under one roof, so one team fabricates and coordinates structural steel and dimensional and engineered lumber in one model.
+SEO and structured data
+Primary target query:  manufactured structural framing package for homes
+Fan-out / cluster queries:  prefab floor wall roof systems  ·  custom framing package  ·  structural steel and lumber supplier  ·  panelized construction components  ·  vertically integrated framing
+Internal links out:  Floors  ·  Roofs  ·  Walls  ·  Steel & Lumber  ·  Engineering  ·  Start a Project
+Schema.org (JSON-LD):  ItemList (product lines), FAQPage
+Floors
+URL path:  /floors
+Nav label:  Manufactured Products > Floors
+Primary reader:  Builders (P2)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #what · #included · #engineering · #why · #cta
+Meta title:  Engineered Floor Systems: Joists and Trusses | N.A. Structures
+Meta description:  Pre-engineered floor systems. Joists and trusses sized, laid out and coordinated in BIM with services and openings, fabricated off-site for complex residences.
+Hero · #hero
+Headline: Floor systems that arrive laid out, ready for the framer.
+Subhead: Joists and trusses, engineered and sequenced in the model, coordinated with the services that run through them before anything is cut.
+CTA: Start a project
+What it is · #what
+Engineered floor framing built from joists and trusses, with the layout generated straight from the 3D structure. The openings, chases and service routing are planned in the model, not discovered on site. On a complex residence, the floor is where the plumbing, the HVAC and the structure all want the same depth, and we settle that before fabrication.
+What's included · #included
+Floor joists and trusses, sized for the spans and loads in the design.
+A floor layout generated from the model, with openings and chases placed.
+The nailing schedule and the rough openings for the level.
+Coordination with the services (HVAC, plumbing, electrical) that run through the floor.
+The engineering behind it · #engineering
+We model the floor as part of the whole structure, so the joists and trusses are sized against the real loads and laid out against the real services. When HVAC wants to run where a joist sits, we catch it in the model and resolve it with a revised layout or an added chase, before the subfloor is ever down.
+Why it matters · #why
+Fewer field conflicts, because the service clashes are caught in the model.
+A floor that goes down fast and flat, on a layout the framer can trust.
+Openings and chases placed where the services actually run.
+CTA: Start a project
+Media: production slots
+Hero: a floor joist/truss system in place. Alt: “Engineered floor system with joists and trusses.”
+Layout graphic: a floor layout generated from the model, showing openings and chases.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures' engineered floor systems use joists and trusses sized and laid out directly from the 3D model, with openings, chases and service routing planned before fabrication. The layout, rough openings and nailing schedule all come from the same model the whole structure is built in.
+Q: What are engineered floor systems?
+A: Floor systems whose joists and trusses are engineered and laid out in a 3D model, so the spans, openings and service routing are resolved before fabrication instead of on site.
+Q: Do the floors coordinate with HVAC?
+A: Yes. Service routing is modeled with the floor, so conflicts like HVAC through the joists are caught and resolved, with a revised layout or an added chase, before fabrication.
+SEO and structured data
+Primary target query:  engineered floor systems joists and trusses
+Fan-out / cluster queries:  floor truss vs joist  ·  prefab floor system home  ·  open-web floor truss HVAC  ·  floor layout nailing schedule
+Internal links out:  Manufactured Products  ·  Engineering  ·  Start a Project
+Schema.org (JSON-LD):  Product, FAQPage
+Roofs
+URL path:  /roof
+Nav label:  Manufactured Products > Roofs
+Primary reader:  Architects (P1), builders (P2)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #what · #included · #engineering · #why · #cta
+Meta title:  Engineered Roof Structures: Rafters, Joists and Trusses | N.A. Structures
+Meta description:  Roof structures engineered to the architecture. Rafters, joists and trusses modeled for complex spans and shapes, coordinated off-site with the walls and services below.
+Hero · #hero
+Headline: Roof structures modeled to the architecture, down to the rafter.
+Subhead: Rafters, joists and trusses, engineered to carry the roof the architect drew, including the spans and shapes a standard truss can't reach.
+CTA: Start a project
+What it is · #what
+Roof framing systems built from rafters, joists and trusses, modeled against the architectural intent. A high-end roofline is often where a design gets quietly simplified to fit stock trusses. We model the roof to carry the geometry as drawn, and coordinate it with the walls, steel and services below before it is fabricated.
+What's included · #included
+Rafters, joists and trusses, engineered for the roof's spans and shapes.
+A roof layout coordinated with the walls and steel below.
+The structure for complex geometry: long spans, cantilevers, and non-standard shapes.
+Fabrication off-site, delivered in sequence with the rest of the frame.
+The engineering behind it · #engineering
+Complex roof geometry is resolved in 3D before it is fabricated. We carry the architect's roofline into the structural model, size the members for the real spans, and coordinate the roof with everything it bears on, so the shape that reaches the site is the shape that was drawn.
+Why it matters · #why
+The roofline the architect drew, built the way it was drawn.
+Long spans and cantilevers that stock trusses can't hold.
+Coordinated with the walls, steel and services underneath.
+CTA: Start a project
+Media: production slots
+Hero: a complex roofline or truss system. Alt: “Engineered roof structure with rafters, joists and trusses.”
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures engineers roof structures, rafters, joists and trusses, modeled to the architectural intent, including the spans and shapes a standard truss can't carry. It coordinates the roof with the walls, steel and services below before it is fabricated off-site.
+Q: Can N.A. Structures build complex roof geometry?
+A: Yes. Rafters, joists and trusses are modeled to the architecture, so complex rooflines, long spans and cantilevers get built as drawn instead of flattened to fit stock trusses.
+Q: Are the roofs coordinated with the walls below?
+A: Yes. The roof is modeled and coordinated with the walls, steel and services underneath it before fabrication.
+SEO and structured data
+Primary target query:  engineered roof structure for complex geometry
+Fan-out / cluster queries:  custom roof truss complex geometry  ·  long span roof residential  ·  cathedral roof structure  ·  cantilever roof framing
+Internal links out:  Manufactured Products  ·  Engineering  ·  Start a Project
+Schema.org (JSON-LD):  Product, FAQPage
+Walls
+URL path:  /walls
+Nav label:  Manufactured Products > Walls
+Primary reader:  Builders (P2)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #what · #included · #engineering · #why · #cta
+Meta title:  Engineered Wall and Partition Systems | N.A. Structures
+Meta description:  Wall and partition systems framed and coordinated in BIM with window and door openings, structural steel and the trades inside them, fabricated off-site.
+Hero · #hero
+Headline: Walls and partitions, framed around the openings and the services.
+Subhead: Wall systems coordinated in the model with window and door openings, structural steel and the trades that run inside them.
+CTA: Start a project
+What it is · #what
+Wall and partition systems with the rough openings and nailing schedules generated from the 3D model. Walls are where the windows, the doors, the structural steel and the plumbing all have to coexist in the same few inches. We model every opening against the supplied window and door measurements before anything is framed or ordered.
+What's included · #included
+Exterior wall and interior partition framing.
+Rough openings modeled against supplied window and door measurements.
+Nailing schedules generated from the model.
+Coordination with the structural steel and the trades inside the walls.
+The engineering behind it · #engineering
+The wall carries loads, holds the openings and hides the services, so we coordinate all three in the model. A wall-mount that would have landed on a stud, or an opening that would not have matched the ordered window, gets caught at the desk and resolved before the wall is framed.
+Why it matters · #why
+Openings that line up, because every rough opening is modeled against real measurements.
+Partitions that clear the plumbing, because a wall-mount on a stud gets caught at the desk.
+Walls that carry the steel where the design needs it.
+CTA: Start a project
+Media: production slots
+Hero: a wall or partition panel. Alt: “Engineered wall and partition system.”
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures' wall and partition systems are framed and coordinated in BIM with window and door openings, structural steel and the trades inside them. It checks every rough opening against supplied measurements, and generates nailing schedules from the model before anything is framed.
+Q: How are window and door openings handled?
+A: Every rough opening is modeled against supplied window and door measurements before framing or ordering, so the openings line up and conflicts, like a wall-mount landing on a stud, are caught in the model.
+Q: Do the walls carry structural steel?
+A: Yes. The walls are coordinated with the structural steel in the model, so they carry the steel where the design needs it.
+SEO and structured data
+Primary target query:  engineered wall and partition systems
+Fan-out / cluster queries:  prefab wall panels home  ·  rough opening coordination  ·  panelized wall system  ·  nailing schedule wall framing
+Internal links out:  Manufactured Products  ·  Engineering  ·  Start a Project
+Schema.org (JSON-LD):  Product, FAQPage
+Steel & Lumber
+URL path:  /steel-lumber
+Nav label:  Manufactured Products > Steel & Lumber
+Primary reader:  Architects (P1), builders (P2)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #what · #included · #engineering · #why · #cta
+Meta title:  Structural Steel and Engineered Lumber in One Frame | N.A. Structures
+Meta description:  Structural steel fabricated to carry the spans and loads the design demands, integrated with dimensional and engineered lumber in one coordinated frame.
+Hero · #hero
+Headline: The steel that makes the architecture stand, and the lumber that completes it.
+Subhead: Structural steel fabricated to carry the spans, cantilevers and loads the design demands, integrated with dimensional and engineered lumber in one coordinated frame.
+CTA: Start a project
+What it is · #what
+Structural steel fabrication plus dimensional and engineered lumber: the load-bearing backbone and the framing that ties into it, designed where the two materials meet. Steel does what wood can't (long spans, cantilevers, the loads that open a plan), and wood does the rest. The hard part is the connection between them, and that is exactly where we work.
+What's included · #included
+Structural steel, fabricated to the design's spans, cantilevers and loads.
+Dimensional and engineered lumber for the framing.
+The steel-to-wood connections, designed and detailed in the model.
+Fabrication of both in one facility, by one team.
+The engineering behind it · #engineering
+Our steel shop and wood production run under the same roof, so one team coordinates the hybrid in one model. The steel-to-wood connections, which are where most hybrid structures run into trouble, are detailed in 3D and fabricated to match, so the two materials meet the way they did in the model.
+Why it matters · #why
+Steel for strength and span, wood for the rest, resolved at the connections so the frame goes together the first time.
+The steel-and-wood hybrid that most suppliers can't coordinate, handled in-house.
+One model, one set of tolerances, and one party accountable for the whole frame.
+[CONFIRM] If the steel shop holds an AISC certification, this page is where to state it. Confirm before adding. See Open items.
+CTA: Start a project
+Media: production slots
+Hero: the steel shop or a steel-to-wood connection. Alt: “Structural steel integrated with engineered lumber.”
+Connection detail: a steel-to-wood connection diagram.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures fabricates structural steel and supplies dimensional and engineered lumber as one integrated frame. Steel carries the spans, cantilevers and loads the design demands, lumber completes the structure, and because the steel shop and wood production share one roof, one team coordinates the hybrid at the connections.
+Q: Does N.A. Structures integrate steel and wood?
+A: Yes. It designs the structural steel and the engineered lumber together where the two materials meet, so the hybrid frame that most suppliers can't coordinate goes together the first time.
+Q: Where are the steel-to-wood connections resolved?
+A: In the BIM model, before fabrication, and detailed so the fabricated steel and wood meet exactly as modeled.
+Q: Is the steel shop certified?
+A: N.A. Structures operates under ISO 9001 quality management. [AISC certification to be confirmed before publishing.]
+SEO and structured data
+Primary target query:  structural steel and engineered lumber hybrid frame
+Fan-out / cluster queries:  steel timber hybrid structure  ·  structural steel fabricator residential  ·  engineered lumber vs dimensional lumber  ·  steel to timber connection detail
+Internal links out:  Manufactured Products  ·  Engineering  ·  Start a Project
+Schema.org (JSON-LD):  Product, FAQPage
+Projects (Project Gallery)
+URL path:  /projects
+Nav label:  Projects (replaces the carousel-based 'Project Gallery')
+Primary reader:  Architects (P1), owner's reps (P4)
+Funnel stage:  Evaluation to first contact
+Section anchors:  #hero · #filter · #featured · #library · #cta
+Meta title:  Projects: Complex Residential Structures, Documented | N.A. Structures
+Meta description:  A documented record of integrated steel-and-wood residential structures: scope, constraint and measured result for each build. Filter by region and structural challenge.
+Hero · #hero
+Headline: The record is the argument.
+Subhead: Every project here is a solved structural problem, documented with its scope, the constraint it had to clear, and the measured result. Filter by region or by challenge.
+CTA: Start a project
+Filtering · #filter
+By market (American East, Mountain West, Southwest & West) and by challenge (hybrid steel and wood, long span, difficult site, compressed schedule). Each project is its own page, so an architect can send a client a single link to a comparable build.
+[Phase 2 per the brief] Launch can ship with the market filter alone; the challenge filter follows. Each project becomes its own indexable URL. The current carousel can't be indexed and should be retired.
+Featured build · #featured
+Lake Michigan. A 15,000 sq ft lakefront residence, 130,000 lb of structural steel through a complex timber frame, delivered 10 months early. (Read the build →)
+The library · #library
+One indexable page per project. The starting set from the inventory, with full copy as each project page is written:
+Lake Erie, Ontario. The most documented build, with six photos.
+Northern Ohio. Descriptive copy on file.
+Lake Huron, Michigan. In construction; photos available, copy to follow.
+Telluride, Colorado (Lusk + Freeman). Mountain cluster.
+Palm Springs and Monterey, California. Southwest and West cluster.
+CTA: Start a project
+Media: production slots
+Hero: a project gallery grid. Each project gets a cover photo and a gallery, with alt text per image.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures' project record documents complex residential structures by scope, constraint and measured result. The flagship Lake Michigan build integrated 130,000 lb of structural steel into a complex timber frame and was delivered 10 months ahead of the original estimate.
+Q: Has N.A. Structures delivered complex residential projects?
+A: Yes. Documented builds include a 15,000 sq ft Lake Michigan lakefront residence (130,000 lb of steel, delivered 10 months early), plus projects across the American East (Lake Erie, Northern Ohio, Lake Huron) and the Mountain West (Telluride).
+SEO and structured data
+Primary target query:  complex residential structural projects portfolio
+Fan-out / cluster queries:  steel timber home project examples  ·  off-site structure case study
+Internal links out:  Lake Michigan  ·  Markets  ·  Start a Project
+Schema.org (JSON-LD):  CollectionPage, ItemList, FAQPage
+Project: Lake Michigan (template example)
+URL path:  /projects/lake-michigan
+Nav label:  Projects > Lake Michigan
+Primary reader:  Architects (P1)
+Funnel stage:  First contact
+Section anchors:  #hero · #facts · #challenge · #approach · #result · #moment · #cta
+Meta title:  Lake Michigan Lakefront Residence: 130,000 lb Steel, 10 Months Early | N.A. Structures
+Meta description:  How N.A. Structures integrated 130,000 lb of structural steel into a complex timber frame on a Michigan lakefront site and delivered the structure 10 months ahead of estimate.
+This is the reusable project-page template, filled with the pilot build. Every project page follows the same blocks: Facts, Challenge, Approach, Result, Moment, CTA.
+Hero · #hero
+H1: A 15,000 sq ft lakefront residence, delivered 10 months early.
+Intro: A lakefront residence on the Michigan shoreline, 15,000 square feet, built around 130,000 pounds of structural steel integrated with a complex timber frame.
+Project facts · #facts
+Scope: 15,000 sq ft residence, structural system (steel and timber)
+Structural steel: 130,000 lb, integrated with a complex timber frame
+Site: exposed lakefront, narrow weather window
+Result: delivered 10 months ahead of the original estimate
+Market: American East
+The challenge · #challenge
+The design called for 130,000 pounds of structural steel to meet a complex timber frame on an exposed lakefront site. Alignment and sequencing left almost no margin for error, and the site gave the build a narrow weather window that made every week of field time expensive.
+The approach · #approach
+We modeled the full structure in BIM and resolved every steel-to-wood interface in 3D before fabrication. We built the system off-site in our facility, checked it against the model under our ISO 9001 quality system, and delivered it to the shoreline in assembly sequence, which kept the on-site work short and controlled.
+The result · #result
+The structure was delivered ten months ahead of the general contractor's original estimate, on spec, with the steel and wood meeting exactly as modeled. The narrow weather window stopped being a risk because the frame spent very little time open to it.
+The moment that mattered · #moment
+The project turned on coordination. We resolved the structural conflicts in the model rather than on the site, so the builder got a predictable raise instead of a problem to solve under pressure. That is the whole argument for the method, built once in full.
+[NEED] Confirm the three project photos on file and the caption slots. [TO SOURCE] Architect or GC quote, if cleared.
+CTA · #cta
+CTA: Planning a project of similar complexity? Start a project.
+Media: production slots
+Hero: the residence exterior, lakefront. Alt: “Lake Michigan lakefront residence.”
+Gallery (3 photos): exterior, structure or erection, and detail. Confirm rights. An erection video is optional.
+AEO: answer block and FAQ
+Answer block (publish near top of page): The Lake Michigan project is a 15,000 sq ft lakefront residence built around 130,000 lb of structural steel integrated with a complex timber frame. N.A. Structures resolved the steel-to-wood connections in BIM before fabrication and delivered the structure 10 months ahead of the general contractor's original estimate.
+Q: How much steel was in the Lake Michigan residence?
+A: 130,000 pounds of structural steel, integrated into a complex timber frame on an exposed lakefront site.
+Q: How much time did off-site fabrication save?
+A: The structure was delivered 10 months ahead of the general contractor's original estimate, by resolving the structure in the model and fabricating it off-site.
+SEO and structured data
+Primary target query:  Lake Michigan steel timber residence case study
+Fan-out / cluster queries:  130,000 lb steel home  ·  lakefront residence structure  ·  off-site fabrication schedule savings
+Internal links out:  Projects  ·  American East  ·  Start a Project
+Schema.org (JSON-LD):  CreativeWork / case study, ImageObject, FAQPage
+Markets (hub)
+URL path:  /markets
+Nav label:  Markets (new)
+Primary reader:  By region
+Funnel stage:  Discovery to evaluation
+Section anchors:  #hero · #knowledge · #regions · #leads · #why · #cta
+Meta title:  Markets We Serve: Complex Residential Structures Across North America | N.A. Structures
+Meta description:  N.A. Structures builds complex residential structures across North America, from the American East to the Mountain West, the Southwest and Québec, with a named lead in every market.
+Hero · #hero
+Headline: Complex residential structures, across North America.
+Subhead: We build for complex residential projects from the American East to the Mountain West, the Southwest and our home base in Québec. Wherever we work, we know the region's sites, codes and build season, and you reach a named lead who covers it.
+CTA: Start a project
+We know the markets we build in · #knowledge
+A waterfront build on Long Island is a different structural problem from a mountain build in Colorado or a desert build in Arizona. Coastal and lakefront sites, Northeast wind and snow loads, high-altitude snow country, tight access in established neighborhoods: we design the structure and its delivery around the conditions of the region it is going to. Off-site fabrication travels well, and the coordination that removes the site risk matters most where site time is expensive.
+The regions we serve · #regions
+American East: New York, New Jersey, Pennsylvania, New England and Long Island. Coastal and lakefront sites, Northeast wind and snow loads. Lead: Josh Silva. (Explore the American East →)
+Mountain West: Utah, Montana, Wyoming and Colorado. High-altitude builds and heavy snow loads, with build windows set by the mountain season. Delivered: Telluride, Colorado.
+Southwest and West: Texas, Arizona and California. Delivered: Palm Springs and Monterey, California.
+Québec and Eastern Canada: Our home base. In-house engineering and fabrication in Lévis, Québec, serving Québec and Ontario. Leads: Nicolas Auger (Québec), Dawn Canning (Ontario).
+International: Projects beyond North America, including the Caribbean. Lead: Lorne Kelly.
+A named lead in every market · #leads
+You reach a person who knows your region, not a generic inbox: Josh Silva (New England / USA), Nicolas Auger (Québec), Dawn Canning (Ontario / USA) and Lorne Kelly (International / USA).
+Why regional knowledge matters · #why
+Heading: The structure is designed for where it's going.
+We plan the structure and its delivery around the region from day one: the loads it has to carry, the codes it has to meet, the sites it has to reach, and the window it has to be built in. The same off-site process works everywhere, and what changes is what we design it to withstand.
+[Internal, not copy] Go-to-market order: the American East gets the first dedicated market page; the other regions roll out as their content is ready. Confirm the regional leads' titles, photos and contact for public display.
+CTA: Start a project
+Media: production slots
+Hero: a North America map with the priority regions highlighted. Alt: “N.A. Structures priority markets.”
+Regional leads: headshots of the named leads.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures builds complex residential structures across North America: the American East (New York, New Jersey, Pennsylvania, New England, Long Island), the Mountain West (Utah, Montana, Wyoming, Colorado), the Southwest and West (Texas, Arizona, California), Québec and Eastern Canada, and international projects including the Caribbean. Each market has a named lead.
+Q: Which regions does N.A. Structures serve?
+A: The American East, the Mountain West, the Southwest and West, Québec and Eastern Canada, and international projects including the Caribbean. It fabricates in Lévis, Québec, and delivers across North America and beyond.
+Q: Who leads each region?
+A: Josh Silva (New England / USA), Nicolas Auger (Québec), Dawn Canning (Ontario / USA), and Lorne Kelly (International / USA).
+Q: Does N.A. Structures build outside Québec?
+A: Yes. It fabricates in Lévis, Québec, and delivers across North America and internationally, designing each structure and its delivery around the region's sites, codes and build season.
+SEO and structured data
+Primary target query:  markets N.A. Structures serves
+Fan-out / cluster queries:  off-site structure supplier northeast US  ·  steel timber home builder North America  ·  structural fabricator by region
+Internal links out:  American East  ·  Projects  ·  Start a Project
+Schema.org (JSON-LD):  FAQPage, Organization (areaServed)
+Market: American East
+URL path:  /markets/american-east
+Nav label:  Markets > American East
+Primary reader:  Architects and builders, Northeast
+Funnel stage:  Evaluation
+Section anchors:  #hero · #conditions · #projects · #lead · #why · #cta
+Meta title:  Off-Site Structural Systems for Premium Homes in the American East | N.A. Structures
+Meta description:  Integrated steel-and-wood structural systems for complex residences across New York, New Jersey, Pennsylvania, New England and Long Island. Coordinated in BIM, built off-site.
+Hero · #hero
+Headline: Structural systems for the American East's most demanding residences.
+Subhead: From Long Island to New England, we partner with the architects and builders behind the region's most complex premium residences, delivering integrated steel-and-wood structures that arrive on spec and ahead of schedule.
+CTA: Start a project in the East
+Regional conditions · #conditions
+Heading: We plan for the East's specific conditions from day one.
+A waterfront build on Long Island is a different structural problem from a mountain build in Colorado. Coastal and lakefront sites, Northeast wind and snow loads, architect-driven geometry, and tight access in established neighborhoods: we design the structure and its delivery around the region's sites, codes and build windows. Off-site fabrication matters more here, where site time is expensive and the weather window is short.
+Projects across the region · #projects
+A growing record of complex residences across the Northeast and Great Lakes:
+Lake Michigan: 15,000 sq ft lakefront residence, 130,000 lb of steel, delivered 10 months early. (Read the build →)
+Lake Erie, Ontario: the most documented build in the cluster. [wave: project pages]
+Northern Ohio: descriptive copy on file. [wave: project pages]
+Lake Huron, Michigan: in construction. [wave: project pages]
+Your regional lead · #lead
+Heading: Talk to the person who covers your region.
+Josh Silva leads our work across New England and the American East. When you start a project here, you reach him directly, and he knows the region's sites, codes and builders.
+[CONFIRM] Josh Silva's title, photo and direct contact for public display. He is already listed on the current contact page.
+Why us here · #why
+Heading: Integrated steel and wood, coordinated end to end.
+The East's premium residences have long been built on traditional timber craft. What we add is the engineered integration of structural steel with wood, coordinated digitally from design to delivery. That is the capability behind the spans, cantilevers and site conditions that timber framing alone can't reach predictably.
+[DECISION] This differentiates from Bensonwood/Unity Homes (same region, wood-anchored) by capability without naming them. Confirm whether to keep it implicit or name them on a dedicated comparison page.
+CTA: Start a project in the East
+Media: production slots
+Hero: a Northeast coastal or lakefront residence. Alt: “Complex residence in the American East.”
+Regional projects: thumbnails of the cluster builds.
+Lead: a Josh Silva headshot (already public).
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures serves the American East (New York, New Jersey, Pennsylvania, New England and Long Island) with integrated steel-and-wood structural systems for complex residences. Josh Silva leads the region, and the flagship Lake Michigan build was delivered 10 months ahead of estimate.
+Q: Who leads N.A. Structures in the American East?
+A: Josh Silva leads the work across New England and the American East. Projects started in the region reach him directly.
+Q: Does N.A. Structures build for Northeast coastal and lakefront sites?
+A: Yes. It designs the structure and its delivery around the region's coastal and lakefront sites, Northeast wind and snow loads, and architect-driven geometry.
+SEO and structured data
+Primary target query:  structural systems for complex homes in the American East
+Fan-out / cluster queries:  steel timber home New England  ·  off-site structure New York luxury home  ·  structural fabricator Long Island  ·  lakefront home structure Great Lakes
+Internal links out:  Markets  ·  Lake Michigan  ·  For Architects  ·  Start a Project
+Schema.org (JSON-LD):  Service (areaServed), Person (Josh Silva), FAQPage
+For Whom (segments hub)
+URL path:  /for-whom
+Nav label:  For Whom (new)
+Primary reader:  All four segments
+Funnel stage:  Discovery
+Section anchors:  #hero · #readers · #cta
+Meta title:  For Architects, Builders and Owner's Representatives | N.A. Structures
+Meta description:  A structural partner that speaks to how you carry the risk. Architects, general contractors and owner's representatives each get the proof their decision needs.
+Hero · #hero
+Headline: Built around how you carry the risk.
+Subhead: An architect, a general contractor and an owner's representative each judge a structural partner by different evidence. Each one has a page built around theirs.
+CTA: Start a project
+The readers · #readers
+Architects: The risk you carry is a design value-engineered into something you didn't draw. What we show you is complex geometry built as modeled, and the coordination that made it buildable. (For architects →)
+General contractors: The risk you carry is a structural scope that lands late and fights you on site. What we show you is tonnage, timeline and field hours on comparable builds, delivered on a fixed cost. (For builders →)
+Owner's representatives: The risk you carry is attaching your name to a partner who can't prove capacity. What we show you is certifications, scale and documented delivery. (For owner's reps →)
+CTA: Start a project
+Media: production slots
+Hero: a composite of the three readers: architect, builder, owner's rep.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures works with three kinds of buyer on a complex residence: architects, who need their design built as drawn; general contractors, who need a structural scope that erects on schedule; and owner's representatives, who need verifiable capacity before recommending a partner.
+Q: Who does N.A. Structures work with?
+A: Architects, general contractors and owner's representatives on architecturally complex residences. Each has a dedicated page that addresses the specific risk they carry and the proof they need.
+SEO and structured data
+Primary target query:  structural partner for architects, builders and owner's reps
+Fan-out / cluster queries:  structural engineer for architects  ·  framing partner for general contractors
+Internal links out:  For Architects  ·  For General Contractors  ·  For Owner's Representatives  ·  Start a Project
+Schema.org (JSON-LD):  FAQPage
+For Architects
+URL path:  /for-architects
+Nav label:  For Whom > Architects
+Primary reader:  Architects (P1), the priority persona
+Funnel stage:  Evaluation
+Section anchors:  #hero · #problem · #how · #get · #proof · #contact
+Meta title:  For Architects: Build the Design You Drew | N.A. Structures
+Meta description:  For architects designing complex residences: a structural partner who models your intent, resolves the structure in 3D, and fabricates it to be built as drawn.
+Hero · #hero
+Headline: Your design, built as drawn, with the engineering to carry it.
+Subhead: We model the structure alongside your architectural intent, resolve the steel and wood in coordination, and fabricate it off-site. The geometry you drew gets built, and the engineering proves it stands.
+CTA: Start a project
+The problem · #problem
+Heading: You've watched a design get “simplified” before.
+An ambitious roofline, a long cantilever, a span that opens the plan, and then the structural reality arrives and the drawing gets walked back. The compromise usually isn't the engineering. It's that no one modeled the structure deeply enough, early enough, to build the real thing. By the time the conflicts show up, the easiest fix is to change the design.
+How we work · #how
+Heading: We engineer the design you drew.
+We build your structure in BIM at the level a shop fabricates from, resolve every steel-to-wood connection in 3D, and catch the conflicts (an HSS column missing between two windows, HVAC through the joists) before fabrication. You watch the problem disappear in the model, well before the site. We join at the design stage and coordinate with you and the engineer of record, so the structure supports the architecture instead of editing it.
+What you get · #get
+A structural model coordinated with your drawings, at fabrication level of detail.
+The spans, cantilevers and rooflines carried by a structure designed for them.
+A single party accountable for the whole frame, steel and wood.
+A project page for a comparable build you can send a client.
+Proof · #proof
+Heading: What that looks like built.
+On a 15,000 sq ft lakefront residence, 130,000 lb of structural steel ran through a complex timber frame, and the structure was delivered 10 months ahead of estimate, as drawn. (Read the Lake Michigan build →)
+[TO SOURCE] Architect testimonial, the single highest-value proof for this page. None invented.
+Talk to us · #contact
+The earlier we're in the model, the more of your design survives to the site. Start a project, or reach the lead for your region.
+CTA: Start a project
+Media: production slots
+Hero: an architect reviewing a 3D model with the team. Alt: “Architect reviewing a structural model.”
+Pull-quote slot: [TO SOURCE] architect testimonial, the highest-value proof for this page.
+AEO: answer block and FAQ
+Answer block (publish near top of page): For architects, N.A. Structures engineers and fabricates the structure so the design gets built as drawn. It models the structure at shop level of detail alongside the architectural intent, resolves steel-to-wood connections in 3D, and proves executability before fabrication.
+Q: How does N.A. Structures help architects build complex designs?
+A: It models the structure at shop detail alongside the architectural intent and resolves conflicts in 3D before fabrication, so ambitious geometry (long spans, cantilevers, complex rooflines) gets built instead of simplified.
+Q: Will my design get value-engineered?
+A: The goal is the opposite. By modeling the structure deeply and early, N.A. Structures builds the design as drawn instead of walking it back when structural reality arrives on site.
+Q: When should an architect bring N.A. Structures in?
+A: At the design stage. The earlier the structure is in the model, the more of the design survives to the site.
+SEO and structured data
+Primary target query:  structural partner for architects on complex residential
+Fan-out / cluster queries:  build complex architectural design structure  ·  structural engineer preserve design intent  ·  steel timber for architects
+Internal links out:  Our Method  ·  Engineering  ·  Lake Michigan  ·  Start a Project
+Schema.org (JSON-LD):  Service, FAQPage
+For General Contractors
+URL path:  /for-builders
+Nav label:  For Whom > General Contractors
+Primary reader:  Builders (P2)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #problem · #how · #get · #proof · #contact
+Meta title:  For General Contractors: A Structural Scope That Erects Clean | N.A. Structures
+Meta description:  For builders of complex residences: an engineered, fabricated structural package delivered in erection sequence. Fixed cost, fewer change orders, a known schedule.
+Hero · #hero
+Headline: A structural scope that shows up complete, on schedule, and erects clean.
+Subhead: We engineer, fabricate and deliver the whole structure, steel and wood, in erection sequence, so your crew raises a frame it doesn't have to solve. Fixed cost, fewer change orders, a known schedule.
+CTA: Start a project
+The problem · #problem
+Heading: The structure is where your schedule goes to die.
+Steel from one supplier, trusses from another, lumber from the yard, and your crew reconciling the gaps in the field. Every conflict is a stop-work, an RFI, a change order, and the owner is watching the calendar. The structural scope is usually the least predictable part of a complex residence, and the one that drags the rest of the trades when it slips.
+How we work · #how
+Heading: One coordinated package, sequenced to erect.
+We fabricate the whole frame from one model and deliver it labeled, in crane-pick order. The conflicts are resolved before fabrication, the tolerances are held in the shop, and the structure arrives ready to go together. Your crew assembles a package that already fits instead of making a parts order fit on site. We work to a fixed cost, so the budget surprises stay out of your scope.
+What you get · #get
+The full structural package: steel, floors, walls, roofs and lumber, from one source.
+Delivery in erection sequence, with the layouts your crew builds from.
+A fixed cost set once the model is resolved.
+Fewer RFIs and change orders, because the conflicts are gone before fabrication.
+Proof · #proof
+Heading: A 10-month schedule gain, on the record.
+On the Lake Michigan residence, 130,000 lb of steel through a complex timber frame was delivered 10 months ahead of the original estimate. (Read the build →)
+[TO SOURCE] General-contractor testimonial.
+Talk to us · #contact
+Bring us the drawings and the schedule you're trying to hit. We'll tell you where the structure can give it back to you.
+CTA: Start a project
+Media: production slots
+Hero: erection on site or a crane pick. Alt: “Structural frame being raised on site.”
+Pull-quote slot: [TO SOURCE] general-contractor testimonial.
+AEO: answer block and FAQ
+Answer block (publish near top of page): For general contractors, N.A. Structures delivers the whole structure, steel and wood, engineered, fabricated and sequenced for erection. It resolves conflicts before fabrication, holds tolerances in the shop, and delivers the frame labeled in crane-pick order, on a fixed cost and a known schedule.
+Q: How does N.A. Structures keep a project on schedule?
+A: It fabricates the whole frame off-site from one coordinated model and delivers it in erection sequence, so the crew raises a frame instead of reconciling suppliers in the field. The Lake Michigan build came in 10 months early.
+Q: Is pricing fixed?
+A: N.A. Structures works to a fixed cost, so change orders from structural conflicts stay out of the budget.
+Q: What does the general contractor receive?
+A: The full structural package, delivered in erection sequence with the layouts the crew builds from.
+SEO and structured data
+Primary target query:  structural scope for general contractors on complex homes
+Fan-out / cluster queries:  reduce change orders framing  ·  sequenced structural delivery  ·  fixed cost structural package
+Internal links out:  Our Method  ·  Manufactured Products  ·  Lake Michigan  ·  Start a Project
+Schema.org (JSON-LD):  Service, FAQPage
+For Owner's Representatives
+URL path:  /for-owners-representatives
+Nav label:  For Whom > Owner's Representatives
+Primary reader:  Owner's reps (P4)
+Funnel stage:  Evaluation
+Section anchors:  #hero · #problem · #how · #get · #proof · #contact
+Meta title:  For Owner's Representatives: Verifiable Structural Capacity | N.A. Structures
+Meta description:  For owner's representatives vetting a structural partner on a complex residence: certifications, documented delivery and a single accountable party for the whole frame.
+Hero · #hero
+Headline: Capacity you can verify, before you put your name on the recommendation.
+Subhead: When you advise an owner on who builds the structure of a complex residence, you need proof you can check: certifications, documented delivery, and a single accountable party for the whole frame.
+CTA: Start a project
+The problem · #problem
+Heading: Your reputation rides on the partners you recommend.
+On a high-end residence, a structural problem, a blown schedule, a budget overrun, a safety issue, comes back to the person who made the introduction. Generalists and fragmented supply chains are hard to vet and harder to hold accountable once something slips, because no single party owns the outcome.
+How we work · #how
+Heading: One party, accountable and certified.
+We engineer and fabricate the entire structure in-house, under ISO 9001 quality management, in a 30,000 sq ft facility. One contract, one model, one party responsible from design to erected frame. That is what makes a partner easy to vouch for, and easy to hold to a standard.
+What you get · #get
+A single accountable party for the whole structural scope.
+ISO 9001:2015 quality management you can verify.
+Documented delivery on comparable builds.
+In-house engineering and fabrication, with around 90 specialists under one roof.
+Proof · #proof
+Heading: A record you can check.
+Documented delivery (Lake Michigan, 10 months early), around 86 specialists, engineering and fabrication under one roof, and certifications you can verify before you recommend us.
+[CONFIRM] Whether AISC can be stated as a company credential. [TO SOURCE] Reference clients or owner's-rep quotes, if cleared.
+Talk to us · #contact
+Bring us the project you're vetting. We'll give you the certifications, the comparable builds and a straight read on fit.
+CTA: Start a project
+Media: production slots
+Hero: an owner's rep reviewing certifications or documentation. Alt: “Verifying structural capacity and certifications.”
+Proof slot: ISO 9001 and facility visuals; [TO SOURCE] reference quote.
+AEO: answer block and FAQ
+Answer block (publish near top of page): For owner's representatives, N.A. Structures offers structural capacity you can verify: one accountable party for the whole frame, engineered and fabricated in-house under ISO 9001 in a 30,000 sq ft facility, with documented delivery (the Lake Michigan residence, 10 months early) you can check before recommending.
+Q: How can I verify N.A. Structures' capacity?
+A: Through its certifications (ISO 9001:2015), its documented builds (Lake Michigan, delivered 10 months early), its in-house engineering and fabrication, and its roughly 86 specialists under one roof.
+Q: Who is accountable for the structure?
+A: One party. N.A. Structures engineers and fabricates the entire structure in-house, so there is a single accountable party from design to erected frame in place of a fragmented supply chain.
+SEO and structured data
+Primary target query:  verify structural partner capacity for an owner's representative
+Fan-out / cluster queries:  vet structural fabricator luxury home  ·  ISO 9001 structural capacity  ·  accountable structural partner
+Internal links out:  The Company  ·  Projects  ·  Start a Project
+Schema.org (JSON-LD):  Service, FAQPage
+The Company (About Us)
+URL path:  /about
+Nav label:  About Us (existing, revised)
+Primary reader:  Owner's reps (P4), all
+Funnel stage:  Evaluation
+Section anchors:  #hero · #what · #facility · #how · #leads · #cta
+Meta title:  The Company: Structural Engineering and Off-Site Fabrication | N.A. Structures
+Meta description:  N.A. Structures engineers and fabricates integrated steel-and-wood structures for complex residences. In-house engineering and fabrication, ISO 9001 certified, Lévis, Québec.
+Hero · #hero
+Headline: We build the structure. You run the site.
+Subhead: Founded in 2017 in Lévis, Québec, N.A. Structures engineers and fabricates integrated steel-and-wood structures for complex residences across North America. Our engineering, detailing and fabrication are in-house, with around 90 specialists under one roof.
+CTA: Start a project
+What we are · #what
+Heading: We own the structure, start to finish.
+We design and fabricate the structural system. We leave the site, the schedule and the trades to your general contractor. That boundary is deliberate: it keeps us accountable for the one thing a complex residence most depends on, and it makes us a clean partner to the architect, the engineer of record and the general contractor. We are a structural fabricator with the engineering in-house, which is a rarer thing than it sounds, and it is why our coordination holds from the model to the raised frame.
+The facility and the standard · #facility
+Heading: Where the work is held to standard.
+A 31,000 sq ft facility in Québec, with in-house engineering, a steel shop and wood production under one roof, operating under ISO 9001 quality management. The engineering team works steps from the people who fabricate what they model. Here the certification is an operating system: documented, audited and traceable, applied to every component before it ships.
+[CONFIRM] Facility details, founding year (2016) and headcount (around 86) cleared for public use. [CONFIRM] AISC, if applicable.
+How we work with your team · #how
+Heading: We come in at design and stay through erection.
+We join at the design stage, coordinate with the architect and the engineer of record, resolve the structure in BIM, fabricate it off-site, and hand the general contractor a frame that goes up as drawn. We work to a fixed cost, so the number set at the model is the number built to.
+Who you'll talk to · #leads
+Each region is fronted by a named lead: Josh Silva (New England / USA), Nicolas Auger (Québec), Dawn Canning (Ontario / USA), and Lorne Kelly (International / USA).
+CTA: Start a project
+Media: production slots
+Hero: the facility exterior or the team. Alt: “N.A. Structures facility in Lévis, Québec.”
+Facility interior: the steel shop and wood production, an ISO 9001:2015 visual, and a map of Lévis, QC.
+AEO: answer block and FAQ
+Answer block (publish near top of page): N.A. Structures is a structural engineering and off-site fabrication company founded in 2016 in Lévis, Québec. It engineers and fabricates integrated steel-and-wood structures for complex residences across North America, with around 86 specialists and a 30,000 sq ft facility operating under ISO 9001.
+Q: When was N.A. Structures founded?
+A: In 2017, in Lévis / Saint-Nicolas, Québec.
+Q: Is N.A. Structures a general contractor?
+A: No. It is a structural fabricator. It engineers and fabricates the structure, and leaves the site and the trades to your general contractor, which keeps it a clean partner to the architect, the engineer of record and the general contractor.
+Q: What certifications does N.A. Structures hold?
+A: ISO 9001:2015 quality management. [AISC certification to be confirmed before publishing.]
+SEO and structured data
+Primary target query:  N.A. Structures company engineering and fabrication Québec
+Fan-out / cluster queries:  N.A. Structures about  ·  structural fabricator Quebec  ·  ISO 9001 structural company
+Internal links out:  Our Method  ·  Engineering  ·  Projects  ·  Start a Project
+Schema.org (JSON-LD):  Organization / LocalBusiness (sitewide entity anchor), FAQPage
+Start a Project (qualification form)
+URL path:  /start-a-project
+Nav label:  Start a Project (new; replaces the generic 'Contact Us' as the primary entry)
+Primary reader:  All four segments
+Funnel stage:  First contact
+Section anchors:  #hero · #form · #reassurance · #next · #confirmation
+Meta title:  Start a Project | N.A. Structures
+Meta description:  Tell us about your project in six questions. We review each against project fit and production capacity and come back with a straight answer, from your regional lead.
+Hero · #hero
+Headline: Start a project.
+Intro: Six questions. They tell us your role, your region, the scale and the timeline, which is enough to judge fit against our production schedule and come back with a straight answer, from the person who covers your region.
+The form · #form
+Your role: Architect / General contractor / Owner's representative / Other. (Helper: routes your project to the right lead.)
+Project region: American East / Mountain West / Southwest & West / Other. (Helper: matches you to the regional lead.)
+Approximate scale: Square footage, or estimated steel tonnage if you have it. (Helper: our first read on fit and capacity.)
+Target timeline: When you need the structure on site. (Helper: checked against current production windows.)
+Project type and structural scope [proposed]: New residence, addition, or a specific structural challenge. (Helper: a line on what you're building.)
+Your details [proposed]: Name, firm, email, and a link to drawings if you have them.
+Reassurance (under submit) · #reassurance
+We review every submission against project fit and production capacity, then reply with a clear read: yes, no, or what we'd need to decide.
+What happens next · #next
+Your regional lead reviews the project against fit and current capacity.
+You get a straight answer within [X business days].
+If it's a match, the next step is a first coordination conversation about what you're building.
+Confirmation state · #confirmation
+Thanks. We've got your project. Your regional lead will review the fit and come back within [X business days]. If it's a match, the next step is a first coordination conversation about what you're building.
+[NEED] Approve fields 5 and 6, and set the response SLA ([X business days]).
+Media: production slots
+Hero: a minimal, form-focused layout; an optional small facility or erection image, with alt text as applicable.
+AEO: answer block and FAQ
+Answer block (publish near top of page): To start a project with N.A. Structures, submit six questions: your role, project region, approximate scale, timeline, project type and contact. The regional lead reviews fit against production capacity and responds, typically within [X business days], with a first coordination conversation if it's a match.
+Q: How do I start a project with N.A. Structures?
+A: Submit the six-question form (role, region, scale, timeline, project type, contact). The regional lead reviews fit and responds, typically within [X business days].
+Q: Is the form a quote request?
+A: No. It is a qualification step. N.A. Structures reviews each project against fit and production capacity and replies with a clear read, so no one's time is spent before the project is a fit.
+SEO and structured data
+Primary target query:  start a project with N.A. Structures
+Fan-out / cluster queries:  get a structural quote complex home  ·  contact N.A. Structures
+Internal links out:  All pages (global CTA)
+Schema.org (JSON-LD):  ContactPage, FAQPage
+Open items to confirm
+Before the French adaptation and the build, confirm:
+Architecture sign-off: the three layers (global, segments, markets), the new Markets and For Whom hubs, and keeping Manufactured Products with its four product pages.
+Segment pages: the readers (Architects, General Contractors, Owner's Representatives), and whether to add a Returning Partners page.
+AISC: is the steel shop AISC-certified as a company credential, or was that specific to the Freeman/Telluride project? It is left off the firm credentials until confirmed.
+Company facts: clear “founded 2016,” “around 86 specialists,” and the 30,000 sq ft facility for public use. Revenue stays out either way.
+Form: approve fields 5 and 6, and give the response SLA (business days) for the confirmation state.
+Named leads: Josh Silva (American East), Nicolas Auger (Québec), Dawn Canning (Ontario/USA), Lorne Kelly (International/USA), with titles, photos and contact cleared for public display.
+Photos and testimonials: availability and rights for project photos, and any client quotes already cleared (all currently [TO SOURCE]).
+Competitor naming: keep the Bensonwood differentiation implicit (capability, not name), or go explicit on a comparison page.
+Product detail: confirm any specific engineered-lumber products or system names to use on the Floors, Roofs, Walls and Steel & Lumber pages.

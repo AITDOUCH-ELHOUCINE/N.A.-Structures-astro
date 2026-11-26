@@ -1,0 +1,25 @@
+name: na-structures-astro
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:?set PUBLIC_SITE_URL to the address visitors use}
+    image: na-structures-astro:latest
+    container_name: na-structures-astro
+    restart: unless-stopped
+    environment:
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL}
+    env_file:
+      # Optional server-only settings (Postmark, Turnstile, lead inboxes). Never committed.
+      - path: ${APP_ENV_FILE:-./app.env}
+        required: false
+    ports:
+      # Set NA_BIND=127.0.0.1 once a domain and reverse proxy sit in front of it.
+      - "${NA_BIND:-0.0.0.0}:${NA_PORT:-8099}:4321"
+    volumes:
+      - inquiries:/data
+
+volumes:
+  inquiries:

@@ -1,0 +1,48 @@
+---
+import { breadcrumbTrail } from "../lib/seo";
+import { parseLocale } from "../i18n/config";
+import { ui, formatDate } from "../i18n/ui";
+type Props = { path: string; updated?: string };
+const { path, updated } = Astro.props;
+const { locale } = parseLocale(path);
+const t = ui(locale);
+const trail = breadcrumbTrail(path);
+const date = updated ? formatDate(updated, locale) : null;
+---
+
+{
+  (trail.length > 1 || date) && (
+    <div class="crumbs-bar">
+      <div class="wrap crumbs-bar__inner">
+        {trail.length > 1 ? (
+          <nav aria-label={t.breadcrumb}>
+            <ol>
+              {trail.map((b, i) => (
+                <li>
+                  {i < trail.length - 1 ? <a href={b.path}>{b.name}</a> : <span aria-current="page">{b.name}</span>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        ) : (
+          <span />
+        )}
+        {date && (
+          <p class="updated">
+            {t.lastUpdated} <time datetime={updated}>{date}</time>
+          </p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .crumbs-bar { background: var(--slate); border-top: 1px solid var(--border); padding: var(--space-4) 0; }
+  .crumbs-bar__inner { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+  ol { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+  li + li::before { content: "/"; margin-right: var(--space-2); }
+  a { color: var(--ink-muted); }
+  a:hover { color: var(--accent-text); }
+  .updated { margin: 0; }
+</style>

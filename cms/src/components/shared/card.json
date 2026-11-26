@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_cards",
+  "info": {
+    "displayName": "Card",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "numeral": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "href": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    }
+  }
+}

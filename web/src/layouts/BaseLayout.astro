@@ -1,0 +1,175 @@
+---
+import SiteNav from "../components/SiteNav.astro";
+import "../styles/tokens.css";
+import { site } from "../lib/site";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { registry, normalizePath } from "../content/registry";
+import { jsonLd, serializeLd, lastUpdated } from "../lib/seo";
+import { parseLocale, localePath, activeLocales, defaultLocale } from "../i18n/config";
+import { ui, pageLabel } from "../i18n/ui";
+
+type Props = {
+  title: string;
+  description?: string;
+};
+
+const { title, description = "" } = Astro.props;
+const fullTitle =
+  title === site.name || title.includes(site.name)
+    ? title
+    : `${title} | ${site.name}`;
+const path = normalizePath(Astro.url.pathname); // URL path, locale prefix included
+const { locale, path: basePath } = parseLocale(path);
+const t = ui(locale);
+const content = registry[path];
+const abs = (p: string) => `${site.url}${p === "/" ? "" : p}`;
+const canonical = abs(path);
+const ld = serializeLd(jsonLd(path, content));
+// Only locales that are approved AND have this page get alternates.
+const alternates = activeLocales()
+  .filter((l) => registry[localePath(basePath, l)])
+  .map((l) => ({ locale: l, href: localePath(basePath, l) }));
+const footer = ["/our-method", "/projects", "/markets", "/about", "/start-a-project"].map((p) => ({
+  href: localePath(p, locale),
+  label: pageLabel(locale, p, p),
+}));
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="generator" content={Astro.generator} />
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === "fr" ? "fr_CA" : "en_US"} />
+    {alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={abs(a.href)} />)}
+    {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={abs(localePath(basePath, defaultLocale))} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={ld} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <SiteNav alternates={alternates} />
+    <main>
+      <slot />
+    </main>
+    <Breadcrumbs path={path} updated={content ? lastUpdated(content) : undefined} />
+    <footer class="site-footer">
+      <div class="wrap site-footer__grid">
+        <div>
+          <img
+            class="site-footer__logo"
+            src="/media/images/na-logo.svg"
+            alt={site.name}
+            width="140"
+            height="72"
+          />
+          <p class="tagline">{site.tagline}</p>
+        </div>
+        <nav class="site-footer__nav" aria-label={t.footerNav}>
+          {footer.map((f) => <a href={f.href}>{f.label}</a>)}
+        </nav>
+        <div class="site-footer__meta">
+          <p>{site.address.street}, {site.address.locality} ({site.address.region})</p>
+          <p>© {new Date().getFullYear()} {site.name}</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-12) 0;
+    background: var(--slate);
+  }
+
+  .site-footer__grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    align-items: end;
+    flex-wrap: wrap;
+  }
+
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 22px;
+    max-width: 420px;
+  }
+
+  .site-footer__nav a {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    font: 500 14px/20px var(--font-sans);
+  }
+
+  .site-footer__nav a:hover {
+    color: var(--green);
+  }
+
+  .site-footer__logo {
+    width: 140px;
+    height: auto;
+    margin-bottom: 16px;
+  }
+
+  .tagline {
+    margin: 0;
+    font: italic 500 18px/26px var(--font-display);
+    color: var(--ink-muted);
+    max-width: 28ch;
+  }
+
+  .site-footer__meta {
+    margin: 0;
+    font: 400 14px/22px var(--font-sans);
+    color: var(--ink-muted);
+    text-align: right;
+  }
+
+  .site-footer__meta p {
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    .site-footer {
+      padding: 48px 0 calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .site-footer__grid {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+
+    .site-footer__logo {
+      width: 120px;
+    }
+
+    .site-footer__nav {
+      max-width: none;
+      gap: 14px 20px;
+    }
+
+    .site-footer__meta {
+      text-align: left;
+    }
+  }
+</style>

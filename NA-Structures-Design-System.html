@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NA Structures — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#0f110e;--green:#94c953;--grey:#d9d9d9;--white:#ffffff;--tint:#eaf4dd;--ink-body:#333333;--card-dark:#292929ab;--overlay-nav:#000000a1;
+  --on-accent:#0f110e;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--container-max:1280px;--nav-height:130px;
+  --radius-card:16px;--radius-button:24px;--radius-circle:50%;--radius-input:8px;
+  --font-sans:"Plus Jakarta Sans",Arial,sans-serif;--font-display:"New York","Newsreader",Georgia,serif;
+}
+[data-theme="dark"]{--surface:#0f110e;--surface-raised:#1f211f;--ink:#ffffff;--ink-muted:#9fa39b;--accent-text:#94c953;--border:#ffffff33;--focus-ring:#94c953}
+[data-theme="light"]{--surface:#ffffff;--surface-raised:#eaf4dd;--ink:#333333;--ink-muted:#565a53;--accent-text:#3f6b12;--border:#dddddd;--focus-ring:#0f110e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/28px var(--font-sans)}
+a{color:var(--accent-text)}
+.wrap{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-8)}
+.topbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.topbar nav{display:flex;gap:20px;flex-wrap:wrap}
+.topbar nav a{font:500 14px/20px var(--font-sans);color:var(--ink);text-decoration:none}
+.topbar nav a:hover{color:var(--accent-text)}
+.toggle{font:600 14px/20px var(--font-sans);background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:24px;padding:8px 16px;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+section.block{padding:var(--space-16) 0;border-bottom:1px solid var(--border)}
+h1.display-1,.display-1{font:400 80px/88px var(--font-display);letter-spacing:-2px;margin:0}
+.display-2{font:600 40px/48px var(--font-display);letter-spacing:-.4px;margin:0 0 var(--space-6)}
+.display-3{font:italic 500 32px/38px var(--font-display);margin:0}
+.numeral{font:500 20px/24px var(--font-display)}
+.title{font:400 20px/35px var(--font-sans)}
+.body{font:400 16px/28px var(--font-sans)}
+.body-strong{font:600 16px/19px var(--font-sans)}
+.small{font:400 14px/20px var(--font-sans)}
+.muted{color:var(--ink-muted)}
+.eyebrow{font:600 13px/20px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin:0 0 var(--space-2)}
+.lead{max-width:640px;color:var(--ink-muted);margin:var(--space-4) 0 0}
+.hero{padding:var(--space-24) 0 var(--space-16)}
+.hero em{font-style:italic}
+.logo-box{background:var(--slate);border-radius:var(--radius-card);padding:var(--space-12);display:flex;align-items:center;justify-content:center}
+.logo-box img{width:176px;height:90px}
+/* swatches */
+.grid{display:grid;gap:var(--space-4)}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.sw{border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;background:var(--surface-raised)}
+.sw .chip{height:88px;display:flex;align-items:flex-end;padding:12px;font:600 14px/20px var(--font-sans)}
+.sw .meta{padding:12px 16px}
+.sw .meta b{display:block;font:600 14px/20px var(--font-sans)}
+.sw .meta code{font:400 13px/20px ui-monospace,Menlo,Consolas,monospace;color:var(--ink-muted)}
+.sw .meta p{margin:4px 0 0;font:400 13px/18px var(--font-sans);color:var(--ink-muted)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top;font:400 14px/20px var(--font-sans)}
+.tbl th{font-weight:600}
+.tbl code{font:400 13px/20px ui-monospace,Menlo,Consolas,monospace;color:var(--ink-muted)}
+.spec{display:grid;grid-template-columns:200px 1fr;gap:var(--space-6);padding:var(--space-4) 0;border-bottom:1px solid var(--border);align-items:center}
+.spec .k b{display:block;font:600 14px/20px var(--font-sans)}
+.spec .k code{font:400 12px/18px ui-monospace,Menlo,Consolas,monospace;color:var(--ink-muted)}
+.bar{height:16px;background:var(--green);border-radius:2px}
+.rad{width:120px;height:80px;background:var(--surface-raised);border:1px solid var(--ink-muted)}
+/* components */
+.nas-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border:1px solid transparent;border-radius:var(--radius-button);font:600 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .15s}
+.nas-btn--primary{background:var(--green);color:var(--on-accent)}
+.nas-btn--primary:hover{background:var(--tint)}
+.nas-btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.nas-btn--ghost:hover{background:var(--surface-raised)}
+.nas-btn[disabled]{opacity:.45;cursor:not-allowed}
+.demo{border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;background:var(--surface)}
+.demo .pad{padding:var(--space-8)}
+.demo-cap{padding:12px 16px;border-top:1px solid var(--border);font:400 13px/20px var(--font-sans);color:var(--ink-muted)}
+.nas-nav{display:flex;align-items:center;justify-content:space-between;height:var(--nav-height);padding:0 var(--space-16);background:var(--overlay-nav);color:#fff}
+.nas-nav__links{display:flex;align-items:center;gap:var(--space-8)}
+.nas-nav__link{color:#fff;font:500 14px/20px var(--font-sans);text-decoration:none}.nas-nav__link:hover{color:var(--green)}
+.nas-nav img{width:176px;height:90px;display:block}
+.nas-card{background:var(--surface-raised);color:var(--ink);border-radius:var(--radius-card);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);border:1px solid var(--border)}
+[data-theme="dark"] .nas-card{background:#292929ab;border-color:transparent}
+.nas-card__circle{width:64px;height:64px;border-radius:50%;background:var(--green);color:var(--on-accent);display:flex;align-items:center;justify-content:center}
+.nas-card h3,.nas-card p{margin:0}
+.nas-field{display:flex;flex-direction:column;gap:8px}
+.nas-field label{font:600 14px/20px var(--font-sans)}
+.nas-field input{font:400 16px/24px var(--font-sans);color:var(--ink);background:var(--surface-raised);border:1px solid var(--ink-muted);border-radius:var(--radius-input);padding:12px}
+.nas-field .hint{font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+.band{padding:var(--space-12) var(--space-8)}
+ul.rules{margin:0;padding-left:20px}ul.rules li{margin:6px 0}
+code.i{font:400 13px/20px ui-monospace,Menlo,Consolas,monospace;background:var(--surface-raised);padding:1px 6px;border-radius:4px}
+@media(max-width:860px){.g3,.g4,.g2{grid-template-columns:1fr 1fr}.display-1{font-size:48px;line-height:54px}.spec{grid-template-columns:1fr}.nas-nav{padding:0 24px;height:auto;flex-direction:column;gap:12px;padding-top:16px;padding-bottom:16px}.nas-nav__links{flex-wrap:wrap;gap:16px}}
+@media(max-width:560px){.g3,.g4,.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <strong class="body-strong">NA Structures · Design System</strong>
+  <nav><a href="#colors">Colors</a><a href="#type">Type</a><a href="#scale">Spacing &amp; radius</a><a href="#logo">Logo</a><a href="#components">Components</a><a href="#rules">Rules</a></nav>
+  <button class="toggle" id="toggle" aria-pressed="false">Light theme</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">Brand book</p>
+  <h1 class="display-1">NA<br>Structures</h1>
+  <p class="lead">Prefabricated structural systems for architects, general contractors and owner's representatives. The interface is dark, exact and engineered: a near-black ground, one green, white text, serif headlines with italic emphasis.</p>
+  <p class="display-3" style="margin-top:32px">If It's <em>Not a System,</em> It's Not a Solution.</p>
+</div></section>
+
+<section class="block" id="colors"><div class="wrap">
+  <h2 class="display-2">Colors</h2>
+  <p class="body muted" style="margin:0 0 24px;max-width:700px">Three brand colors come straight from the live site's CSS (<code class="i">--slate</code>, <code class="i">--green</code>, <code class="i">--grey</code>). Green is the only accent. Text on a green fill is slate, never white (white on green is 2:1).</p>
+  <h3 class="title" style="margin:0 0 12px">Brand palette</h3>
+  <div class="grid g4" style="margin-bottom:40px">
+    <div class="sw"><div class="chip" style="background:#0f110e;color:#fff">Aa</div><div class="meta"><b>slate</b><code>#0f110e</code><p>Ground. White text reads at 18:1.</p></div></div>
+    <div class="sw"><div class="chip" style="background:#94c953;color:#0f110e">Aa</div><div class="meta"><b>green</b><code>#94c953</code><p>Accent: buttons, circles, emphasis. Slate on it: 9.6:1.</p></div></div>
+    <div class="sw"><div class="chip" style="background:#d9d9d9;color:#0f110e">Aa</div><div class="meta"><b>grey</b><code>#d9d9d9</code><p>Neutral light. 13:1 on slate.</p></div></div>
+    <div class="sw"><div class="chip" style="background:#ffffff;color:#0f110e">Aa</div><div class="meta"><b>white</b><code>#ffffff</code><p>Text on slate; light band ground.</p></div></div>
+    <div class="sw"><div class="chip" style="background:#eaf4dd;color:#0f110e">Aa</div><div class="meta"><b>tint</b><code>#eaf4dd</code><p>Pale green band or hover fill.</p></div></div>
+    <div class="sw"><div class="chip" style="background:#333333;color:#fff">Aa</div><div class="meta"><b>ink-body</b><code>#333333</code><p>Body text on light bands.</p></div></div>
+    <div class="sw"><div class="chip" style="background:#292929;color:#fff">Aa</div><div class="meta"><b>card-dark</b><code>#292929ab</code><p>Translucent card over slate (67%).</p></div></div>
+    <div class="sw"><div class="chip" style="background:#000;color:#fff">Aa</div><div class="meta"><b>overlay-nav</b><code>#000000a1</code><p>63% veil behind the navigation.</p></div></div>
+  </div>
+  <h3 class="title" style="margin:0 0 12px">Semantic tokens by theme</h3>
+  <table class="tbl">
+    <thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><b>surface</b></td><td><code>slate #0f110e</code></td><td><code>white #ffffff</code></td><td>Page background</td></tr>
+      <tr><td><b>surface-raised</b></td><td><code>card-dark</code></td><td><code>tint #eaf4dd</code></td><td>Cards, raised bands</td></tr>
+      <tr><td><b>ink</b></td><td><code>white</code></td><td><code>ink-body #333333</code></td><td>Body and headings</td></tr>
+      <tr><td><b>ink-muted</b></td><td><code>#9fa39b</code></td><td><code>#565a53</code></td><td>Secondary text (5.8:1 or better). Added, not on the live site.</td></tr>
+      <tr><td><b>accent-text</b></td><td><code>green</code></td><td><code>#3f6b12</code></td><td>Links on surface (6:1 on white). Added.</td></tr>
+      <tr><td><b>on-accent</b></td><td><code>slate</code></td><td><code>slate</code></td><td>Text on green</td></tr>
+      <tr><td><b>border</b></td><td><code>#ffffff33</code></td><td><code>#dddddd</code></td><td>Decorative hairlines</td></tr>
+      <tr><td><b>focus-ring</b></td><td><code>green</code></td><td><code>slate</code></td><td>3px outline, 3px offset</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="block" id="type"><div class="wrap">
+  <h2 class="display-2">Typography</h2>
+  <p class="body muted" style="margin:0 0 24px;max-width:700px">Headlines in <b>New York</b> (serif, Apple systems) with <b>Newsreader</b> as the web fallback. Everything else in <b>Plus Jakarta Sans</b>. Sizes are measured on the live site.</p>
+  <div class="spec"><div class="k"><b>display-1</b><code>80 / 88 · 400 · -2px</code></div><div class="display-1" style="font-size:64px;line-height:70px">If It's Not a System</div></div>
+  <div class="spec"><div class="k"><b>display-2</b><code>40 / 48 · 600 · -0.4px</code></div><div class="display-2" style="margin:0">Our Supplier Partners</div></div>
+  <div class="spec"><div class="k"><b>display-3</b><code>32 / 38 · 500 · italic</code></div><div class="display-3">Not a system, not a solution</div></div>
+  <div class="spec"><div class="k"><b>numeral</b><code>20 / 24 · 500</code></div><div class="numeral">01 02 03 04 05</div></div>
+  <div class="spec"><div class="k"><b>title</b><code>20 / 35 · 400</code></div><div class="title">Project Coordination</div></div>
+  <div class="spec"><div class="k"><b>body</b><code>16 / 28 · 400</code></div><div class="body">Coordination between architect, builder and trades, modeled in 3D before a single piece is cut.</div></div>
+  <div class="spec"><div class="k"><b>body-strong</b><code>16 / 19 · 600</code></div><div class="body-strong">Start a Project</div></div>
+  <div class="spec"><div class="k"><b>small</b><code>14 / 20 · 400</code></div><div class="small">1203 S, Industrial Road, Lévis (QC)</div></div>
+</div></section>
+
+<section class="block" id="scale"><div class="wrap">
+  <h2 class="display-2">Spacing &amp; radius</h2>
+  <p class="body muted" style="margin:0 0 24px;max-width:700px">Container width, nav height and radii are measured on the live site. The 4px spacing scale is a proposal for the rebuild.</p>
+  <div class="grid g2" style="gap:48px;align-items:start">
+    <div>
+      <h3 class="title" style="margin:0 0 12px">Spacing</h3>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-1</b><code>4px</code></div><div><div class="bar" style="width:4px"></div></div></div>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-2</b><code>8px</code></div><div><div class="bar" style="width:8px"></div></div></div>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-3</b><code>12px</code></div><div><div class="bar" style="width:12px"></div></div></div>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-4</b><code>16px</code></div><div><div class="bar" style="width:16px"></div></div></div>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-6</b><code>24px</code></div><div><div class="bar" style="width:24px"></div></div></div>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-8</b><code>32px</code></div><div><div class="bar" style="width:32px"></div></div></div>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-12</b><code>48px</code></div><div><div class="bar" style="width:48px"></div></div></div>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-16</b><code>64px</code></div><div><div class="bar" style="width:64px"></div></div></div>
+      <div class="spec" style="grid-template-columns:140px 1fr;padding:8px 0"><div class="k"><b>space-24</b><code>96px</code></div><div><div class="bar" style="width:96px"></div></div></div>
+      <p class="small muted" style="margin-top:16px"><b>container-max</b> 1280px · <b>nav-height</b> 130px (measured)</p>
+    </div>
+    <div>
+      <h3 class="title" style="margin:0 0 12px">Radius</h3>
+      <div class="spec" style="grid-template-columns:160px 1fr"><div class="k"><b>radius-card</b><code>16px · measured</code></div><div class="rad" style="border-radius:16px"></div></div>
+      <div class="spec" style="grid-template-columns:160px 1fr"><div class="k"><b>radius-button</b><code>24px · measured</code></div><div class="rad" style="border-radius:24px;height:48px"></div></div>
+      <div class="spec" style="grid-template-columns:160px 1fr"><div class="k"><b>radius-circle</b><code>50% · 64px circle</code></div><div class="rad" style="border-radius:50%;width:64px;height:64px"></div></div>
+      <div class="spec" style="grid-template-columns:160px 1fr"><div class="k"><b>radius-input</b><code>8px · proposed</code></div><div class="rad" style="border-radius:8px;height:44px"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="logo"><div class="wrap">
+  <h2 class="display-2">Logo</h2>
+  <div class="grid g2" style="gap:32px;align-items:center">
+    <div class="logo-box"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTc2IiBoZWlnaHQ9IjkwIiB2aWV3Qm94PSIwIDAgMTc2IDkwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfNzc0XzgwNSkiPgo8cGF0aCBkPSJNMTI4LjU2NSA1OS4yMDkxQzEyNS44NzUgNTkuMjA5MSAxMjMuNTQxIDU5LjMgMTIxLjIyMSA1OS4xNDYyQzEyMC42MTMgNTkuMTA0MyAxMTkuODM2IDU4LjQxOTQgMTE5LjUxMSA1Ny44Mjg4QzExMi45NzkgNDUuODc3MiAxMDYuNTAyIDMzLjg5MDggMTAwLjAxMiAyMS45MTQ3Qzk4LjE2MTcgMTguNTAwNSA5Ni4zMTA5IDE1LjA4OTggOTQuMzEzMiAxMS40MDY1QzkzLjc2NzQgMTIuMzI5IDkzLjM0NzUgMTIuOTg5NSA5Mi45NzY3IDEzLjY3NDVDODUuMDEzNyAyOC4zNjIzIDc3LjA0MDMgNDMuMDQ2NiA2OS4xMjYzIDU3Ljc1ODlDNjguNTA3MSA1OC45MTIxIDY3LjgxMDggNTkuMjc5IDY2LjU0NzggNTkuMjQwNkM2My40MDI1IDU5LjE0OTcgNjAuMjUwMiA1OS4xNTMyIDU3LjEwNDkgNTkuMjQwNkM1NS43NzU1IDU5LjI3NTUgNTQuODQxMyA1OC44NzAyIDUzLjkwMDIgNTcuOTIzMUMzOC44ODM5IDQyLjg1MDkgMjMuODM5NyAyNy44MTcxIDguNzk1NDYgMTIuNzc2NEM4LjM1ODEzIDEyLjMzOTUgNy44OTI4MSAxMS45MzQyIDcuMTMwMSAxMS4yMjQ4VjU5LjA5MzhIMC40MDkxOFYwLjE5NTc4N0MzLjI5MjA3IC0wLjA1MjMyOTggNS43Mzc2NCAtMC4yMTMwODIgOC4xNjU3MSAyLjI2ODA5QzIyLjYwNDcgMTcuMDAxMyAzNy4yNjc2IDMxLjUxNDQgNTEuODQ2NSA0Ni4xMDc5QzUyLjI5NDMgNDYuNTU1MiA1Mi42ODI2IDQ3LjA1ODQgNTMuMDk5IDQ3LjUzNzJMNTMuNTExOCA0Ny4zNTJWMC4yMTMyNkg2MC4yODg3VjU4LjQ0NzNMNjAuNjM4NiA1OC41NTIyQzYwLjkwMSA1OC4xNTAzIDYxLjE5ODQgNTcuNzY5NCA2MS40MjU4IDU3LjM1QzcxLjQ2MzQgMzguODIxNiA4MS41MTUxIDIwLjI5NjcgOTEuNDkzMyAxLjczNjkxQzkyLjIxNCAwLjM5NDk3OSA5My4wMTE3IC0wLjAwNjg5OTkzIDk0LjQ2NzEgOC45Mjc2M2UtMDVDOTUuOTYxIDAuMDA3MDc4NDggOTYuODIxNyAwLjM2MzUyOCA5Ny41ODc5IDEuNzkyODJDMTA3LjQ0NCAyMC4xNTcgMTE3LjM4MyAzOC40NzIyIDEyNy4yOTkgNTYuODA0OUMxMjcuNjggNTcuNTA3MyAxMjguMDQ0IDU4LjIyMDIgMTI4LjU2NSA1OS4yMDkxWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTE3NC44MzkgNTkuMjA4OUMxNzIuMjk5IDU5LjIwODkgMTcwLjE0IDU5LjMxMDMgMTY4LjAwMiA1OS4xNDI1QzE2Ny40IDU5LjA5MzYgMTY2LjY2MiA1OC4zNjMyIDE2Ni4zMjMgNTcuNzU1MkMxNTcuNzkzIDQyLjQ2MjggMTQ5LjMxMiAyNy4xNDYgMTQwLjgyMSAxMS44MzYxQzEzOC43MTEgOC4wMzA0OCAxMzYuNTk4IDQuMjI0ODYgMTM0LjMwNyAwLjA5NDIzNjFDMTM2Ljk4MyAwLjA5NDIzNjEgMTM5LjM4NyAwLjAyNzgzODYgMTQxLjc3NiAwLjE2MDYzNEMxNDIuMTg2IDAuMTg1MDk2IDE0Mi42MyAxLjAxMzMyIDE0Mi45MjQgMS41NDQ1QzE1MS43ODIgMTcuNTE4MyAxNjAuNjI0IDMzLjQ5OTEgMTY5LjQ2OCA0OS40OEMxNzEuMjA3IDUyLjYyMTYgMTcyLjkzOSA1NS43NjY3IDE3NC44MzkgNTkuMjA4OVoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNjAuMzY0IDU5LjIwODlDMTU3LjgyNCA1OS4yMDg5IDE1NS42NjYgNTkuMzEwMyAxNTMuNTI4IDU5LjE0MjVDMTUyLjkyNiA1OS4wOTM2IDE1Mi4xODggNTguMzYzMiAxNTEuODQ5IDU3Ljc1NTJDMTQzLjMxOSA0Mi40NjI4IDEzNC44MzggMjcuMTQ2IDEyNi4zNDcgMTEuODM2MUMxMjQuMjM3IDguMDMwNDggMTIyLjEyNCA0LjIyNDg2IDExOS44MzMgMC4wOTQyMzYxQzEyMi41MDkgMC4wOTQyMzYxIDEyNC45MTMgMC4wMjc4Mzg2IDEyNy4zMDIgMC4xNjA2MzRDMTI3LjcxMSAwLjE4NTA5NiAxMjguMTU2IDEuMDEzMzIgMTI4LjQ1IDEuNTQ0NUMxMzcuMzA4IDE3LjUxODMgMTQ2LjE0OSAzMy40OTkxIDE1NC45OTQgNDkuNDhDMTU2LjczMyA1Mi42MjE2IDE1OC40NjUgNTUuNzY2NyAxNjAuMzY0IDU5LjIwODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTQ1Ljg5NCA1OS4yMDg5QzE0My4zNTQgNTkuMjA4OSAxNDEuMTk2IDU5LjMxMDMgMTM5LjA1OCA1OS4xNDI1QzEzOC40NTYgNTkuMDkzNiAxMzcuNzE4IDU4LjM2MzIgMTM3LjM3OSA1Ny43NTUyQzEyOC44NDkgNDIuNDYyOCAxMjAuMzY4IDI3LjE0NiAxMTEuODc3IDExLjgzNjFDMTA5Ljc2NyA4LjAzMDQ4IDEwNy42NTQgNC4yMjQ4NiAxMDUuMzYyIDAuMDk0MjM2MUMxMDguMDM5IDAuMDk0MjM2MSAxMTAuNDQyIDAuMDI3ODM4NiAxMTIuODMyIDAuMTYwNjM0QzExMy4yNDEgMC4xODUwOTYgMTEzLjY4NiAxLjAxMzMyIDExMy45OCAxLjU0NDVDMTIyLjgzOCAxNy41MTgzIDEzMS42NzkgMzMuNDk5MSAxNDAuNTI0IDQ5LjQ4QzE0Mi4yNjMgNTIuNjIxNiAxNDMuOTk0IDU1Ljc2NjcgMTQ1Ljg5NCA1OS4yMDg5WiIgZmlsbD0iIzk0Qzk1MyIvPgo8cGF0aCBkPSJNMzguODEwOCA4MS4yNTk5Vjg5Ljc4NjdIMzYuNzY3NlY2OC45Njk0QzM5LjI3NjEgNjguOTY5NCA0MS43MDc3IDY4Ljg0MDEgNDQuMTE4MyA2OS4wMTgzQzQ1LjU1MjcgNjkuMTI2NiA0Ni4zMTE5IDcwLjI4MzQgNDYuMzQ2OSA3MS43MjMxQzQ2LjM5NTkgNzMuODcyMyA0Ni40MzA5IDc2LjAyODUgNDYuMzIyNCA3OC4xNzQyQzQ2LjI4NzQgNzguODYyNiA0NS45NjkxIDc5Ljg1NTEgNDUuNDYxNyA4MC4xNDUxQzQ0LjA3MjggODAuOTM0OSA0NC4zODc3IDgxLjk0ODMgNDQuNjcxIDgzLjA3NzFDNDUuMjIwMyA4NS4yNzE3IDQ1LjczODEgODcuNDczMyA0Ni4zMDQ5IDg5LjgwNzdINDQuMDcyOEM0My42MDc1IDg3Ljc1MjkgNDMuMTMxNiA4NS42NzAxIDQyLjY2NjMgODMuNTgzOEM0Mi4yNjI4IDgxLjc2NDMgNDAuOTc4OCA4MC45ODk3IDM4LjgxNDMgODEuMjU5OUgzOC44MTA4Wk0zOC45MDUzIDcwLjk5NjNWNzguODk0MUM0MC4zNzQ3IDc4Ljg5NDEgNDEuNzcwNyA3OS4wMDI0IDQzLjEyODEgNzguODMxMkM0My41NjU1IDc4Ljc3NTIgNDQuMTk1MiA3Ny45OTU5IDQ0LjIzMzcgNzcuNTEwMkM0NC4zNzAyIDc1LjgzNjMgNDQuMjYxNyA3NC4xNDQ5IDQ0LjI5MzIgNzIuNDYwNUM0NC4zMTA3IDcxLjQ0NzEgNDMuOTE4OCA3MC45NTQzIDQyLjg1NTIgNzAuOTg5M0M0MS42Mzc3IDcxLjAzMTIgNDAuNDIwMiA3MC45OTk4IDM4LjkwMTggNzAuOTk5OEwzOC45MDUzIDcwLjk5NjNaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTMwLjUxIDY4LjkxMDFDMTMyLjg3NSA2OC45MTAxIDEzNS4xMzkgNjguODQzNyAxMzcuMzk5IDY4LjkzMTFDMTM4Ljk2IDY4Ljk5MDUgMTM5LjkyMiA3MC4wMjg0IDE0MC4wMTMgNzEuNTAzMUMxNDAuMTUzIDczLjgyMzYgMTQwLjEwNyA3Ni4xNjE0IDEzOS45OTIgNzguNDgxOUMxMzkuOTYgNzkuMTAzOSAxMzkuNTQ3IDc5LjkzNTYgMTM5LjA0NyA4MC4yNTM2QzEzNy45OCA4MC45MjQ2IDEzNy45NzMgODEuNjQ4IDEzOC4yNjcgODIuNzI0M0MxMzguODk3IDg1LjAyMDMgMTM5LjM3OSA4Ny4zNTQ3IDEzOS45NjQgODkuODU2OEMxMzkuMjI1IDg5Ljg4ODIgMTM4LjYxMyA4OS45MTYyIDEzNy43ODQgODkuOTUxMUMxMzcuMzA4IDg3Ljg1NDQgMTM2LjgyNSA4NS43ODIxIDEzNi4zNzQgODMuNzAyOEMxMzUuNzQ0IDgwLjgxMjggMTM1Ljc1NSA4MC44MTI4IDEzMi41MTEgODEuMjY3MVY4OS44MjE4QzEzMS43NjYgODkuODcwOCAxMzEuMjEgODkuOTA1NyAxMzAuNTEgODkuOTUxMVY2OC45MTM2VjY4LjkxMDFaTTEzMi41OTUgNzEuMTI1N1Y3OC45MDgyQzEzMy4zMTMgNzguOTA4MiAxMzMuODg2IDc4LjkxNTIgMTM0LjQ2IDc4LjkwODJDMTM4LjIzOSA3OC44NjI4IDEzNy45NDggNzkuNDE4NCAxMzcuOTU1IDc1LjUwMUMxMzcuOTYgNzIuMjEzNyAxMzYuMTczIDcwLjc1NjUgMTMyLjU5NSA3MS4xMjkyVjcxLjEyNTdaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTExLjI5MiA2OC45NjI1SDExMy40NTVDMTEzLjQ1NSA2OS42NTQ0IDExMy40NTUgNzAuMjY5NSAxMTMuNDU1IDcwLjg4NDVDMTEzLjQ1NSA3NS45NDQ3IDExMy40OTMgODEuMDA4NCAxMTMuNDMgODYuMDY4NkMxMTMuNDEzIDg3LjQ0ODkgMTEzLjkwNiA4Ny44OTk3IDExNS4yNiA4Ny44NzUzQzExOS40NzIgODcuODAxOSAxMTguODYgODguMTUxMyAxMTguODgxIDg0LjM5MTJDMTE4LjkwNiA3OS45MTExIDExOC44ODggNzUuNDMxIDExOC44ODggNzAuOTUwOUMxMTguODg4IDcwLjMyNTQgMTE4Ljg4OCA2OS43MDMzIDExOC44ODggNjguOTgzNEgxMjAuODc5QzEyMC45MjQgNjkuNTQ2MSAxMjAuOTk4IDcwLjA1MjggMTIwLjk5OCA3MC41NTk1QzEyMS4wMDUgNzUuNzk0NCAxMjEuMDE1IDgxLjAzMjggMTIwLjk5OCA4Ni4yNjc4QzEyMC45ODcgODguOTgzMSAxMjAuMDI5IDg5LjkwNTYgMTE3LjMgODkuOTMwMUMxMTEuNTA2IDg5Ljk4MjUgMTExLjI5NiA4OS43Nzk4IDExMS4yOTYgODMuOTkyOEMxMTEuMjk2IDc5LjA1MTQgMTExLjI5NiA3NC4xMSAxMTEuMjk2IDY4Ljk1OUwxMTEuMjkyIDY4Ljk2MjVaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTUuODMxNCA2OC45NTJINTcuODUzNkM1Ny44NTM2IDY5LjYyNjUgNTcuODUzNiA3MC4yMzQ2IDU3Ljg1MzYgNzAuODQyNkM1Ny44NTM2IDc1LjkwMjggNTcuODg4NiA4MC45NjY1IDU3LjgyOTIgODYuMDI2N0M1Ny44MTUyIDg3LjM2ODYgNTguMjI0NSA4Ny44OTYzIDU5LjYyMDUgODcuODcxOEM2My45MDYzIDg3Ljc5ODQgNjMuMjQ1MSA4OC4xODk4IDYzLjI3MzEgODQuMjUxNEM2My4zMDExIDc5Ljc3MTMgNjMuMjgwMSA3NS4yOTEyIDYzLjI4MDEgNzAuODExMkM2My4yODAxIDcwLjIzOCA2My4yODAxIDY5LjY2ODQgNjMuMjgwMSA2OC45NjZDNjMuOTk3MyA2OC45MzExIDY0LjU2MDYgNjguOTAzMSA2NS4yODgzIDY4Ljg2ODJDNjUuMzM3MyA2OS40NjIyIDY1LjQxNDIgNjkuOTU4NSA2NS40MTQyIDcwLjQ1NDdDNjUuNDI0NyA3NS42ODk2IDY1LjQzMTcgODAuOTI4IDY1LjQxNDIgODYuMTYyOUM2NS40MDcyIDg4Ljk3OTYgNjQuNDQxNiA4OS45MTYyIDYxLjYyODcgODkuOTMwMUM1NS45MTU0IDg5Ljk2MTYgNTUuNzI2NSA4OS43NzY0IDU1LjcyNjUgODQuMDk0MUM1NS43MjY1IDc5LjY3MzUgNTUuNzIzIDc1LjI0OTMgNTUuNzMgNzAuODI4NkM1NS43MyA3MC4yMTAxIDU1Ljc5MjkgNjkuNTkxNSA1NS44MjQ0IDY4Ljk0NUw1NS44MzE0IDY4Ljk1MloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMC4wMDI2IDc0LjcxMTJINy45NjI4NkM3Ljg1NDQxIDc0LjUyOTUgNy43NTI5NCA3NC40MzUxIDcuNzQ1OTUgNzQuMzMzOEM3LjQ4MzU1IDcwLjk0NzUgNi43MTM4NCA3MC4zNDY0IDMuMjgxNjYgNzEuMDQ4OEMyLjg3OTMxIDcxLjEzMjcgMi4zNTQ1MiA3MS43MzM4IDIuMjk1MDQgNzIuMTUzMUMyLjA3MTEyIDczLjY4MDMgMi4yNDk1NiA3NS4wNTM2IDMuNjEwNTMgNzYuMjEwNEM1LjM3NzM2IDc3LjcxMyA2Ljk1NTI1IDc5LjQ0MjkgOC41Nzg2MyA4MS4xMDk4QzkuOTIyMTEgODIuNDg2NyAxMC40MjI0IDg2LjkxMDggOS4zODMzMiA4OC41MTQ5QzcuOTI3ODggOTAuNzU4NCA1LjU5Nzc3IDg5LjcyMDUgMy42MTQwMyA4OS45MjY3QzIuMzA1NTMgOTAuMDYzIDEuMDAwNTQgODkuNzEgMC41NzAyMDEgODguNDFDMC4xNDY4NjMgODcuMTM0NSAwLjE4NTM0OCA4NS43MDg3IDAuMDAzNDE3OTcgODQuMTg1SDIuMDQ2NjNDMi4xMDYxMSA4NC4zMDc0IDIuMTkzNTggODQuNDA4NyAyLjIwMDU4IDg0LjUxQzIuMzg5NSA4Ny44Nzg4IDMuMjg4NjYgODguNTQ5OCA2LjY4OTM1IDg3LjgxNTlDNi45OTcyNCA4Ny43NDk1IDcuMzY0NTkgODcuNTYwOCA3LjUyOTAzIDg3LjMxMjdDOC4wODg4MiA4Ni40NjcgNy41OTIwMSA4My4xODkxIDYuODA4MzEgODIuNDAyOEM1LjAwMyA4MC41ODkxIDMuMTY2MiA3OC44MDY4IDEuMzcxMzkgNzYuOTc5MkMwLjEwNDg3OSA3NS42ODk3IC0wLjM4NDkzMyA3MS45ODE5IDAuNDk2NzI5IDcwLjQxNjNDMS43MTQyNiA2OC4yNTMxIDMuODM3OTUgNjguOTk3NSA1LjY3ODI0IDY4Ljg4MjJDNy4xNjg2NyA2OC43OTEzIDguODA2MDQgNjguODEyMyA5LjQxNDgxIDcwLjQzNzNDOS44ODAxMyA3MS42ODQ4IDkuODEwMTYgNzMuMTMxNiAxMC4wMDI2IDc0LjcxMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTc1LjkwMiA3NC43MjUySDE3My45OTJDMTczLjkwNCA3NC41MTU1IDE3My44MDMgNzQuMzY1MyAxNzMuNzc4IDc0LjIwNDVDMTczLjYyOCA3My4xOTgxIDE3My43MjMgNzEuNDQ3MyAxNzMuMzEgNzEuMzE4QzE3MS45OCA3MC45MDIxIDE3MC40NDggNzAuOTMwMSAxNjkuMDI3IDcxLjA5NDNDMTY3Ljg5IDcxLjIyMzYgMTY3Ljg2OSA3NC4zMTk4IDE2OS4wMTcgNzUuNTA4QzE3MC43MTQgNzcuMjY1OCAxNzIuNDczIDc4Ljk2NDIgMTc0LjIwMiA4MC42OTA1QzE3NS43NDEgODIuMjI4MSAxNzYuNTQ2IDg2LjE3NyAxNzUuNTg3IDg4LjE1MTVDMTc0LjI1MSA5MC45MDE3IDE3MS42NDggODkuNzA2NiAxNjkuNTIxIDg5LjkxOTdDMTY4LjAzNCA5MC4wNjY1IDE2Ni43ODEgODkuNDY4OSAxNjYuMzk2IDg3Ljk4MzdDMTY2LjA4NSA4Ni43ODg2IDE2Ni4xNjkgODUuNDkyMSAxNjYuMDcxIDg0LjEzOTdIMTY4LjA0OEMxNjguMTExIDg0LjM3NzMgMTY4LjE4MSA4NC41ODcgMTY4LjIyNiA4NC44MDM3QzE2OC40MzYgODUuNzc4NiAxNjguNDEyIDg3LjQ0MjEgMTY4Ljg4NCA4Ny41OTU4QzE3MC4xNDcgODguMDA0NyAxNzEuNjIgODcuODAyIDE3My4wMDkgODcuNzU2NkMxNzMuMjQ3IDg3Ljc0OTYgMTczLjY2MyA4Ny4zMTI4IDE3My42NjcgODcuMDY4MkMxNzMuNjkxIDg1LjMyNDMgMTc0LjI1NCA4My41MjQ2IDE3Mi41NDcgODIuMDYzOUMxNzAuNzM4IDgwLjUxOTMgMTY5LjEyNSA3OC43NDA1IDE2Ny40NTYgNzcuMDM4NkMxNjYuMTA2IDc1LjY2NTMgMTY1LjU4OCA3Mi4xODQ2IDE2Ni40ODcgNzAuNTAzN0MxNjcuNzA1IDY4LjIyNTMgMTY5LjkwNSA2OS4wMDQ2IDE3MS43OTUgNjguODg1N0MxNzMuMjk2IDY4Ljc5MTQgMTc0LjkyNiA2OC44NTQzIDE3NS40NjggNzAuNTI4MkMxNzUuODg4IDcxLjgzMTcgMTc1Ljc4IDczLjMwNjQgMTc1LjkwNiA3NC43MzIyTDE3NS45MDIgNzQuNzI1MloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNTEuNTQxIDcxLjAxMzlDMTUxLjU0MSA3My4wNTgzIDE1MS40ODUgNzQuOTA2OSAxNTEuNTkgNzYuNzQ4NkMxNTEuNjExIDc3LjA5NDUgMTUyLjIzNyA3Ny42MzI3IDE1Mi42MzkgNzcuNjg1MUMxNTMuNjY4IDc3LjgxNzkgMTU0LjcyNSA3Ny43MzA2IDE1NS45NzcgNzcuNzMwNkMxNTYuMDA1IDc4LjQwMTUgMTU2LjAzMyA3OC45OTU2IDE1Ni4wNjggNzkuODIwM0MxNTQuODg5IDc5LjgyMDMgMTUzLjg1NyA3OS44NDgzIDE1Mi44MjggNzkuODA5OEMxNTEuOTkyIDc5Ljc3ODQgMTUxLjUwNiA3OS45OTUxIDE1MS41MjMgODAuOTU5NkMxNTEuNTU4IDgzLjE2NDcgMTUxLjUzNCA4NS4zNjk4IDE1MS41MzQgODcuNzgxSDE1Ny40NjhDMTU3LjUyIDg4LjUzNTkgMTU3LjU1NSA4OS4wOTE1IDE1Ny42MDQgODkuNzkzOUgxNDkuNDczVjY4Ljk4NzFIMTU3LjQ1N1Y3MS4wMTA0SDE1MS41MzdMMTUxLjU0MSA3MS4wMTM5WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTgyLjU5MjYgODQuNDkyNkg4NC40OTk0Qzg0LjQyOTQgODUuNjc3MiA4NC41NDQ4IDg2Ljg2MTkgODQuMjQ3NSA4Ny45MzEzQzgzLjc4OTEgODkuNTk0NyA4Mi4zODk3IDkwLjA2NjUgODAuNzk0MyA4OS45MjMyQzc4LjcxMjYgODkuNzM4IDc2LjE5MzUgOTAuNzk2OCA3NC45NzYgODguMDI1NkM3NC43NzY2IDg3LjU2NzggNzQuNzczMSA4Ny4wMDE3IDc0Ljc2OTYgODYuNDg4Qzc0Ljc1NTYgODEuNzczOCA3NC43NDg2IDc3LjA1OTYgNzQuNzY5NiA3Mi4zNDUzQzc0Ljc4MDEgNjkuOTY1NSA3NS43OTQ3IDY4Ljk0NTEgNzguMTQ1OCA2OC44Nzg3Qzc5LjAyMDUgNjguODU0MiA3OS44OTUxIDY4Ljg2NDcgODAuNzY2MyA2OC44Nzg3QzgzLjQ3NDMgNjguOTEzNiA4NC40NTA0IDY5Ljg5MjEgODQuNDY0NCA3Mi41NzI1Qzg0LjQ2NDQgNzMuMDkzMiA4NC40NjQ0IDczLjYxMzkgODQuNDY0NCA3NC4yODEzSDgyLjYxNzFDODIuNTU3NiA3NC4yMTE0IDgyLjQ5ODEgNzQuMTczIDgyLjQ4NzYgNzQuMTI0MUM4Mi4yODQ3IDczLjEzNTEgODIuMzUxMiA3MS40OTI2IDgxLjgzMzQgNzEuMjgzQzgwLjY3MTggNzAuODE0NyA3OS4yMTY0IDcwLjk1NDUgNzcuODk3NCA3MS4wNjk4Qzc3LjUxNiA3MS4xMDEzIDc2LjkwMzggNzEuODgwNiA3Ni44OTY4IDcyLjMyNDRDNzYuODIzMyA3Ny4wMzg2IDc2LjgwOTMgODEuNzUyOCA3Ni45MDczIDg2LjQ2N0M3Ni45MTc4IDg2LjkzNTMgNzcuNzE5IDg3LjczMjEgNzguMjIyOCA4Ny43OTVDODEuODQ3NCA4OC4yMzE4IDgxLjkzNDggODguMTI3IDgyLjU4OTEgODQuNDk2MUw4Mi41OTI2IDg0LjQ5MjZaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjguMTMyNSA3MC45NzJIMjQuNDAyOVY4OS43OTc0SDIyLjIwMjJWNzEuMDQxOUgxOC41Nzc2VjY4Ljk5NzZIMjguMDI3NUwyOC4xMzI1IDcwLjk3MloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik05OC45NjI5IDg5Ljg3NzdIOTYuODc0MlY3MS4wNjk4SDkzLjE0ODJDOTMuMDg4NyA3MC4zMzU5IDkzLjA0NjcgNjkuNzgzNyA5Mi45OTA3IDY5LjA0NjRIMTAyLjYyM1Y3MC45NTA5SDk4Ljk2MjlWODkuODc3N1oiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNzc0XzgwNSI+CjxyZWN0IHdpZHRoPSIxNzYiIGhlaWdodD0iOTAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==" alt="NA Structures logo"></div>
+    <div>
+      <ul class="rules body">
+        <li>Use the supplied SVG as is, 176 × 90. Never recolor it.</li>
+        <li>Two inks: white and <code class="i">#94c953</code>. Drawn for dark grounds only: <code class="i">slate</code> or dark photography under <code class="i">overlay-nav</code>.</li>
+        <li>No light-ground version has been supplied. Do not place it on white or tint.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="components"><div class="wrap">
+  <h2 class="display-2">Components</h2>
+  <p class="body muted" style="margin:0 0 32px;max-width:700px">Radii, heights and type sizes are measured on the live site. Button padding, section padding and field sizing are proposals. Use the theme toggle above to see light bands.</p>
+
+  <h3 class="title" style="margin:0 0 12px">Button</h3>
+  <div class="demo" style="margin-bottom:40px"><div class="pad" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+    <a class="nas-btn nas-btn--primary" href="#components">Start a Project</a>
+    <a class="nas-btn nas-btn--ghost" href="#components">View Projects</a>
+    <button class="nas-btn nas-btn--primary" disabled>Disabled</button>
+  </div><div class="demo-cap">One primary per section. Green fill with slate text; hover fills tint.</div></div>
+
+  <h3 class="title" style="margin:0 0 12px">Nav</h3>
+  <div class="demo" style="margin-bottom:40px;background:var(--slate)">
+    <nav class="nas-nav"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTc2IiBoZWlnaHQ9IjkwIiB2aWV3Qm94PSIwIDAgMTc2IDkwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfNzc0XzgwNSkiPgo8cGF0aCBkPSJNMTI4LjU2NSA1OS4yMDkxQzEyNS44NzUgNTkuMjA5MSAxMjMuNTQxIDU5LjMgMTIxLjIyMSA1OS4xNDYyQzEyMC42MTMgNTkuMTA0MyAxMTkuODM2IDU4LjQxOTQgMTE5LjUxMSA1Ny44Mjg4QzExMi45NzkgNDUuODc3MiAxMDYuNTAyIDMzLjg5MDggMTAwLjAxMiAyMS45MTQ3Qzk4LjE2MTcgMTguNTAwNSA5Ni4zMTA5IDE1LjA4OTggOTQuMzEzMiAxMS40MDY1QzkzLjc2NzQgMTIuMzI5IDkzLjM0NzUgMTIuOTg5NSA5Mi45NzY3IDEzLjY3NDVDODUuMDEzNyAyOC4zNjIzIDc3LjA0MDMgNDMuMDQ2NiA2OS4xMjYzIDU3Ljc1ODlDNjguNTA3MSA1OC45MTIxIDY3LjgxMDggNTkuMjc5IDY2LjU0NzggNTkuMjQwNkM2My40MDI1IDU5LjE0OTcgNjAuMjUwMiA1OS4xNTMyIDU3LjEwNDkgNTkuMjQwNkM1NS43NzU1IDU5LjI3NTUgNTQuODQxMyA1OC44NzAyIDUzLjkwMDIgNTcuOTIzMUMzOC44ODM5IDQyLjg1MDkgMjMuODM5NyAyNy44MTcxIDguNzk1NDYgMTIuNzc2NEM4LjM1ODEzIDEyLjMzOTUgNy44OTI4MSAxMS45MzQyIDcuMTMwMSAxMS4yMjQ4VjU5LjA5MzhIMC40MDkxOFYwLjE5NTc4N0MzLjI5MjA3IC0wLjA1MjMyOTggNS43Mzc2NCAtMC4yMTMwODIgOC4xNjU3MSAyLjI2ODA5QzIyLjYwNDcgMTcuMDAxMyAzNy4yNjc2IDMxLjUxNDQgNTEuODQ2NSA0Ni4xMDc5QzUyLjI5NDMgNDYuNTU1MiA1Mi42ODI2IDQ3LjA1ODQgNTMuMDk5IDQ3LjUzNzJMNTMuNTExOCA0Ny4zNTJWMC4yMTMyNkg2MC4yODg3VjU4LjQ0NzNMNjAuNjM4NiA1OC41NTIyQzYwLjkwMSA1OC4xNTAzIDYxLjE5ODQgNTcuNzY5NCA2MS40MjU4IDU3LjM1QzcxLjQ2MzQgMzguODIxNiA4MS41MTUxIDIwLjI5NjcgOTEuNDkzMyAxLjczNjkxQzkyLjIxNCAwLjM5NDk3OSA5My4wMTE3IC0wLjAwNjg5OTkzIDk0LjQ2NzEgOC45Mjc2M2UtMDVDOTUuOTYxIDAuMDA3MDc4NDggOTYuODIxNyAwLjM2MzUyOCA5Ny41ODc5IDEuNzkyODJDMTA3LjQ0NCAyMC4xNTcgMTE3LjM4MyAzOC40NzIyIDEyNy4yOTkgNTYuODA0OUMxMjcuNjggNTcuNTA3MyAxMjguMDQ0IDU4LjIyMDIgMTI4LjU2NSA1OS4yMDkxWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTE3NC44MzkgNTkuMjA4OUMxNzIuMjk5IDU5LjIwODkgMTcwLjE0IDU5LjMxMDMgMTY4LjAwMiA1OS4xNDI1QzE2Ny40IDU5LjA5MzYgMTY2LjY2MiA1OC4zNjMyIDE2Ni4zMjMgNTcuNzU1MkMxNTcuNzkzIDQyLjQ2MjggMTQ5LjMxMiAyNy4xNDYgMTQwLjgyMSAxMS44MzYxQzEzOC43MTEgOC4wMzA0OCAxMzYuNTk4IDQuMjI0ODYgMTM0LjMwNyAwLjA5NDIzNjFDMTM2Ljk4MyAwLjA5NDIzNjEgMTM5LjM4NyAwLjAyNzgzODYgMTQxLjc3NiAwLjE2MDYzNEMxNDIuMTg2IDAuMTg1MDk2IDE0Mi42MyAxLjAxMzMyIDE0Mi45MjQgMS41NDQ1QzE1MS43ODIgMTcuNTE4MyAxNjAuNjI0IDMzLjQ5OTEgMTY5LjQ2OCA0OS40OEMxNzEuMjA3IDUyLjYyMTYgMTcyLjkzOSA1NS43NjY3IDE3NC44MzkgNTkuMjA4OVoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNjAuMzY0IDU5LjIwODlDMTU3LjgyNCA1OS4yMDg5IDE1NS42NjYgNTkuMzEwMyAxNTMuNTI4IDU5LjE0MjVDMTUyLjkyNiA1OS4wOTM2IDE1Mi4xODggNTguMzYzMiAxNTEuODQ5IDU3Ljc1NTJDMTQzLjMxOSA0Mi40NjI4IDEzNC44MzggMjcuMTQ2IDEyNi4zNDcgMTEuODM2MUMxMjQuMjM3IDguMDMwNDggMTIyLjEyNCA0LjIyNDg2IDExOS44MzMgMC4wOTQyMzYxQzEyMi41MDkgMC4wOTQyMzYxIDEyNC45MTMgMC4wMjc4Mzg2IDEyNy4zMDIgMC4xNjA2MzRDMTI3LjcxMSAwLjE4NTA5NiAxMjguMTU2IDEuMDEzMzIgMTI4LjQ1IDEuNTQ0NUMxMzcuMzA4IDE3LjUxODMgMTQ2LjE0OSAzMy40OTkxIDE1NC45OTQgNDkuNDhDMTU2LjczMyA1Mi42MjE2IDE1OC40NjUgNTUuNzY2NyAxNjAuMzY0IDU5LjIwODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTQ1Ljg5NCA1OS4yMDg5QzE0My4zNTQgNTkuMjA4OSAxNDEuMTk2IDU5LjMxMDMgMTM5LjA1OCA1OS4xNDI1QzEzOC40NTYgNTkuMDkzNiAxMzcuNzE4IDU4LjM2MzIgMTM3LjM3OSA1Ny43NTUyQzEyOC44NDkgNDIuNDYyOCAxMjAuMzY4IDI3LjE0NiAxMTEuODc3IDExLjgzNjFDMTA5Ljc2NyA4LjAzMDQ4IDEwNy42NTQgNC4yMjQ4NiAxMDUuMzYyIDAuMDk0MjM2MUMxMDguMDM5IDAuMDk0MjM2MSAxMTAuNDQyIDAuMDI3ODM4NiAxMTIuODMyIDAuMTYwNjM0QzExMy4yNDEgMC4xODUwOTYgMTEzLjY4NiAxLjAxMzMyIDExMy45OCAxLjU0NDVDMTIyLjgzOCAxNy41MTgzIDEzMS42NzkgMzMuNDk5MSAxNDAuNTI0IDQ5LjQ4QzE0Mi4yNjMgNTIuNjIxNiAxNDMuOTk0IDU1Ljc2NjcgMTQ1Ljg5NCA1OS4yMDg5WiIgZmlsbD0iIzk0Qzk1MyIvPgo8cGF0aCBkPSJNMzguODEwOCA4MS4yNTk5Vjg5Ljc4NjdIMzYuNzY3NlY2OC45Njk0QzM5LjI3NjEgNjguOTY5NCA0MS43MDc3IDY4Ljg0MDEgNDQuMTE4MyA2OS4wMTgzQzQ1LjU1MjcgNjkuMTI2NiA0Ni4zMTE5IDcwLjI4MzQgNDYuMzQ2OSA3MS43MjMxQzQ2LjM5NTkgNzMuODcyMyA0Ni40MzA5IDc2LjAyODUgNDYuMzIyNCA3OC4xNzQyQzQ2LjI4NzQgNzguODYyNiA0NS45NjkxIDc5Ljg1NTEgNDUuNDYxNyA4MC4xNDUxQzQ0LjA3MjggODAuOTM0OSA0NC4zODc3IDgxLjk0ODMgNDQuNjcxIDgzLjA3NzFDNDUuMjIwMyA4NS4yNzE3IDQ1LjczODEgODcuNDczMyA0Ni4zMDQ5IDg5LjgwNzdINDQuMDcyOEM0My42MDc1IDg3Ljc1MjkgNDMuMTMxNiA4NS42NzAxIDQyLjY2NjMgODMuNTgzOEM0Mi4yNjI4IDgxLjc2NDMgNDAuOTc4OCA4MC45ODk3IDM4LjgxNDMgODEuMjU5OUgzOC44MTA4Wk0zOC45MDUzIDcwLjk5NjNWNzguODk0MUM0MC4zNzQ3IDc4Ljg5NDEgNDEuNzcwNyA3OS4wMDI0IDQzLjEyODEgNzguODMxMkM0My41NjU1IDc4Ljc3NTIgNDQuMTk1MiA3Ny45OTU5IDQ0LjIzMzcgNzcuNTEwMkM0NC4zNzAyIDc1LjgzNjMgNDQuMjYxNyA3NC4xNDQ5IDQ0LjI5MzIgNzIuNDYwNUM0NC4zMTA3IDcxLjQ0NzEgNDMuOTE4OCA3MC45NTQzIDQyLjg1NTIgNzAuOTg5M0M0MS42Mzc3IDcxLjAzMTIgNDAuNDIwMiA3MC45OTk4IDM4LjkwMTggNzAuOTk5OEwzOC45MDUzIDcwLjk5NjNaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTMwLjUxIDY4LjkxMDFDMTMyLjg3NSA2OC45MTAxIDEzNS4xMzkgNjguODQzNyAxMzcuMzk5IDY4LjkzMTFDMTM4Ljk2IDY4Ljk5MDUgMTM5LjkyMiA3MC4wMjg0IDE0MC4wMTMgNzEuNTAzMUMxNDAuMTUzIDczLjgyMzYgMTQwLjEwNyA3Ni4xNjE0IDEzOS45OTIgNzguNDgxOUMxMzkuOTYgNzkuMTAzOSAxMzkuNTQ3IDc5LjkzNTYgMTM5LjA0NyA4MC4yNTM2QzEzNy45OCA4MC45MjQ2IDEzNy45NzMgODEuNjQ4IDEzOC4yNjcgODIuNzI0M0MxMzguODk3IDg1LjAyMDMgMTM5LjM3OSA4Ny4zNTQ3IDEzOS45NjQgODkuODU2OEMxMzkuMjI1IDg5Ljg4ODIgMTM4LjYxMyA4OS45MTYyIDEzNy43ODQgODkuOTUxMUMxMzcuMzA4IDg3Ljg1NDQgMTM2LjgyNSA4NS43ODIxIDEzNi4zNzQgODMuNzAyOEMxMzUuNzQ0IDgwLjgxMjggMTM1Ljc1NSA4MC44MTI4IDEzMi41MTEgODEuMjY3MVY4OS44MjE4QzEzMS43NjYgODkuODcwOCAxMzEuMjEgODkuOTA1NyAxMzAuNTEgODkuOTUxMVY2OC45MTM2VjY4LjkxMDFaTTEzMi41OTUgNzEuMTI1N1Y3OC45MDgyQzEzMy4zMTMgNzguOTA4MiAxMzMuODg2IDc4LjkxNTIgMTM0LjQ2IDc4LjkwODJDMTM4LjIzOSA3OC44NjI4IDEzNy45NDggNzkuNDE4NCAxMzcuOTU1IDc1LjUwMUMxMzcuOTYgNzIuMjEzNyAxMzYuMTczIDcwLjc1NjUgMTMyLjU5NSA3MS4xMjkyVjcxLjEyNTdaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTExLjI5MiA2OC45NjI1SDExMy40NTVDMTEzLjQ1NSA2OS42NTQ0IDExMy40NTUgNzAuMjY5NSAxMTMuNDU1IDcwLjg4NDVDMTEzLjQ1NSA3NS45NDQ3IDExMy40OTMgODEuMDA4NCAxMTMuNDMgODYuMDY4NkMxMTMuNDEzIDg3LjQ0ODkgMTEzLjkwNiA4Ny44OTk3IDExNS4yNiA4Ny44NzUzQzExOS40NzIgODcuODAxOSAxMTguODYgODguMTUxMyAxMTguODgxIDg0LjM5MTJDMTE4LjkwNiA3OS45MTExIDExOC44ODggNzUuNDMxIDExOC44ODggNzAuOTUwOUMxMTguODg4IDcwLjMyNTQgMTE4Ljg4OCA2OS43MDMzIDExOC44ODggNjguOTgzNEgxMjAuODc5QzEyMC45MjQgNjkuNTQ2MSAxMjAuOTk4IDcwLjA1MjggMTIwLjk5OCA3MC41NTk1QzEyMS4wMDUgNzUuNzk0NCAxMjEuMDE1IDgxLjAzMjggMTIwLjk5OCA4Ni4yNjc4QzEyMC45ODcgODguOTgzMSAxMjAuMDI5IDg5LjkwNTYgMTE3LjMgODkuOTMwMUMxMTEuNTA2IDg5Ljk4MjUgMTExLjI5NiA4OS43Nzk4IDExMS4yOTYgODMuOTkyOEMxMTEuMjk2IDc5LjA1MTQgMTExLjI5NiA3NC4xMSAxMTEuMjk2IDY4Ljk1OUwxMTEuMjkyIDY4Ljk2MjVaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTUuODMxNCA2OC45NTJINTcuODUzNkM1Ny44NTM2IDY5LjYyNjUgNTcuODUzNiA3MC4yMzQ2IDU3Ljg1MzYgNzAuODQyNkM1Ny44NTM2IDc1LjkwMjggNTcuODg4NiA4MC45NjY1IDU3LjgyOTIgODYuMDI2N0M1Ny44MTUyIDg3LjM2ODYgNTguMjI0NSA4Ny44OTYzIDU5LjYyMDUgODcuODcxOEM2My45MDYzIDg3Ljc5ODQgNjMuMjQ1MSA4OC4xODk4IDYzLjI3MzEgODQuMjUxNEM2My4zMDExIDc5Ljc3MTMgNjMuMjgwMSA3NS4yOTEyIDYzLjI4MDEgNzAuODExMkM2My4yODAxIDcwLjIzOCA2My4yODAxIDY5LjY2ODQgNjMuMjgwMSA2OC45NjZDNjMuOTk3MyA2OC45MzExIDY0LjU2MDYgNjguOTAzMSA2NS4yODgzIDY4Ljg2ODJDNjUuMzM3MyA2OS40NjIyIDY1LjQxNDIgNjkuOTU4NSA2NS40MTQyIDcwLjQ1NDdDNjUuNDI0NyA3NS42ODk2IDY1LjQzMTcgODAuOTI4IDY1LjQxNDIgODYuMTYyOUM2NS40MDcyIDg4Ljk3OTYgNjQuNDQxNiA4OS45MTYyIDYxLjYyODcgODkuOTMwMUM1NS45MTU0IDg5Ljk2MTYgNTUuNzI2NSA4OS43NzY0IDU1LjcyNjUgODQuMDk0MUM1NS43MjY1IDc5LjY3MzUgNTUuNzIzIDc1LjI0OTMgNTUuNzMgNzAuODI4NkM1NS43MyA3MC4yMTAxIDU1Ljc5MjkgNjkuNTkxNSA1NS44MjQ0IDY4Ljk0NUw1NS44MzE0IDY4Ljk1MloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMC4wMDI2IDc0LjcxMTJINy45NjI4NkM3Ljg1NDQxIDc0LjUyOTUgNy43NTI5NCA3NC40MzUxIDcuNzQ1OTUgNzQuMzMzOEM3LjQ4MzU1IDcwLjk0NzUgNi43MTM4NCA3MC4zNDY0IDMuMjgxNjYgNzEuMDQ4OEMyLjg3OTMxIDcxLjEzMjcgMi4zNTQ1MiA3MS43MzM4IDIuMjk1MDQgNzIuMTUzMUMyLjA3MTEyIDczLjY4MDMgMi4yNDk1NiA3NS4wNTM2IDMuNjEwNTMgNzYuMjEwNEM1LjM3NzM2IDc3LjcxMyA2Ljk1NTI1IDc5LjQ0MjkgOC41Nzg2MyA4MS4xMDk4QzkuOTIyMTEgODIuNDg2NyAxMC40MjI0IDg2LjkxMDggOS4zODMzMiA4OC41MTQ5QzcuOTI3ODggOTAuNzU4NCA1LjU5Nzc3IDg5LjcyMDUgMy42MTQwMyA4OS45MjY3QzIuMzA1NTMgOTAuMDYzIDEuMDAwNTQgODkuNzEgMC41NzAyMDEgODguNDFDMC4xNDY4NjMgODcuMTM0NSAwLjE4NTM0OCA4NS43MDg3IDAuMDAzNDE3OTcgODQuMTg1SDIuMDQ2NjNDMi4xMDYxMSA4NC4zMDc0IDIuMTkzNTggODQuNDA4NyAyLjIwMDU4IDg0LjUxQzIuMzg5NSA4Ny44Nzg4IDMuMjg4NjYgODguNTQ5OCA2LjY4OTM1IDg3LjgxNTlDNi45OTcyNCA4Ny43NDk1IDcuMzY0NTkgODcuNTYwOCA3LjUyOTAzIDg3LjMxMjdDOC4wODg4MiA4Ni40NjcgNy41OTIwMSA4My4xODkxIDYuODA4MzEgODIuNDAyOEM1LjAwMyA4MC41ODkxIDMuMTY2MiA3OC44MDY4IDEuMzcxMzkgNzYuOTc5MkMwLjEwNDg3OSA3NS42ODk3IC0wLjM4NDkzMyA3MS45ODE5IDAuNDk2NzI5IDcwLjQxNjNDMS43MTQyNiA2OC4yNTMxIDMuODM3OTUgNjguOTk3NSA1LjY3ODI0IDY4Ljg4MjJDNy4xNjg2NyA2OC43OTEzIDguODA2MDQgNjguODEyMyA5LjQxNDgxIDcwLjQzNzNDOS44ODAxMyA3MS42ODQ4IDkuODEwMTYgNzMuMTMxNiAxMC4wMDI2IDc0LjcxMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTc1LjkwMiA3NC43MjUySDE3My45OTJDMTczLjkwNCA3NC41MTU1IDE3My44MDMgNzQuMzY1MyAxNzMuNzc4IDc0LjIwNDVDMTczLjYyOCA3My4xOTgxIDE3My43MjMgNzEuNDQ3MyAxNzMuMzEgNzEuMzE4QzE3MS45OCA3MC45MDIxIDE3MC40NDggNzAuOTMwMSAxNjkuMDI3IDcxLjA5NDNDMTY3Ljg5IDcxLjIyMzYgMTY3Ljg2OSA3NC4zMTk4IDE2OS4wMTcgNzUuNTA4QzE3MC43MTQgNzcuMjY1OCAxNzIuNDczIDc4Ljk2NDIgMTc0LjIwMiA4MC42OTA1QzE3NS43NDEgODIuMjI4MSAxNzYuNTQ2IDg2LjE3NyAxNzUuNTg3IDg4LjE1MTVDMTc0LjI1MSA5MC45MDE3IDE3MS42NDggODkuNzA2NiAxNjkuNTIxIDg5LjkxOTdDMTY4LjAzNCA5MC4wNjY1IDE2Ni43ODEgODkuNDY4OSAxNjYuMzk2IDg3Ljk4MzdDMTY2LjA4NSA4Ni43ODg2IDE2Ni4xNjkgODUuNDkyMSAxNjYuMDcxIDg0LjEzOTdIMTY4LjA0OEMxNjguMTExIDg0LjM3NzMgMTY4LjE4MSA4NC41ODcgMTY4LjIyNiA4NC44MDM3QzE2OC40MzYgODUuNzc4NiAxNjguNDEyIDg3LjQ0MjEgMTY4Ljg4NCA4Ny41OTU4QzE3MC4xNDcgODguMDA0NyAxNzEuNjIgODcuODAyIDE3My4wMDkgODcuNzU2NkMxNzMuMjQ3IDg3Ljc0OTYgMTczLjY2MyA4Ny4zMTI4IDE3My42NjcgODcuMDY4MkMxNzMuNjkxIDg1LjMyNDMgMTc0LjI1NCA4My41MjQ2IDE3Mi41NDcgODIuMDYzOUMxNzAuNzM4IDgwLjUxOTMgMTY5LjEyNSA3OC43NDA1IDE2Ny40NTYgNzcuMDM4NkMxNjYuMTA2IDc1LjY2NTMgMTY1LjU4OCA3Mi4xODQ2IDE2Ni40ODcgNzAuNTAzN0MxNjcuNzA1IDY4LjIyNTMgMTY5LjkwNSA2OS4wMDQ2IDE3MS43OTUgNjguODg1N0MxNzMuMjk2IDY4Ljc5MTQgMTc0LjkyNiA2OC44NTQzIDE3NS40NjggNzAuNTI4MkMxNzUuODg4IDcxLjgzMTcgMTc1Ljc4IDczLjMwNjQgMTc1LjkwNiA3NC43MzIyTDE3NS45MDIgNzQuNzI1MloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNTEuNTQxIDcxLjAxMzlDMTUxLjU0MSA3My4wNTgzIDE1MS40ODUgNzQuOTA2OSAxNTEuNTkgNzYuNzQ4NkMxNTEuNjExIDc3LjA5NDUgMTUyLjIzNyA3Ny42MzI3IDE1Mi42MzkgNzcuNjg1MUMxNTMuNjY4IDc3LjgxNzkgMTU0LjcyNSA3Ny43MzA2IDE1NS45NzcgNzcuNzMwNkMxNTYuMDA1IDc4LjQwMTUgMTU2LjAzMyA3OC45OTU2IDE1Ni4wNjggNzkuODIwM0MxNTQuODg5IDc5LjgyMDMgMTUzLjg1NyA3OS44NDgzIDE1Mi44MjggNzkuODA5OEMxNTEuOTkyIDc5Ljc3ODQgMTUxLjUwNiA3OS45OTUxIDE1MS41MjMgODAuOTU5NkMxNTEuNTU4IDgzLjE2NDcgMTUxLjUzNCA4NS4zNjk4IDE1MS41MzQgODcuNzgxSDE1Ny40NjhDMTU3LjUyIDg4LjUzNTkgMTU3LjU1NSA4OS4wOTE1IDE1Ny42MDQgODkuNzkzOUgxNDkuNDczVjY4Ljk4NzFIMTU3LjQ1N1Y3MS4wMTA0SDE1MS41MzdMMTUxLjU0MSA3MS4wMTM5WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTgyLjU5MjYgODQuNDkyNkg4NC40OTk0Qzg0LjQyOTQgODUuNjc3MiA4NC41NDQ4IDg2Ljg2MTkgODQuMjQ3NSA4Ny45MzEzQzgzLjc4OTEgODkuNTk0NyA4Mi4zODk3IDkwLjA2NjUgODAuNzk0MyA4OS45MjMyQzc4LjcxMjYgODkuNzM4IDc2LjE5MzUgOTAuNzk2OCA3NC45NzYgODguMDI1NkM3NC43NzY2IDg3LjU2NzggNzQuNzczMSA4Ny4wMDE3IDc0Ljc2OTYgODYuNDg4Qzc0Ljc1NTYgODEuNzczOCA3NC43NDg2IDc3LjA1OTYgNzQuNzY5NiA3Mi4zNDUzQzc0Ljc4MDEgNjkuOTY1NSA3NS43OTQ3IDY4Ljk0NTEgNzguMTQ1OCA2OC44Nzg3Qzc5LjAyMDUgNjguODU0MiA3OS44OTUxIDY4Ljg2NDcgODAuNzY2MyA2OC44Nzg3QzgzLjQ3NDMgNjguOTEzNiA4NC40NTA0IDY5Ljg5MjEgODQuNDY0NCA3Mi41NzI1Qzg0LjQ2NDQgNzMuMDkzMiA4NC40NjQ0IDczLjYxMzkgODQuNDY0NCA3NC4yODEzSDgyLjYxNzFDODIuNTU3NiA3NC4yMTE0IDgyLjQ5ODEgNzQuMTczIDgyLjQ4NzYgNzQuMTI0MUM4Mi4yODQ3IDczLjEzNTEgODIuMzUxMiA3MS40OTI2IDgxLjgzMzQgNzEuMjgzQzgwLjY3MTggNzAuODE0NyA3OS4yMTY0IDcwLjk1NDUgNzcuODk3NCA3MS4wNjk4Qzc3LjUxNiA3MS4xMDEzIDc2LjkwMzggNzEuODgwNiA3Ni44OTY4IDcyLjMyNDRDNzYuODIzMyA3Ny4wMzg2IDc2LjgwOTMgODEuNzUyOCA3Ni45MDczIDg2LjQ2N0M3Ni45MTc4IDg2LjkzNTMgNzcuNzE5IDg3LjczMjEgNzguMjIyOCA4Ny43OTVDODEuODQ3NCA4OC4yMzE4IDgxLjkzNDggODguMTI3IDgyLjU4OTEgODQuNDk2MUw4Mi41OTI2IDg0LjQ5MjZaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjguMTMyNSA3MC45NzJIMjQuNDAyOVY4OS43OTc0SDIyLjIwMjJWNzEuMDQxOUgxOC41Nzc2VjY4Ljk5NzZIMjguMDI3NUwyOC4xMzI1IDcwLjk3MloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik05OC45NjI5IDg5Ljg3NzdIOTYuODc0MlY3MS4wNjk4SDkzLjE0ODJDOTMuMDg4NyA3MC4zMzU5IDkzLjA0NjcgNjkuNzgzNyA5Mi45OTA3IDY5LjA0NjRIMTAyLjYyM1Y3MC45NTA5SDk4Ljk2MjlWODkuODc3N1oiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNzc0XzgwNSI+CjxyZWN0IHdpZHRoPSIxNzYiIGhlaWdodD0iOTAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==" alt="NA Structures">
+      <div class="nas-nav__links"><a class="nas-nav__link" href="#components">Manufactured Products</a><a class="nas-nav__link" href="#components">Engineering</a><a class="nas-nav__link" href="#components">Projects</a><a class="nas-nav__link" href="#components">About</a><a class="nas-btn nas-btn--primary" href="#components">Start a Project</a></div>
+    </nav>
+    <div class="demo-cap" style="color:#9fa39b;border-color:#ffffff33">130px tall, over slate or photography with a 63% black veil.</div>
+  </div>
+
+  <h3 class="title" style="margin:0 0 12px">Hero</h3>
+  <div class="demo" style="margin-bottom:40px"><div style="padding:64px 48px">
+    <h2 class="display-1" style="font-size:64px;line-height:70px;max-width:900px">If It's <em style="font-style:italic">Not a System,</em> It's <em style="font-style:italic">Not</em> a Solution.</h2>
+    <p class="body muted" style="max-width:560px;margin:24px 0 32px">Prefabricated floors, roofs, walls and steel, engineered in 3D and delivered ready to frame.</p>
+    <a class="nas-btn nas-btn--primary" href="#components">Start a Project</a>
+  </div><div class="demo-cap">Headline in display-1 with italic emphasis, a two-sentence lead, one primary action.</div></div>
+
+  <h3 class="title" style="margin:0 0 12px">ServiceCard</h3>
+  <div class="demo" style="margin-bottom:40px"><div class="pad"><div class="grid g3">
+    <article class="nas-card"><div class="nas-card__circle numeral">01</div><h3 class="title">Project Coordination</h3><p class="body muted">Coordination between architect, builder and trades, modeled in 3D.</p></article>
+    <article class="nas-card"><div class="nas-card__circle numeral">02</div><h3 class="title">Shop Drawings</h3><p class="body muted">Drawings for every fabricated component, checked against engineering plans.</p></article>
+    <article class="nas-card"><div class="nas-card__circle numeral">03</div><h3 class="title">Training</h3><p class="body muted">On-site support for framing crews new to the system.</p></article>
+  </div></div><div class="demo-cap">Radius 16px, circle 64px, no shadow.</div></div>
+
+  <h3 class="title" style="margin:0 0 12px">Field</h3>
+  <div class="demo" style="margin-bottom:40px"><div class="pad"><div class="grid g2">
+    <div class="nas-field"><label for="f1">Full name</label><input id="f1" type="text" value="Jane Architect"></div>
+    <div class="nas-field"><label for="f2">Email</label><input id="f2" type="email" placeholder="name@firm.com"><span class="hint">We reply within one business day.</span></div>
+  </div></div><div class="demo-cap">Added for the rebuild; the live form uses unstyled defaults. Errors are text starting with "Error:", never color alone.</div></div>
+
+  <h3 class="title" style="margin:0 0 12px">Section</h3>
+  <div class="demo"><div class="band" style="background:#0f110e;color:#fff"><h2 class="display-2" style="margin-bottom:8px">Our Supplier Partners</h2><p class="body" style="margin:0;color:#9fa39b">Dark band on slate.</p></div>
+  <div class="band" style="background:#ffffff;color:#333"><h2 class="display-2" style="margin-bottom:8px">Engineered in 3D</h2><p class="body" style="margin:0;color:#565a53">Light band on white, with <a href="#components" style="color:#3f6b12">an accent link</a>.</p></div>
+  <div class="demo-cap">Alternate dark and light bands; never two light bands in a row.</div></div>
+</div></section>
+
+<section class="block" id="rules" style="border-bottom:0"><div class="wrap">
+  <h2 class="display-2">Usage rules</h2>
+  <div class="grid g2" style="gap:48px;align-items:start">
+    <div><h3 class="title" style="margin:0 0 8px">Content</h3>
+    <ul class="rules body">
+      <li>Write as a technical partner. Short declarative sentences; every claim carries a number or a named project.</li>
+      <li>The slogan is exact: "If It's Not a System, It's Not a Solution." Italic on the pivotal words.</li>
+      <li>Title Case for navigation, sections and card titles; sentence case for body copy.</li>
+      <li>English first, French second; keep imperial units next to metric ones.</li>
+      <li>Publish no figure the client has not confirmed. No emoji, no exclamation marks.</li>
+    </ul></div>
+    <div><h3 class="title" style="margin:0 0 8px">Visual</h3>
+    <ul class="rules body">
+      <li>Slate ground, green only for action and emphasis, white text.</li>
+      <li>Text on green is slate. Links on light bands use <code class="i">accent-text</code>.</li>
+      <li>No drop shadows; depth comes from raised surfaces and hairlines.</li>
+      <li>Full-bleed architectural photography and video on dark; never recolor project photos.</li>
+      <li>Focus: 3px outline, 3px offset on every interactive element.</li>
+      <li>No decorative icons; numbered circles mark services and steps.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('toggle'),h=document.documentElement;
+  b.addEventListener('click',function(){
+    var light=h.getAttribute('data-theme')==='dark';
+    h.setAttribute('data-theme',light?'light':'dark');
+    b.textContent=light?'Dark theme':'Light theme';
+    b.setAttribute('aria-pressed',String(light));
+  });
+})();
+</script>
+</body>
+</html>

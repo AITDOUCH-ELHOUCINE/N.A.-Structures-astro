@@ -1,0 +1,216 @@
+---
+import { img } from "../../lib/media";
+import type { CardItem, Cta } from "../../content/types";
+
+type Props = {
+  id: string;
+  heading: string;
+  intro?: string;
+  items: CardItem[];
+  band?: "dark" | "light";
+  cta?: Cta;
+};
+
+const { id, heading, intro, items, band = "dark", cta } = Astro.props;
+const cols = items.length <= 2 ? 2 : items.length === 4 ? 2 : 3;
+const hasImages = items.some((item) => item.image);
+---
+
+<section class:list={["band", `band--${band}`]} id={id}>
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2 class="display-2">{heading}</h2>
+      {intro && <p class="intro">{intro}</p>}
+    </div>
+    <div class:list={["grid", `grid--${cols}`, { "grid--media": hasImages }]}>
+      {
+        items.map((item) => (
+          <article class="card" data-reveal>
+            {item.image && (
+              <div class="card__media">
+                <img decoding="async" {...img(item.image)} alt="" loading="lazy" />
+              </div>
+            )}
+            {item.numeral && <div class="circle">{item.numeral}</div>}
+            <h3 class="title">
+              {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+            </h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    {
+      cta && (
+        <p class="cta" data-reveal>
+          <a class="nas-btn nas-btn--primary" href={cta.href}>
+            {cta.label}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .band {
+    padding: 96px 0;
+  }
+
+  .band--dark {
+    background: var(--slate);
+    color: #fff;
+  }
+
+  .band--light {
+    background: #fff;
+    color: var(--ink-body);
+  }
+
+  .band--light .display-2 {
+    color: var(--ink-body);
+  }
+
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .intro {
+    margin: -8px 0 0;
+    max-width: 640px;
+    color: var(--ink-muted);
+    font: 400 16px / 28px var(--font-sans);
+  }
+
+  .band--light .intro {
+    color: #565a53;
+  }
+
+  .grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  .grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid--media {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition:
+      border-color 0.3s ease,
+      transform 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .band--light .card {
+    border-color: #e4e4e0;
+    background: #fafaf8;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(148, 201, 83, 0.45);
+  }
+
+  .band--light .card:hover {
+    background: #f3f7ec;
+  }
+
+  .card__media {
+    margin: -28px -28px 4px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 18px 18px 0 0;
+    background: #111;
+  }
+
+  .card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+
+  .card:hover .card__media img {
+    transform: scale(1.05);
+  }
+
+  .circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--on-accent);
+    display: grid;
+    place-items: center;
+    font: 500 16px/1 var(--font-display);
+  }
+
+  .title {
+    margin: 0;
+    font: 500 20px / 28px var(--font-sans);
+  }
+
+  .title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    color: var(--green);
+  }
+
+  .card p {
+    margin: 0;
+    font: 400 15px / 26px var(--font-sans);
+    color: var(--ink-muted);
+  }
+
+  .band--light .card p {
+    color: #565a53;
+  }
+
+  .cta {
+    margin: 36px 0 0;
+  }
+
+  @media (max-width: 900px) {
+    .grid--2,
+    .grid--3 {
+      grid-template-columns: 1fr;
+    }
+
+    .band {
+      padding: 72px 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid--media {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .card__media {
+      margin: -22px -22px 4px;
+    }
+  }
+</style>

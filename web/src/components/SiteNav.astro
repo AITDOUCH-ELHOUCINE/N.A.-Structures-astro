@@ -1,0 +1,240 @@
+---
+import { primaryNav, site } from "../lib/site";
+import { parseLocale, localePath } from "../i18n/config";
+import { ui, pageLabel } from "../i18n/ui";
+
+type Props = { alternates?: { locale: string; href: string }[] };
+const { alternates = [] } = Astro.props;
+const { locale, path: basePath } = parseLocale(Astro.url.pathname);
+const t = ui(locale);
+---
+
+<header class="site-nav">
+  <div class="wrap site-nav__inner">
+    <a class="site-nav__brand" href={localePath("/", locale)} aria-label={site.name}>
+      <img src="/media/images/na-logo.svg" alt={site.name} width="176" height="90" />
+    </a>
+    <nav class="site-nav__links" aria-label="Primary" data-nav-links>
+      {
+        primaryNav.map((item) => {
+          const href = localePath(item.path, locale);
+          const target = item.path;
+          const active =
+            target === "/"
+              ? basePath === "/"
+              : basePath === target || basePath.startsWith(`${target}/`);
+          return (
+            <a
+              class:list={["site-nav__link", { "is-active": active }]}
+              href={href}
+            >
+              {pageLabel(locale, item.path, item.label)}
+            </a>
+          );
+        })
+      }
+    </nav>
+    {alternates.length > 1 && (
+      <nav class="site-nav__lang" aria-label={t.language}>
+        {alternates.map((a) => (
+          <a href={a.href} hreflang={a.locale} lang={a.locale} aria-current={a.locale === locale ? "true" : undefined}>
+            {a.locale.toUpperCase()}
+          </a>
+        ))}
+      </nav>
+    )}
+    <a class="nas-btn nas-btn--primary site-nav__cta" href={localePath("/start-a-project", locale)}>{t.startProject}</a>
+    <button
+      class="site-nav__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      data-nav-toggle
+    >
+      {t.menu}
+    </button>
+  </div>
+  <div class="site-nav__drawer wrap" id="mobile-nav" data-nav-drawer hidden>
+    {
+      primaryNav.map((item) => {
+        const href = localePath(item.path, locale);
+          const target = item.path;
+        const active =
+          target === "/"
+            ? basePath === "/"
+            : basePath === target || basePath.startsWith(`${target}/`);
+        return (
+          <a
+            class:list={["site-nav__drawer-link", { "is-active": active }]}
+            href={href}
+          >
+            {pageLabel(locale, item.path, item.label)}
+          </a>
+        );
+      })
+    }
+    <a class="nas-btn nas-btn--primary" href={localePath("/start-a-project", locale)}>{t.startProject}</a>
+  </div>
+</header>
+
+<style>
+  .site-nav__lang { display: flex; gap: 8px; font: 600 13px/20px var(--font-sans); }
+  .site-nav__lang a { color: var(--ink-muted); text-decoration: none; padding: 4px 6px; }
+  .site-nav__lang a[aria-current="true"] { color: var(--ink); text-decoration: underline; }
+
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding-top: env(safe-area-inset-top);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+    backdrop-filter: blur(0px);
+    transition:
+      background 0.25s ease,
+      backdrop-filter 0.25s ease;
+  }
+
+  :global(body.is-scrolled) .site-nav,
+  .site-nav.is-open {
+    background: var(--overlay-nav);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: 80px;
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+    flex-wrap: nowrap;
+  }
+
+  .site-nav__brand {
+    display: block;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+
+  .site-nav__brand img {
+    width: 136px;
+    height: auto;
+  }
+
+  .site-nav__links {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 1.2vw, 22px);
+    justify-content: center;
+    flex: 1;
+  }
+
+  .site-nav__link {
+    color: var(--white);
+    text-decoration: none;
+    font: 500 13px/20px var(--font-sans);
+    white-space: nowrap;
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link.is-active {
+    color: var(--green);
+  }
+
+  .site-nav__cta {
+    flex-shrink: 0;
+    padding: 12px 18px;
+  }
+
+  .site-nav__toggle {
+    display: none;
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(15, 17, 14, 0.45);
+    color: #fff;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font: 600 13px/1 var(--font-sans);
+    cursor: pointer;
+  }
+
+  .site-nav__drawer {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .site-nav__drawer[hidden] {
+    display: none !important;
+  }
+
+  .site-nav__drawer-link {
+    color: #fff;
+    text-decoration: none;
+    font: 500 17px/28px var(--font-sans);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .site-nav__drawer-link.is-active {
+    color: var(--green);
+  }
+
+  .site-nav__drawer .nas-btn {
+    margin-top: 16px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media (max-width: 1200px) {
+    .site-nav__links,
+    .site-nav__cta {
+      display: none;
+    }
+
+    .site-nav__toggle {
+      display: inline-flex;
+    }
+
+    .site-nav__drawer:not([hidden]) {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .site-nav__inner {
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .site-nav__brand img {
+      width: 112px;
+    }
+  }
+</style>
+
+<script>
+  const onScroll = () => {
+    document.body.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const drawer = document.querySelector<HTMLElement>("[data-nav-drawer]");
+  const nav = document.querySelector<HTMLElement>(".site-nav");
+  toggle?.addEventListener("click", () => {
+    if (!drawer || !toggle) return;
+    const open = drawer.hasAttribute("hidden");
+    if (open) drawer.removeAttribute("hidden");
+    else drawer.setAttribute("hidden", "");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Close" : "Menu";
+    nav?.classList.toggle("is-open", open);
+  });
+</script>

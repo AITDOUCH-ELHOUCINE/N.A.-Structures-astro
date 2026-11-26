@@ -1,0 +1,282 @@
+---
+import type { FormField } from "../content/types";
+import { ui } from "../i18n/ui";
+import type { Locale } from "../i18n/config";
+
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+
+type Props = { fields: FormField[]; locale?: Locale };
+const { fields, locale = "en" } = Astro.props;
+const t = ui(locale);
+---
+
+<form
+  class="form"
+  id="project-inquiry"
+  method="post"
+  action="/api/inquiry"
+  novalidate
+  data-locale={locale}
+  data-sending={t.sending}
+  data-ok={t.sentOk}
+  data-err={t.errorPrefix}
+  data-network={t.networkError}
+>
+  <input type="hidden" name="locale" value={locale} />
+  <input type="hidden" name="submissionId" value="" data-submission-id />
+  <input type="hidden" name="source" value="" data-source />
+  <div class="hp" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="grid">
+    {
+      fields.map((field) => (
+        <div class:list={["field", { wide: field.type === "textarea" }]}>
+          <label for={field.name}>
+            {field.label}
+            {field.required && <span aria-hidden="true"> *</span>}
+          </label>
+          {field.type === "select" ? (
+            <select id={field.name} name={field.name} required={field.required}>
+              <option value="">{t.select}</option>
+              {field.options?.map((opt) => (
+                <option value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+          ) : field.type === "textarea" ? (
+            <textarea
+              id={field.name}
+              name={field.name}
+              rows="4"
+              required={field.required}
+              placeholder={field.placeholder}
+            />
+          ) : (
+            <input
+              id={field.name}
+              name={field.name}
+              type={field.type}
+              required={field.required}
+              placeholder={field.placeholder}
+            />
+          )}
+          {field.helper && <span class="hint" id={`${field.name}-hint`}>{field.helper}</span>}
+          <span class="field-error" id={`${field.name}-error`} data-error-for={field.name} hidden />
+        </div>
+      ))
+    }
+  </div>
+  {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="dark"></div>}
+  <button class="nas-btn nas-btn--primary" type="submit" data-submit>
+    {t.submit}
+  </button>
+  <p class="status" data-status role="status" aria-live="polite" hidden></p>
+  <p class="note">{t.formNote}</p>
+  
+</form>
+
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  const form = document.getElementById("project-inquiry") as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>("[data-status]")!;
+    const button = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+    const idField = form.querySelector<HTMLInputElement>("[data-submission-id]")!;
+    const sourceField = form.querySelector<HTMLInputElement>("[data-source]")!;
+
+    const newId = () => crypto.randomUUID();
+    idField.value = newId();
+    sourceField.value = location.search.slice(1, 300) || document.referrer.slice(0, 300);
+
+    const params = new URLSearchParams(location.search);
+    const show = (state: "ok" | "error" | "pending", text: string) => {
+      status.hidden = false;
+      status.dataset.state = state;
+      status.textContent = text;
+    };
+    // Result of a no-JS post.
+    if (params.get("sent") === "1")
+      show("ok", form.dataset.ok!);
+    if (params.get("error")) show("error", form.dataset.err + params.get("error"));
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>("[data-error-for]").forEach((el) => { el.hidden = true; el.textContent = ""; });
+      form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearErrors();
+      show("pending", form.dataset.sending!);
+      button.disabled = true;
+
+      const fields: Record<string, string> = {};
+      for (const [k, v] of new FormData(form).entries()) if (typeof v === "string") fields[k] = v.trim();
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(fields),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          show("ok", form.dataset.ok!);
+          form.reset();
+          idField.value = newId();
+        } else {
+          const fe: Record<string, string> = body.fieldErrors ?? {};
+          let first: HTMLElement | null = null;
+          for (const [name, msg] of Object.entries(fe)) {
+            const slot = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+            const input = form.querySelector<HTMLElement>(`[name="${name}"]`);
+            if (slot) { slot.hidden = false; slot.textContent = form.dataset.err + msg; }
+            if (input) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", `${name}-error`); first ??= input; }
+          }
+          show("error", form.dataset.err + (body.error || "?"));
+          first?.focus();
+          (window as any).turnstile?.reset?.();
+        }
+      } catch {
+        show("error", form.dataset.err + form.dataset.network);
+      }
+      button.disabled = false;
+    });
+  }
+</script>
+
+<style>
+  .form {
+    padding: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 28px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field.wide {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font: 600 13px / 18px var(--font-sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    font: 400 16px / 24px var(--font-sans);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color-scheme: dark;
+    transition:
+      border-color 0.25s ease,
+      background 0.25s ease;
+  }
+
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.7) 50%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.7) 50%, transparent 50%);
+    background-position:
+      calc(100% - 20px) calc(50% - 3px),
+      calc(100% - 14px) calc(50% - 3px);
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 40px;
+  }
+
+  option {
+    background: #1a1c19;
+    color: #fff;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    background-color: rgba(148, 201, 83, 0.06);
+  }
+
+  select:focus {
+    background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.7) 50%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.7) 50%, transparent 50%);
+  }
+
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .field-error {
+    font: 500 13px / 18px var(--font-sans);
+    color: #f0a8a0;
+  }
+
+  input[aria-invalid="true"],
+  select[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border-color: #f0a8a0;
+  }
+
+  .hint {
+    font: 400 13px / 18px var(--font-sans);
+    color: var(--ink-muted);
+  }
+
+  .note {
+    margin: 16px 0 0;
+    font: 400 13px / 20px var(--font-sans);
+    color: var(--ink-muted);
+  }
+
+  .status {
+    margin: 16px 0 0;
+    font: 500 15px / 24px var(--font-sans);
+  }
+
+  .status[data-state="ok"] {
+    color: var(--green);
+  }
+
+  .status[data-state="error"] {
+    color: #f0a8a0;
+  }
+
+  .status[data-state="pending"] {
+    color: var(--ink-muted);
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  @media (max-width: 700px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.local
+*.log
+.astro/
+web/dist/
+cms/.tmp/
+cms/dist/
+cms/build/
+cms/.strapi/
+cms/public/uploads/
+.idea/
+.vscode/
+.data/
+cms/backups/
+cms/exports/
+
+# source dumps and local artefacts (not part of the app)
+ACM shared files-*/
+ACM shared files-*.zip
+na-structures.webflow/
+na-structures.webflow.zip
+cms/_boot_stderr.txt
+cms/_boot_stdout.txt
+cms/.tmp/
+web/.data/
+translations/

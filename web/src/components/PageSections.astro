@@ -1,0 +1,117 @@
+---
+import type { PageContent } from "../content/types";
+import Hero from "./sections/Hero.astro";
+import AnswerBlock from "./sections/AnswerBlock.astro";
+import TextSection from "./sections/TextSection.astro";
+import CardsSection from "./sections/CardsSection.astro";
+import StepsSection from "./sections/StepsSection.astro";
+import LinksSection from "./sections/LinksSection.astro";
+import FaqSection from "./sections/FaqSection.astro";
+import CtaSection from "./sections/CtaSection.astro";
+
+type Props = { content: PageContent };
+const { content } = Astro.props;
+---
+
+<Hero content={content.hero} />
+{content.answer && <AnswerBlock text={content.answer} />}
+{
+  content.sections.map((section) => {
+    switch (section.type) {
+      case "text":
+        return (
+          <TextSection
+            id={section.id}
+            heading={section.heading}
+            body={section.body}
+            band={section.band}
+            cta={section.cta}
+            image={section.image}
+            imageAlt={section.imageAlt}
+          />
+        );
+      case "cards":
+        return (
+          <CardsSection
+            id={section.id}
+            heading={section.heading}
+            intro={section.intro}
+            items={section.items}
+            band={section.band}
+            cta={section.cta}
+          />
+        );
+      case "steps":
+        return (
+          <StepsSection
+            id={section.id}
+            heading={section.heading}
+            intro={section.intro}
+            items={section.items}
+            band={section.band}
+            cta={section.cta}
+          />
+        );
+      case "links":
+        return (
+          <LinksSection
+            id={section.id}
+            heading={section.heading}
+            intro={section.intro}
+            items={section.items}
+            band={section.band}
+            cta={section.cta}
+          />
+        );
+      case "faq":
+        return (
+          <FaqSection
+            id={section.id}
+            heading={section.heading}
+            items={section.items}
+            band={section.band}
+          />
+        );
+      case "cta":
+        return (
+          <CtaSection
+            id={section.id}
+            heading={section.heading}
+            body={section.body}
+            primaryCta={section.primaryCta}
+            secondaryCta={section.secondaryCta}
+            band={section.band}
+            image={section.image}
+          />
+        );
+      default:
+        return null;
+    }
+  })
+}
+
+<script>
+  import "../scripts/page-motion.ts";
+</script>
+
+<style is:global>
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

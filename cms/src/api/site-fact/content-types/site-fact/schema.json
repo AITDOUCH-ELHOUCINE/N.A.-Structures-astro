@@ -1,0 +1,20 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_facts",
+  "info": {
+    "singularName": "site-fact",
+    "pluralName": "site-facts",
+    "displayName": "Site facts",
+    "description": "Single source of truth for claims used on more than one page (founded, headcount, facility size, ISO)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.fact"
+    }
+  }
+}
