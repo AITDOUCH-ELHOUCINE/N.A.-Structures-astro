@@ -1,0 +1,227 @@
+{
+ "footer-27ee1b": {
+  "name": "footer",
+  "template": "footer-150f5837",
+  "texts": [
+   {
+    "key": "t0",
+    "hint": "img alt: N.A. Structures",
+    "value": "N.A. Structures"
+   },
+   {
+    "key": "t1",
+    "hint": "p: Integrated structural engineering, BIM coordination and off-",
+    "value": "Integrated structural engineering, BIM coordination and off-site fabrication for complex residential projects across Canada and the United States."
+   },
+   {
+    "key": "t2",
+    "hint": "a aria-label: LinkedIn",
+    "value": "LinkedIn"
+   },
+   {
+    "key": "t3",
+    "hint": "a title: LinkedIn",
+    "value": "LinkedIn"
+   },
+   {
+    "key": "t4",
+    "hint": "a aria-label: Instagram",
+    "value": "Instagram"
+   },
+   {
+    "key": "t5",
+    "hint": "a title: Instagram",
+    "value": "Instagram"
+   },
+   {
+    "key": "t6",
+    "hint": "a aria-label: YouTube",
+    "value": "YouTube"
+   },
+   {
+    "key": "t7",
+    "hint": "a title: YouTube",
+    "value": "YouTube"
+   },
+   {
+    "key": "t8",
+    "hint": "a aria-label: Facebook",
+    "value": "Facebook"
+   },
+   {
+    "key": "t9",
+    "hint": "a title: Facebook",
+    "value": "Facebook"
+   },
+   {
+    "key": "t10",
+    "hint": "div: Explore",
+    "value": "Explore"
+   },
+   {
+    "key": "t11",
+    "hint": "a: Our Method",
+    "value": "Our Method"
+   },
+   {
+    "key": "t12",
+    "hint": "a: Engineering",
+    "value": "Engineering"
+   },
+   {
+    "key": "t13",
+    "hint": "a: Manufactured Products",
+    "value": "Manufactured Products"
+   },
+   {
+    "key": "t14",
+    "hint": "a: Projects",
+    "value": "Projects"
+   },
+   {
+    "key": "t15",
+    "hint": "a: Markets",
+    "value": "Markets"
+   },
+   {
+    "key": "t16",
+    "hint": "a: About",
+    "value": "About"
+   },
+   {
+    "key": "t17",
+    "hint": "div: For Whom",
+    "value": "For Whom"
+   },
+   {
+    "key": "t18",
+    "hint": "a: Architects",
+    "value": "Architects"
+   },
+   {
+    "key": "t19",
+    "hint": "a: General Contractors",
+    "value": "General Contractors"
+   },
+   {
+    "key": "t20",
+    "hint": "a: Owner's Representatives",
+    "value": "Owner's Representatives"
+   },
+   {
+    "key": "t21",
+    "hint": "a: Northeast & Great Lakes",
+    "value": "Northeast & Great Lakes"
+   },
+   {
+    "key": "t22",
+    "hint": "a: Discuss Your Project",
+    "value": "Discuss Your Project"
+   },
+   {
+    "key": "t23",
+    "hint": "div: Visit",
+    "value": "Visit"
+   },
+   {
+    "key": "t24",
+    "hint": "p: N.A. Structures Inc.",
+    "value": "N.A. Structures Inc."
+   },
+   {
+    "key": "t25",
+    "hint": "p: 1203 S, Industrial Road",
+    "value": "1203 S, Industrial Road"
+   },
+   {
+    "key": "t26",
+    "hint": "p: Lévis, QC G7A 1A8",
+    "value": "Lévis, QC G7A 1A8"
+   },
+   {
+    "key": "t27",
+    "hint": "a: Discuss Your Project",
+    "value": "Discuss Your Project"
+   },
+   {
+    "key": "t28",
+    "hint": "span: © 2026 N.A. Structures Inc. All rights reserved.",
+    "value": "© 2026 N.A. Structures Inc. All rights reserved."
+   },
+   {
+    "key": "t29",
+    "hint": "span: Lévis, Québec",
+    "value": "Lévis, Québec"
+   }
+  ],
+  "media": [
+   {
+    "key": "m0",
+    "hint": "img: N.A. Structures",
+    "path": "/assets/5a3e94f360af.svg"
+   }
+  ],
+  "links": [
+   {
+    "key": "l0",
+    "hint": "link: Our Method",
+    "href": "/our-method"
+   },
+   {
+    "key": "l1",
+    "hint": "link: Engineering",
+    "href": "/engineering"
+   },
+   {
+    "key": "l2",
+    "hint": "link: Manufactured Products",
+    "href": "/manufactured-products"
+   },
+   {
+    "key": "l3",
+    "hint": "link: Projects",
+    "href": "/projects"
+   },
+   {
+    "key": "l4",
+    "hint": "link: Markets",
+    "href": "/markets"
+   },
+   {
+    "key": "l5",
+    "hint": "link: About",
+    "href": "/about"
+   },
+   {
+    "key": "l6",
+    "hint": "link: Architects",
+    "href": "/for-architects"
+   },
+   {
+    "key": "l7",
+    "hint": "link: General Contractors",
+    "href": "/for-builders"
+   },
+   {
+    "key": "l8",
+    "hint": "link: Owner's Representatives",
+    "href": "/for-owners-representatives"
+   },
+   {
+    "key": "l9",
+    "hint": "link: Northeast & Great Lakes",
+    "href": "/markets/american-east"
+   },
+   {
+    "key": "l10",
+    "hint": "link: Discuss Your Project",
+    "href": "/start-a-project"
+   },
+   {
+    "key": "l11",
+    "hint": "link: Discuss Your Project",
+    "href": "/start-a-project"
+   }
+  ]
+ }
+}

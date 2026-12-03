@@ -2,6 +2,8 @@ import type { Core } from '@strapi/strapi';
 import { registerPublishGate } from './publish-gate';
 
 const PUBLIC_ACTIONS = [
+  'api::site-page.site-page.find',
+  'api::site-block.site-block.find',
   'api::page.page.find',
   'api::page.page.findOne',
   'api::project.project.find',

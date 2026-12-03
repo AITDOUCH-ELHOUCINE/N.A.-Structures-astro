@@ -1,9 +1,0 @@
----
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageSections from "../components/PageSections.astro";
-import { forBuildersPage } from "../content/resolved";
----
-
-<BaseLayout title={forBuildersPage.meta.title} description={forBuildersPage.meta.description}>
-  <PageSections content={forBuildersPage} />
-</BaseLayout>

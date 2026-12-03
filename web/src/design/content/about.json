@@ -1,0 +1,839 @@
+{
+ "path": "/about",
+ "title": "About N.A. Structures | Engineering & Off-Site Fabrication",
+ "description": "Learn about N.A. Structures, a Lévis-based structural engineering, detailing and steel-and-wood fabrication partner for complex residential construction.",
+ "bodyAttributes": {},
+ "head": [
+  "<link rel=\"icon\" href=\"/assets/5a3e94f360af.svg\">",
+  "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">",
+  "<link href=\"https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap\" rel=\"stylesheet\">",
+  "<style>\nbody{margin:0;background:#0f110e}a{color:inherit;text-decoration:none}\n.d1{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:1.1;letter-spacing:-2px;margin:0;text-wrap:balance}\n.d2{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:clamp(32px,3.2vw,40px);line-height:1.2;letter-spacing:-.4px;margin:0;text-wrap:balance}\n.d3{font-family:'Newsreader',Georgia,serif;font-weight:500;font-style:italic;font-size:32px;line-height:38px;margin:0}\n.ttl{font-size:20px;line-height:1.5;margin:0}.bd{font-size:16px;line-height:28px;margin:0;text-wrap:pretty}.sm{font-size:14px;line-height:20px}\n.btn{display:inline-flex;align-items:center;min-height:48px;padding:14px 24px;border-radius:24px;font-weight:600;font-size:16px;box-sizing:border-box}\n.btn-g{background:#94c953;color:#0f110e}.btn-o{border:1.5px solid #fff;color:#fff}.btn-od{border:1.5px solid #0f110e;color:#0f110e}\n.pill{display:inline-block;padding:6px 16px;border-radius:24px;background:#eaf4dd;color:#3f6b12;font-size:14px;font-weight:600;line-height:20px}\n.pill-d{background:rgba(148,201,83,.16);color:#94c953}\n.circ{flex:none;width:64px;height:64px;border-radius:50%;background:#94c953;color:#0f110e;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',Georgia,serif;font-size:20px;font-weight:500}\n.wrap{max-width:1280px;margin:0 auto;padding:0 64px;box-sizing:border-box}\n.card{background:rgba(41,41,41,.67);border:1px solid rgba(255,255,255,.2);border-radius:16px}\n.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:#94c953;display:flex;align-items:center;justify-content:center}\n.play i{display:block;width:0;height:0;border-left:24px solid #0f110e;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}\n.vid{position:relative;overflow:hidden;border-radius:16px;background:#0f110e}\n.vid img,.vid video{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}\n.vid .shade{position:absolute;inset:0;background:rgba(15,17,14,.35)}\n.tag{position:absolute;left:24px;bottom:24px;background:rgba(0,0,0,.63);border-radius:24px;padding:8px 18px;font-size:14px;font-weight:600}\nsummary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}details[open] .plus{transform:rotate(45deg)}\n.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}\n</style>",
+  "<style>html,body{margin:0}</style>",
+  "<style>\n.na-dd{position:relative}.na-dd>summary{cursor:pointer;list-style:none;white-space:nowrap}\n.na-dd>div{position:absolute;top:calc(100% + 14px);left:0;z-index:100;min-width:300px;background:#0f110e;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:8px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45)}\n.na-dd:not([open])>div{display:none}@media (min-width:1000px){.na-has-sub{position:relative}.na-has-sub .na-dd{position:static}.na-dd>summary{position:absolute;width:0;height:0;overflow:hidden;padding:0!important;opacity:0}.na-has-sub:not(.na-cta):hover .na-dd>div,.na-has-sub:not(.na-cta):focus-within .na-dd>div{display:flex!important}.na-has-sub .na-dd>div{left:-14px!important;right:auto!important;top:100%!important;margin-top:14px}.na-has-sub .na-dd>div::before{content:'';position:absolute;left:0;right:0;top:-16px;height:16px}}\n.na-dd>div a{display:block;padding:10px 14px;border:0;border-radius:10px;color:#fff;font:500 15px/20px 'Plus Jakarta Sans',Arial,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap}\n.na-dd>div a:hover,.na-dd>div a:focus-visible{background:rgba(148,201,83,.16);color:#94c953}\n.na-dd>div a[aria-current]{color:#94c953}\n.na-has-sub{display:inline-flex;align-items:flex-start;white-space:nowrap}.na-has-sub summary{padding:0 0 0 4px}\nheader nav{column-gap:18px!important}header nav>a{white-space:nowrap}\nheader nav.bd{font-size:15px}\n@media (min-width:1200px){header,header>div{flex-wrap:nowrap!important}header>.wrap{max-width:1360px}header nav{flex-wrap:nowrap!important}.na-cta{flex:none}header .btn{white-space:nowrap}}\n@media (min-width:1200px) and (max-width:1359px){header>.wrap{padding-left:32px;padding-right:32px}header nav{column-gap:14px!important}header nav.bd{font-size:14px}}.na-right>div{left:auto;right:0;min-width:180px}.na-right>div a{padding-right:28px}.na-cta{align-items:center}.na-cta summary{padding:8px 4px 8px 8px}\nheader{z-index:60!important}\n.na-soc:hover,.na-soc:focus-visible{background:#94c953;border-color:#94c953!important;color:#0f110e!important}\n</style>",
+  "<link rel=\"stylesheet\" href=\"/assets/wow.css\">",
+  "<link rel=\"stylesheet\" href=\"/assets/kit.css?v=10\">",
+  "<link rel=\"stylesheet\" href=\"/assets/products.css?v=10\">",
+  "<style id=\"nav5\">header{background:transparent!important;backdrop-filter:none!important;min-height:92px!important;border:0!important}header>.wrap{min-height:92px!important}@media (min-width:1100px){header{background:linear-gradient(180deg,rgba(6,9,5,.55),transparent)!important}header>.wrap{max-width:1500px!important;padding:0 24px!important;gap:16px!important}header>.wrap>a>img{height:44px!important}header nav.bd{align-items:center;gap:2px!important;column-gap:2px!important;padding:6px;border-radius:999px;background:rgba(13,18,11,.66);border:1px solid rgba(255,255,255,.13);box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.4);font-size:14px!important;font-weight:500}header nav.bd>a,header nav.bd>span>a{display:block;padding:9px 15px;border:0!important;border-radius:999px;color:#e9efe3!important;white-space:nowrap;text-decoration:none;transition:background .25s,color .25s}header nav.bd>a:hover,header nav.bd>span:hover>a{background:rgba(255,255,255,.12);color:#fff!important}header nav.bd a[aria-current]:not(.na-dd a){background:#94c953!important;color:#10150c!important;font-weight:600}header .na-dd>div a[aria-current]{background:rgba(148,201,83,.18)!important;color:#b9e27f!important}header .na-cta .btn{display:inline-flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;font-size:14px;font-weight:600}header .na-cta .btn::after{content:\"↗\";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#10150c;color:#94c953;font-size:15px;transition:transform .3s}header .na-cta .btn:hover::after{transform:rotate(45deg)}}@media (min-width:1100px) and (max-width:1339px){header nav.bd{font-size:12.5px!important}header nav.bd>a,header nav.bd>span>a{padding:8px 9px}header>.wrap{padding:0 14px!important;gap:10px!important}header>.wrap>a>img{height:36px!important}header .na-cta .btn{padding:6px 6px 6px 14px;font-size:12.5px}}</style>"
+ ],
+ "mainAttributes": {},
+ "wrapperOpen": "<div class=\"wow-page kt\">",
+ "wrapperClose": "</div>",
+ "before": [
+  {
+   "name": "wow-head",
+   "template": "wow-head-8ad52726",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "img alt: N.A. Structures",
+     "value": "N.A. Structures"
+    },
+    {
+     "key": "t1",
+     "hint": "a: Our Process",
+     "value": "Our Process"
+    },
+    {
+     "key": "t2",
+     "hint": "a: Our Method",
+     "value": "Our Method"
+    },
+    {
+     "key": "t3",
+     "hint": "a: Engineering",
+     "value": "Engineering"
+    },
+    {
+     "key": "t4",
+     "hint": "a: Products",
+     "value": "Products"
+    },
+    {
+     "key": "t5",
+     "hint": "summary aria-label: Products: more pages",
+     "value": "Products: more pages"
+    },
+    {
+     "key": "t6",
+     "hint": "a: Floor Systems",
+     "value": "Floor Systems"
+    },
+    {
+     "key": "t7",
+     "hint": "a: Roof Systems",
+     "value": "Roof Systems"
+    },
+    {
+     "key": "t8",
+     "hint": "a: Wall Systems",
+     "value": "Wall Systems"
+    },
+    {
+     "key": "t9",
+     "hint": "a: Steel & Lumber",
+     "value": "Steel & Lumber"
+    },
+    {
+     "key": "t10",
+     "hint": "a: Projects",
+     "value": "Projects"
+    },
+    {
+     "key": "t11",
+     "hint": "summary aria-label: Projects: more pages",
+     "value": "Projects: more pages"
+    },
+    {
+     "key": "t12",
+     "hint": "a: Lake Michigan",
+     "value": "Lake Michigan"
+    },
+    {
+     "key": "t13",
+     "hint": "a: Markets",
+     "value": "Markets"
+    },
+    {
+     "key": "t14",
+     "hint": "summary aria-label: Markets: more pages",
+     "value": "Markets: more pages"
+    },
+    {
+     "key": "t15",
+     "hint": "a: Northeast & Great Lakes",
+     "value": "Northeast & Great Lakes"
+    },
+    {
+     "key": "t16",
+     "hint": "a: Who We Work With",
+     "value": "Who We Work With"
+    },
+    {
+     "key": "t17",
+     "hint": "summary aria-label: Who We Work With: more pages",
+     "value": "Who We Work With: more pages"
+    },
+    {
+     "key": "t18",
+     "hint": "a: For Architects",
+     "value": "For Architects"
+    },
+    {
+     "key": "t19",
+     "hint": "a: For Builders",
+     "value": "For Builders"
+    },
+    {
+     "key": "t20",
+     "hint": "a: For Owner's Representatives",
+     "value": "For Owner's Representatives"
+    },
+    {
+     "key": "t21",
+     "hint": "a: About",
+     "value": "About"
+    },
+    {
+     "key": "t22",
+     "hint": "a: Discuss Your Project",
+     "value": "Discuss Your Project"
+    }
+   ],
+   "media": [
+    {
+     "key": "m0",
+     "hint": "img: N.A. Structures",
+     "path": "/assets/5a3e94f360af.svg"
+    }
+   ],
+   "links": [
+    {
+     "key": "l0",
+     "hint": "link: index.html",
+     "href": "/"
+    },
+    {
+     "key": "l1",
+     "hint": "link: Our Process",
+     "href": "/our-process"
+    },
+    {
+     "key": "l2",
+     "hint": "link: Our Method",
+     "href": "/our-method"
+    },
+    {
+     "key": "l3",
+     "hint": "link: Engineering",
+     "href": "/engineering"
+    },
+    {
+     "key": "l4",
+     "hint": "link: Products",
+     "href": "/manufactured-products"
+    },
+    {
+     "key": "l5",
+     "hint": "link: Floor Systems",
+     "href": "/floors"
+    },
+    {
+     "key": "l6",
+     "hint": "link: Roof Systems",
+     "href": "/roof"
+    },
+    {
+     "key": "l7",
+     "hint": "link: Wall Systems",
+     "href": "/walls"
+    },
+    {
+     "key": "l8",
+     "hint": "link: Steel & Lumber",
+     "href": "/steel-lumber"
+    },
+    {
+     "key": "l9",
+     "hint": "link: Projects",
+     "href": "/projects"
+    },
+    {
+     "key": "l10",
+     "hint": "link: Lake Michigan",
+     "href": "/projects/lake-michigan"
+    },
+    {
+     "key": "l11",
+     "hint": "link: Markets",
+     "href": "/markets"
+    },
+    {
+     "key": "l12",
+     "hint": "link: Northeast & Great Lakes",
+     "href": "/markets/american-east"
+    },
+    {
+     "key": "l13",
+     "hint": "link: Who We Work With",
+     "href": "/for-whom"
+    },
+    {
+     "key": "l14",
+     "hint": "link: For Architects",
+     "href": "/for-architects"
+    },
+    {
+     "key": "l15",
+     "hint": "link: For Builders",
+     "href": "/for-builders"
+    },
+    {
+     "key": "l16",
+     "hint": "link: For Owner's Representatives",
+     "href": "/for-owners-representatives"
+    },
+    {
+     "key": "l17",
+     "hint": "link: About",
+     "href": "/about"
+    },
+    {
+     "key": "l18",
+     "hint": "link: Discuss Your Project",
+     "href": "/start-a-project"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "name": "kt-film",
+   "template": "kt-film-2e835bec",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "video aria-label: Construction film",
+     "value": "Construction film"
+    },
+    {
+     "key": "t1",
+     "hint": "h1: Engineering and manufacturing, connected by",
+     "value": "Engineering and manufacturing, connected by"
+    },
+    {
+     "key": "t2",
+     "hint": "em: a shared purpose.",
+     "value": "a shared purpose."
+    },
+    {
+     "key": "t3",
+     "hint": "p: Based in Lévis, Québec, N.A. Structures brings together stru",
+     "value": "Based in Lévis, Québec, N.A. Structures brings together structural engineering, BIM detailing, steel fabrication and wood production to support architecturally complex residential construction."
+    }
+   ],
+   "media": [
+    {
+     "key": "m0",
+     "hint": "video: Construction film",
+     "path": "/assets/mountain-village-hd.mp4"
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "pk-package",
+   "template": "pk-package-a4dd2f8f",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "h2: Our",
+     "value": "Our"
+    },
+    {
+     "key": "t1",
+     "hint": "em: approach",
+     "value": "approach"
+    },
+    {
+     "key": "t2",
+     "hint": "p: If it isn't a system, it isn't a solution.",
+     "value": "If it isn't a system, it isn't a solution."
+    },
+    {
+     "key": "t3",
+     "hint": "p: We believe structural performance depends on how the compone",
+     "value": "We believe structural performance depends on how the components work together. Our integrated approach connects design information, technical coordination and fabrication so the steel and wood systems are developed with the complete structural package in mind."
+    },
+    {
+     "key": "t4",
+     "hint": "canvas aria-label: 3D model of a structural package opening into its parts",
+     "value": "3D model of a structural package opening into its parts"
+    },
+    {
+     "key": "t5",
+     "hint": "img alt: Steel trusses carrying engineered lumber roof framing",
+     "value": "Steel trusses carrying engineered lumber roof framing"
+    }
+   ],
+   "media": [
+    {
+     "key": "m0",
+     "hint": "img: Steel trusses carrying engineered lumber roof framing",
+     "path": "/assets/721a6cbe51b9.jpg"
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "kt-story",
+   "template": "kt-story-c85a74b5",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "h2: Under",
+     "value": "Under"
+    },
+    {
+     "key": "t1",
+     "hint": "em: one roof",
+     "value": "one roof"
+    },
+    {
+     "key": "t2",
+     "hint": "button: Engineering and detailing",
+     "value": "Engineering and detailing"
+    },
+    {
+     "key": "t3",
+     "hint": "button: Steel fabrication",
+     "value": "Steel fabrication"
+    },
+    {
+     "key": "t4",
+     "hint": "button: Wood production",
+     "value": "Wood production"
+    },
+    {
+     "key": "t5",
+     "hint": "img alt: BIM coordination model showing steel-to-wood connections",
+     "value": "BIM coordination model showing steel-to-wood connections"
+    },
+    {
+     "key": "t6",
+     "hint": "img alt: Structural framing with exposed beams",
+     "value": "Structural framing with exposed beams"
+    },
+    {
+     "key": "t7",
+     "hint": "img alt: Interior framing of a residence under construction",
+     "value": "Interior framing of a residence under construction"
+    },
+    {
+     "key": "t8",
+     "hint": "img alt: Steel columns and beams with timber floor and roof framing",
+     "value": "Steel columns and beams with timber floor and roof framing"
+    },
+    {
+     "key": "t9",
+     "hint": "img alt: Structural framing with exposed beams",
+     "value": "Structural framing with exposed beams"
+    },
+    {
+     "key": "t10",
+     "hint": "img alt: Interior framing of a residence under construction",
+     "value": "Interior framing of a residence under construction"
+    },
+    {
+     "key": "t11",
+     "hint": "img alt: Open-web floor trusses being set on a framed floor",
+     "value": "Open-web floor trusses being set on a framed floor"
+    },
+    {
+     "key": "t12",
+     "hint": "img alt: Structural framing with exposed beams",
+     "value": "Structural framing with exposed beams"
+    },
+    {
+     "key": "t13",
+     "hint": "img alt: Interior framing of a residence under construction",
+     "value": "Interior framing of a residence under construction"
+    }
+   ],
+   "media": [
+    {
+     "key": "m0",
+     "hint": "img: BIM coordination model showing steel-to-wood connections",
+     "path": "/assets/fa41406c450f.jpg"
+    },
+    {
+     "key": "m1",
+     "hint": "img: Structural framing with exposed beams",
+     "path": "/assets/c24d8b647560.jpg"
+    },
+    {
+     "key": "m2",
+     "hint": "img: Interior framing of a residence under construction",
+     "path": "/assets/7ff09463c713.jpg"
+    },
+    {
+     "key": "m3",
+     "hint": "img: Steel columns and beams with timber floor and roof framing",
+     "path": "/assets/dcf51ab269b2.jpg"
+    },
+    {
+     "key": "m4",
+     "hint": "img: Structural framing with exposed beams",
+     "path": "/assets/c24d8b647560.jpg"
+    },
+    {
+     "key": "m5",
+     "hint": "img: Interior framing of a residence under construction",
+     "path": "/assets/7ff09463c713.jpg"
+    },
+    {
+     "key": "m6",
+     "hint": "img: Open-web floor trusses being set on a framed floor",
+     "path": "/assets/55b92ba804c9.jpg"
+    },
+    {
+     "key": "m7",
+     "hint": "img: Structural framing with exposed beams",
+     "path": "/assets/c24d8b647560.jpg"
+    },
+    {
+     "key": "m8",
+     "hint": "img: Interior framing of a residence under construction",
+     "path": "/assets/7ff09463c713.jpg"
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "kt-quote",
+   "template": "kt-quote-9762e5a6",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "p: Our facility brings engineering and detailing together with ",
+     "value": "Our facility brings engineering and detailing together with steel fabrication and wood production. The proximity of these teams supports technical collaboration, manufacturing reviews and the transfer of coordinated information from the model to the shop."
+    }
+   ],
+   "media": [],
+   "links": []
+  },
+  {
+   "name": "kt-flips",
+   "template": "kt-flips-a44a6bd3",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "h2: Quality as",
+     "value": "Quality as"
+    },
+    {
+     "key": "t1",
+     "hint": "em: part of the process",
+     "value": "part of the process"
+    },
+    {
+     "key": "t2",
+     "hint": "img alt: Steel layout drawing",
+     "value": "Steel layout drawing"
+    },
+    {
+     "key": "t3",
+     "hint": "b: Documented procedures",
+     "value": "Documented procedures"
+    },
+    {
+     "key": "t4",
+     "hint": "b: Documented procedures",
+     "value": "Documented procedures"
+    },
+    {
+     "key": "t5",
+     "hint": "p: Our approach to quality incorporates documented procedures, ",
+     "value": "Our approach to quality incorporates documented procedures, component checks and coordination between technical and manufacturing teams. The objective is to deliver components that meet the approved fabrication requirements."
+    },
+    {
+     "key": "t6",
+     "hint": "img alt: Open-web floor trusses being set on a framed floor",
+     "value": "Open-web floor trusses being set on a framed floor"
+    },
+    {
+     "key": "t7",
+     "hint": "b: Component checks",
+     "value": "Component checks"
+    },
+    {
+     "key": "t8",
+     "hint": "b: Component checks",
+     "value": "Component checks"
+    },
+    {
+     "key": "t9",
+     "hint": "p: Our approach to quality incorporates documented procedures, ",
+     "value": "Our approach to quality incorporates documented procedures, component checks and coordination between technical and manufacturing teams. The objective is to deliver components that meet the approved fabrication requirements."
+    },
+    {
+     "key": "t10",
+     "hint": "img alt: Wall panel layout",
+     "value": "Wall panel layout"
+    },
+    {
+     "key": "t11",
+     "hint": "b: Coordination between technical and manufacturing teams",
+     "value": "Coordination between technical and manufacturing teams"
+    },
+    {
+     "key": "t12",
+     "hint": "b: Coordination between technical and manufacturing teams",
+     "value": "Coordination between technical and manufacturing teams"
+    },
+    {
+     "key": "t13",
+     "hint": "p: Our approach to quality incorporates documented procedures, ",
+     "value": "Our approach to quality incorporates documented procedures, component checks and coordination between technical and manufacturing teams. The objective is to deliver components that meet the approved fabrication requirements."
+    }
+   ],
+   "media": [
+    {
+     "key": "m0",
+     "hint": "img: Steel layout drawing",
+     "path": "/assets/1ee8a7a33f41.webp"
+    },
+    {
+     "key": "m1",
+     "hint": "img: Open-web floor trusses being set on a framed floor",
+     "path": "/assets/55b92ba804c9.jpg"
+    },
+    {
+     "key": "m2",
+     "hint": "img: Wall panel layout",
+     "path": "/assets/f48d233bbffc.png"
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "kt-index",
+   "template": "kt-index-bd604a26",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "h2: Part of your",
+     "value": "Part of your"
+    },
+    {
+     "key": "t1",
+     "hint": "em: project team",
+     "value": "project team"
+    },
+    {
+     "key": "t2",
+     "hint": "b: Architects",
+     "value": "Architects"
+    },
+    {
+     "key": "t3",
+     "hint": "img alt: BIM coordination model showing steel-to-wood connections",
+     "value": "BIM coordination model showing steel-to-wood connections"
+    },
+    {
+     "key": "t4",
+     "hint": "b: Engineers of record",
+     "value": "Engineers of record"
+    },
+    {
+     "key": "t5",
+     "hint": "img alt: Steel columns and beams with timber floor and roof framing",
+     "value": "Steel columns and beams with timber floor and roof framing"
+    },
+    {
+     "key": "t6",
+     "hint": "b: Contractors",
+     "value": "Contractors"
+    },
+    {
+     "key": "t7",
+     "hint": "img alt: Wall panel being lifted into place by crane",
+     "value": "Wall panel being lifted into place by crane"
+    },
+    {
+     "key": "t8",
+     "hint": "b: Owner's representatives",
+     "value": "Owner's representatives"
+    },
+    {
+     "key": "t9",
+     "hint": "img alt: Interior framing of a residence under construction",
+     "value": "Interior framing of a residence under construction"
+    }
+   ],
+   "media": [
+    {
+     "key": "m0",
+     "hint": "img: BIM coordination model showing steel-to-wood connections",
+     "path": "/assets/fa41406c450f.jpg"
+    },
+    {
+     "key": "m1",
+     "hint": "img: Steel columns and beams with timber floor and roof framing",
+     "path": "/assets/dcf51ab269b2.jpg"
+    },
+    {
+     "key": "m2",
+     "hint": "img: Wall panel being lifted into place by crane",
+     "path": "/assets/f995f84c8073.jpg"
+    },
+    {
+     "key": "m3",
+     "hint": "img: Interior framing of a residence under construction",
+     "path": "/assets/7ff09463c713.jpg"
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "kt-quote",
+   "template": "kt-quote-150e5d7b",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "p: We collaborate with architects, engineers of record, contrac",
+     "value": "We collaborate with architects, engineers of record, contractors and owner's representatives. Our role is defined around the structural scope, with delivery and field assistance agreed for each project. The general contractor retains overall jobsite and trade coordination responsibilities unless otherwise contracted."
+    }
+   ],
+   "media": [],
+   "links": []
+  },
+  {
+   "name": "kt-strip",
+   "template": "kt-strip-1e33751c",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "img alt: Lakefront residence under construction",
+     "value": "Lakefront residence under construction"
+    },
+    {
+     "key": "t1",
+     "hint": "img alt: Lake Michigan residence",
+     "value": "Lake Michigan residence"
+    },
+    {
+     "key": "t2",
+     "hint": "img alt: Telluride residence, wall framing on a forested slope",
+     "value": "Telluride residence, wall framing on a forested slope"
+    },
+    {
+     "key": "t3",
+     "hint": "img alt: Steel columns and beams with timber floor and roof framing",
+     "value": "Steel columns and beams with timber floor and roof framing"
+    },
+    {
+     "key": "t4",
+     "hint": "img alt: Curved timber roof carried on structural steel",
+     "value": "Curved timber roof carried on structural steel"
+    },
+    {
+     "key": "t5",
+     "hint": "img alt: Completed framing of a large room",
+     "value": "Completed framing of a large room"
+    },
+    {
+     "key": "t6",
+     "hint": "img alt: Lakefront residence under construction",
+     "value": "Lakefront residence under construction"
+    },
+    {
+     "key": "t7",
+     "hint": "img alt: Lake Michigan residence",
+     "value": "Lake Michigan residence"
+    },
+    {
+     "key": "t8",
+     "hint": "img alt: Telluride residence, wall framing on a forested slope",
+     "value": "Telluride residence, wall framing on a forested slope"
+    },
+    {
+     "key": "t9",
+     "hint": "img alt: Steel columns and beams with timber floor and roof framing",
+     "value": "Steel columns and beams with timber floor and roof framing"
+    },
+    {
+     "key": "t10",
+     "hint": "img alt: Curved timber roof carried on structural steel",
+     "value": "Curved timber roof carried on structural steel"
+    },
+    {
+     "key": "t11",
+     "hint": "img alt: Completed framing of a large room",
+     "value": "Completed framing of a large room"
+    }
+   ],
+   "media": [
+    {
+     "key": "m0",
+     "hint": "img: Lakefront residence under construction",
+     "path": "/assets/3c6d121de199.jpg"
+    },
+    {
+     "key": "m1",
+     "hint": "img: Lake Michigan residence",
+     "path": "/assets/lake-michigan.jpg"
+    },
+    {
+     "key": "m2",
+     "hint": "img: Telluride residence, wall framing on a forested slope",
+     "path": "/assets/telluride.jpg"
+    },
+    {
+     "key": "m3",
+     "hint": "img: Steel columns and beams with timber floor and roof framing",
+     "path": "/assets/dcf51ab269b2.jpg"
+    },
+    {
+     "key": "m4",
+     "hint": "img: Curved timber roof carried on structural steel",
+     "path": "/assets/3c63e3e5aaa4.jpg"
+    },
+    {
+     "key": "m5",
+     "hint": "img: Completed framing of a large room",
+     "path": "/assets/f20960676310.jpg"
+    },
+    {
+     "key": "m6",
+     "hint": "img: Lakefront residence under construction",
+     "path": "/assets/3c6d121de199.jpg"
+    },
+    {
+     "key": "m7",
+     "hint": "img: Lake Michigan residence",
+     "path": "/assets/lake-michigan.jpg"
+    },
+    {
+     "key": "m8",
+     "hint": "img: Telluride residence, wall framing on a forested slope",
+     "path": "/assets/telluride.jpg"
+    },
+    {
+     "key": "m9",
+     "hint": "img: Steel columns and beams with timber floor and roof framing",
+     "path": "/assets/dcf51ab269b2.jpg"
+    },
+    {
+     "key": "m10",
+     "hint": "img: Curved timber roof carried on structural steel",
+     "path": "/assets/3c63e3e5aaa4.jpg"
+    },
+    {
+     "key": "m11",
+     "hint": "img: Completed framing of a large room",
+     "path": "/assets/f20960676310.jpg"
+    }
+   ],
+   "links": []
+  },
+  {
+   "name": "kt-band",
+   "template": "kt-band-e615bc3e",
+   "texts": [
+    {
+     "key": "t0",
+     "hint": "div: Based in Québec. Working across borders. · Based in Québec. ",
+     "value": "Based in Québec. Working across borders. · Based in Québec. Working across borders."
+    },
+    {
+     "key": "t1",
+     "hint": "h2: Based in Québec.",
+     "value": "Based in Québec."
+    },
+    {
+     "key": "t2",
+     "hint": "em: Working across borders.",
+     "value": "Working across borders."
+    },
+    {
+     "key": "t3",
+     "hint": "p: Our team supports projects in selected markets across Canada",
+     "value": "Our team supports projects in selected markets across Canada and the United States. Contact us to identify the appropriate representative for your project."
+    },
+    {
+     "key": "t4",
+     "hint": "a: Explore Our Markets",
+     "value": "Explore Our Markets"
+    },
+    {
+     "key": "t5",
+     "hint": "a: Discuss Your Project",
+     "value": "Discuss Your Project"
+    }
+   ],
+   "media": [],
+   "links": [
+    {
+     "key": "l0",
+     "hint": "link: Explore Our Markets",
+     "href": "/markets"
+    },
+    {
+     "key": "l1",
+     "hint": "link: Discuss Your Project",
+     "href": "/start-a-project"
+    }
+   ]
+  }
+ ],
+ "after": [
+  {
+   "shared": "footer-27ee1b"
+  }
+ ],
+ "scripts": [
+  "<script src=\"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js\" crossorigin=\"anonymous\"></script>",
+  "<script src=\"/assets/kit.js?v=10\"></script>",
+  "<script>\ndocument.addEventListener('click',e=>document.querySelectorAll('.na-dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));\ndocument.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.na-dd[open]').forEach(d=>d.open=false)});document.querySelectorAll('.na-has-sub:not(.na-cta)').forEach(s=>{const d=s.querySelector('details');if(!d)return;s.addEventListener('mouseenter',()=>{if(innerWidth>=1000)d.open=true});s.addEventListener('mouseleave',()=>{if(innerWidth>=1000)d.open=false})});\n</script>"
+ ]
+}

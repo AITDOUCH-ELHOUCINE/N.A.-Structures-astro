@@ -1,0 +1,1 @@
+{ "collectionName": "components_design_texts", "info": { "displayName": "Text", "icon": "pencil" }, "options": {}, "attributes": { "hint": { "type": "string" }, "value": { "type": "text" }, "key": { "type": "string", "required": true } } }

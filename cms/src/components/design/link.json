@@ -1,0 +1,1 @@
+{ "collectionName": "components_design_links", "info": { "displayName": "Link", "icon": "link" }, "options": {}, "attributes": { "hint": { "type": "string" }, "href": { "type": "string" }, "key": { "type": "string", "required": true } } }

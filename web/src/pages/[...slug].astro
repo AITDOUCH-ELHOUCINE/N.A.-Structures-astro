@@ -1,0 +1,31 @@
+---
+import { attributes, renderBody } from '../design/render.ts';
+import { loadSite, templates } from '../design/source.ts';
+
+export async function getStaticPaths() {
+  const site = await loadSite();
+  return site.pages.map((page) => ({
+    params: { slug: page.path === '/' ? undefined : page.path.slice(1) },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const site = await loadSite();
+const canonical = new URL(page.path, Astro.site).href;
+const head = [
+  '<meta charset="utf-8">',
+  '<meta name="viewport" content="width=device-width, initial-scale=1">',
+  `<title>${esc(page.title)}</title>`,
+  `<meta name="description"${attributes({ content: page.description })}>`,
+  `<link rel="canonical"${attributes({ href: canonical })}>`,
+  ...page.head,
+].join('\n');
+
+function esc(v: string) {
+  return v.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+}
+const html = `<!doctype html><html lang="en"><head>${head}</head><body${attributes(page.bodyAttributes)}>${renderBody(page, site, templates)}</body></html>`;
+---
+
+<Fragment set:html={html} />

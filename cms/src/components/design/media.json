@@ -1,0 +1,1 @@
+{ "collectionName": "components_design_media", "info": { "displayName": "Media", "icon": "picture" }, "options": {}, "attributes": { "hint": { "type": "string" }, "file": { "type": "media", "multiple": false, "allowedTypes": ["images", "videos", "files"] }, "path": { "type": "string" }, "key": { "type": "string", "required": true } } }
