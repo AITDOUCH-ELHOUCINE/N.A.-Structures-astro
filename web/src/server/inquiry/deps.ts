@@ -2,6 +2,7 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 import type { Deps, StoredInquiry } from "./handler.ts";
+import { saveUploads, type FileStore } from "./files.ts";
 
 const env = (k: string): string | undefined => {
   const v = (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
@@ -88,6 +89,13 @@ async function mail(m: Parameters<Deps["mail"]>[0]) {
 
 /** The location is free text, so every inquiry goes to one inbox, which forwards to the regional lead. */
 const lead: Deps["lead"] = () => env("LEAD_EMAIL_DEFAULT") ?? null;
+export const fileStore = (): FileStore => ({
+  dir: env("INQUIRY_UPLOAD_DIR") ?? ".data/uploads",
+  secret: env("FILE_LINK_SECRET"),
+  siteUrl: env("PUBLIC_SITE_URL") ?? "http://localhost:4321",
+  now: () => new Date(),
+});
+
 export function productionDeps(): Deps {
   return {
     verifyBot: verifyTurnstile,
@@ -96,6 +104,7 @@ export function productionDeps(): Deps {
     fallback: fileFallback,
     lead,
     mail,
+    saveFiles: (id, files) => saveUploads(fileStore(), id, files),
     now: () => new Date(),
     log,
     slaText: env("RESPONSE_SLA_TEXT") ?? "",

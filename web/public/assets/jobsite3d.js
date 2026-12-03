@@ -171,7 +171,14 @@
     const d = b.clone().sub(a), q = new THREE.Quaternion().setFromUnitVectors(V(1, 0, 0), d.clone().normalize());
     (parts[mat] = parts[mat] || []).push({ p: a.clone().add(b).multiplyScalar(0.5), q, s: V(d.length(), h, w), t });
   };
-  const outlines = [];
+  const outlines = [], details = []; // wireframe: the volumes, and the openings and levels drawn on them
+  const edge = (list, ...points) => points.slice(1).forEach((b, i) => list.push([points[i], b]));
+  // the twelve edges of a box standing on y0
+  const frame3 = (list, x0, x1, y0, y1, z0, z1) => {
+    const ring = y => [V(x0, y, z0), V(x1, y, z0), V(x1, y, z1), V(x0, y, z1), V(x0, y, z0)];
+    edge(list, ...ring(y0)); edge(list, ...ring(y1));
+    [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].forEach(([x, z]) => list.push([V(x, y0, z), V(x, y1, z)]));
+  };
   // wall along local x, from a to b, with openings [from, to, sill, head] in metres along the wall
   const wall = (ax, az, bx, bz, y, h, holes, t0) => {
     const len = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / len, uz = (bz - az) / len, ry = -Math.atan2(uz, ux);
@@ -187,6 +194,7 @@
         part('wood', 0.07, h - hole[3] - 0.15, 0.15, at(d, 0).x, y + hole[3] + (h - hole[3]) / 2, at(d, 0).z, t, 0, ry);
       }
     }
+    holes.forEach(o => edge(details, at(o[0], y + o[2]), at(o[1], y + o[2]), at(o[1], y + o[3]), at(o[0], y + o[3]), at(o[0], y + o[2])));
     holes.forEach(o => {
       beam('glulam', at(o[0], y + o[3]), at(o[1], y + o[3]), 0.19, 0.22, t0 + 0.25);
       if (o[2] > 0.2) beam('wood', at(o[0], y + o[2]), at(o[1], y + o[2]), 0.17, 0.08, t0 + 0.25);
@@ -232,7 +240,11 @@
         else part('roofdeck', d, 0.04, w, c.x, c.y, c.z, t0 + 0.7 + (i / cols) * 0.2, 0, 0, slope);
       }
     }
-    outlines.push([P(-along / 2, 0, -half), P(-along / 2, rise, 0)], [P(-along / 2, rise, 0), P(-along / 2, 0, half)], [P(along / 2, 0, -half), P(along / 2, rise, 0)], [P(along / 2, rise, 0), P(along / 2, 0, half)], [P(-along / 2, rise, 0), P(along / 2, rise, 0)]);
+    // drawn from the wall corners, so the roof closes onto the walls
+    const e = span / 2, a = along / 2;
+    [-a, a].forEach(u => edge(outlines, P(u, 0, -e), P(u, rise, 0), P(u, 0, e), P(u, 0, -e)));
+    edge(outlines, P(-a, rise, 0), P(a, rise, 0));
+    [-e, e].forEach(w => edge(outlines, P(-a, 0, w), P(a, 0, w)));
   };
   // gable end infill, sheathed in stepped strips
   const gable = (cx, cz, span, y, rise, axis, t) => {
@@ -260,10 +272,9 @@
       y += 2.55;
       if (f < floors - 1) { for (let px = x0 + 0.3; px < x1; px += 0.55) part('glulam', 0.07, 0.22, d, px, y + 0.11, z, start + 0.4); y += 0.24; }
     }
-    [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].forEach(([px, pz], i, all) => {
-      const nx = all[(i + 1) % 4];
-      outlines.push([V(px, base, pz), V(px, y, pz)], [V(px, base, pz), V(nx[0], base, nx[1])], [V(px, y, pz), V(nx[0], y, nx[1])]);
-    });
+    frame3(outlines, x0, x1, base, y, z0, z1);
+    frame3(details, x0 - 0.14, x1 + 0.14, 0, base, z0 - 0.14, z1 + 0.14); // foundation
+    for (let f = 1; f < floors; f++) { const level = base + 0.3 + f * 2.55 + (f - 1) * 0.24; edge(details, V(x0, level, z0), V(x1, level, z0), V(x1, level, z1), V(x0, level, z1), V(x0, level, z0)); }
     const span = axis === 'x' ? d : w, along = axis === 'x' ? w : d;
     roof(x, z, along, span, y, rise, axis, 4.75 + t * 0.35, deck);
     ends.forEach(side => {
@@ -295,6 +306,13 @@
   }
   [[-6.9, 3.25, 1.2], [4.8, 3.35, 1.4], [6.8, 3.35, 1.4]].forEach(([x, z, w]) => part('dark', w, 0.46, 0.04, x, 0.27, z + 0.02, 2.4));
 
+  // the same chimney and porches in the wireframe
+  frame3(outlines, -2.95, -2.05, 6.79, 9.2, -1.65, -0.75);
+  [-3.4, -1.7].forEach(px => outlines.push([V(px, 0, 3.9), V(px, 3.75, 3.9)], [V(px, 3.9, 2.3), V(px, 3.9, 4.2)]));
+  edge(outlines, V(-3.4, 3.9, 4.2), V(-1.7, 3.9, 4.2));
+  [3.5, 5.0, 6.5, 8.0].forEach(px => outlines.push([V(px, 0, 5.35), V(px, 2.95, 5.35)]));
+  edge(outlines, V(3.45, 2.95, 5.35), V(8.1, 2.95, 5.35), V(8.1, 3.7, 3.35), V(3.45, 3.7, 3.35), V(3.45, 2.95, 5.35));
+
   // instanced meshes
   const unit = new THREE.BoxGeometry(1, 1, 1);
   const meshes = Object.entries(parts).map(([name, list]) => {
@@ -325,6 +343,7 @@
   const foot = outlines.filter(([a, b]) => Math.abs(a.y - b.y) < 0.01 && a.y < 1.2).map(([a, b]) => [V(a.x, 0.08, a.z), V(b.x, 0.08, b.z)]);
   const footprint = lines(foot, 0x4f8a15);
   const model = lines(outlines, 0x1c4f8f), modelCount = outlines.length * 2;
+  const detail = lines(details, 0x5f8fc4), detailCount = details.length * 2;
   const ghost = new THREE.Group();
   [[0, 3.9, -0.4, 7.2, 5.4, 5.4], [-5.9, 1.95, 0.6, 4.2, 2.8, 5.2], [5.7, 2.3, 0.2, 4, 2.8, 6.2], [1, 2.6, 3.4, 3, 2.9, 2.2]].forEach(([x, y, z, w, h, d]) => {
     const m = new THREE.Mesh(unit, new THREE.MeshBasicMaterial({ color: 0x78c24a, transparent: true, opacity: 0, depthWrite: false }));
@@ -382,6 +401,9 @@
     fade(sheet, paper); fade(footprint, paper);
     model.geometry.setDrawRange(0, Math.floor(modelCount * clamp((p - 0.75) / 0.9) / 2) * 2);
     fade(model, p > 0.75 ? clamp((5.2 - p) / 1.2) : 0);
+    // openings and floor levels follow the volumes
+    detail.geometry.setDrawRange(0, Math.floor(detailCount * clamp((p - 1.2) / 0.9) / 2) * 2);
+    fade(detail, p > 1.2 ? clamp((4.6 - p) / 1.0) : 0);
     ghost.children.forEach((m, i) => fade(m, clamp((p - 1.6 - i * 0.12) / 0.5) * clamp((4.2 - p) / 0.4) * 0.22));
     // 3: the components come out of the shop; 4: the truck brings them; they leave the ground as they are raised
     const made = clamp((p - 2.95) / 0.5) * clamp((5.4 - p) / 0.5);

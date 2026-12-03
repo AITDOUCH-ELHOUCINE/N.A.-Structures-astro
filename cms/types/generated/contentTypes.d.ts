@@ -615,6 +615,7 @@ export interface ApiProjectInquiryProjectInquiry
   };
   attributes: {
     assignedTo: Schema.Attribute.String;
+    attachments: Schema.Attribute.Text;
     budget: Schema.Attribute.String;
     company: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;

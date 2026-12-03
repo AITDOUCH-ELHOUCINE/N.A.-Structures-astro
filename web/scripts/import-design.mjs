@@ -126,9 +126,8 @@ function wireForm(section) {
   const before = section.template;
   section.template = section.template
     .replace(/<script>[\s\S]*?<\/script>/, '<script src="/scripts/inquiry.js"></script>')
-    .replace(/<input type="file"[^>]*>/, '')
-    .replace(/<p style="margin:20px[^>]*>\{\{t\d+\}\}<\/p>/, '<p class="kt-form-status" role="alert" hidden style="margin:20px 0 0;color:#a1260d"></p>')
-    .replace(/ style="margin-top:10px"/, '');
+    .replace(/(<input type="file"[^>]*?)>/, '$1 accept=".pdf,.jpg,.jpeg,.png,.dwg,.dxf,.zip">')
+    .replace(/<p style="margin:20px[^>]*>\{\{t\d+\}\}<\/p>/, '<p class="kt-form-status" role="alert" hidden style="margin:20px 0 0;color:#a1260d"></p>');
   if (section.template === before) throw new Error('the inquiry form changed: update wireForm');
   section.texts = section.texts.filter((t) => section.template.includes(`{{${t.key}}}`));
 }

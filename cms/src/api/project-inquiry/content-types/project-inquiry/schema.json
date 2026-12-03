@@ -24,6 +24,7 @@
     "description": { "type": "text" },
     "drawingsUrl": { "type": "string" },
     "budget": { "type": "string" },
+    "attachments": { "type": "text" },
     "submissionId": {
       "type": "string",
       "unique": true,

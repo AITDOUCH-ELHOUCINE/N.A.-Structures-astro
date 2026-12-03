@@ -2,6 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { handleInquiry, type Deps, type StoredInquiry } from "../src/server/inquiry/handler.ts";
+import { saveUploads, resolveLink, safeName } from "../src/server/inquiry/files.ts";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const good = {
   name: "Jane Architect", company: "Studio X", email: "jane@studiox.com", phone: "", role: "architect",
@@ -18,6 +22,7 @@ function setup(over: Partial<Deps> = {}) {
     fallback: async (r) => void fallback.push(r),
     lead: () => "lead@example.com",
     mail: async (m) => void mails.push(m),
+    saveFiles: async (_id, files) => files.map((f) => `${f.name}: link`),
     now: () => new Date("2026-11-19T12:00:00Z"),
     log: () => {},
     slaText: "",
@@ -128,4 +133,43 @@ test("unknown locale falls back to English", async () => {
   const { deps, mails } = setup();
   await run({ ...good, locale: "de" }, deps);
   assert.match(mails[1].subject, /We have your project/);
+});
+
+const pdf = { name: "plans.pdf", bytes: new TextEncoder().encode("%PDF-1.7 test") };
+const send = (files: { name: string; bytes: Uint8Array }[], deps: Deps) => handleInquiry({ fields: good, files, ip: "1.2.3.4" }, deps);
+
+test("attachments are saved and listed in the record and the lead email", async () => {
+  const { deps, stored, mails } = setup();
+  assert.equal((await send([pdf], deps)).status, 200);
+  assert.equal(stored[0].attachments, "plans.pdf: link");
+  assert.match(mails[0].text, /plans\.pdf: link/);
+});
+
+test("a file that is not what its name says, or of a type not allowed, is refused", async () => {
+  const { deps, stored } = setup();
+  const html = new TextEncoder().encode("<script>");
+  for (const file of [{ name: "plans.pdf", bytes: html }, { name: "page.html", bytes: html }, { name: "x.exe", bytes: pdf.bytes }])
+    assert.equal((await send([file], deps)).status, 422, file.name);
+  assert.equal((await send(Array(6).fill(pdf), deps)).status, 422);
+  assert.equal(stored.length, 0);
+});
+
+test("if the files cannot be saved the visitor is told to retry", async () => {
+  const { deps, stored } = setup({ saveFiles: async () => { throw new Error("disk full"); } });
+  assert.equal((await send([pdf], deps)).status, 503);
+  assert.equal(stored.length, 0);
+});
+
+test("a signed link gives back the file; a changed or expired one does not", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "inq-"));
+  const store = { dir, secret: "test-secret", siteUrl: "http://localhost", now: () => new Date("2026-11-19T12:00:00Z") };
+  const [line] = await saveUploads(store, "abc12345-def", [{ ...pdf, name: "../../etc/plans.pdf" }]);
+  const query = new URL(line.slice(line.indexOf("http"))).searchParams;
+  const path = resolveLink(store, query);
+  assert.equal(path, join(dir, "abc12345-def", "1-plans.pdf"));
+  assert.match(await readFile(path!, "utf8"), /^%PDF/);
+  assert.equal(resolveLink(store, new URLSearchParams({ ...Object.fromEntries(query), file: "2-other.pdf" })), null);
+  assert.equal(resolveLink({ ...store, now: () => new Date("2027-06-01") }, query), null);
+  assert.equal(safeName("..\\..\\.env"), "env");
+  await rm(dir, { recursive: true, force: true });
 });

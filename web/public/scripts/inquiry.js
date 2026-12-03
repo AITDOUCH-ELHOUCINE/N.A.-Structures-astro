@@ -42,6 +42,10 @@
     event.preventDefault();
     if (!valid(second)) return;
     status.hidden = true;
+    const files = [...(form.elements.files?.files ?? [])];
+    const size = files.reduce((n, f) => n + f.size, 0);
+    if (files.length > 5 || files.some((f) => f.size > 10 * 1024 * 1024) || size > 25 * 1024 * 1024)
+      return fail('Attach up to 5 files, 10 MB each and 25 MB in total. Use the link field for larger sets.');
     submit.disabled = true;
     const body = {
       name: value('name'), company: value('company'), email: value('email'), phone: value('phone'),
@@ -51,7 +55,15 @@
       source: (location.search || document.referrer).slice(0, 300),
     };
     try {
-      const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      let request = { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+      if (files.length) {
+        const data = new FormData();
+        for (const [key, text] of Object.entries(body)) data.append(key, text);
+        for (const file of files) data.append('files', file);
+        // The browser sets the multipart Content-Type itself.
+        request = { headers: { Accept: 'application/json' }, body: data };
+      }
+      const response = await fetch('/api/inquiry', { method: 'POST', ...request });
       const result = await response.json();
       if (!result.ok) return fail([result.error, ...Object.values(result.fieldErrors ?? {})].join(' '));
       form.hidden = true;

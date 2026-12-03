@@ -15,7 +15,7 @@ RUN npm prune --omit=dev --no-audit --no-fund
 
 FROM node:22-alpine
 WORKDIR /app/web
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321 INQUIRY_FALLBACK_PATH=/data/inquiries-fallback.jsonl
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321 INQUIRY_FALLBACK_PATH=/data/inquiries-fallback.jsonl INQUIRY_UPLOAD_DIR=/data/uploads
 COPY --from=build /app/web/package.json ./
 COPY --from=build /app/web/node_modules ./node_modules
 COPY --from=build /app/web/dist ./dist

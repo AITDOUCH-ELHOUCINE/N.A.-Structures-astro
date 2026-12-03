@@ -7,6 +7,7 @@
  * A lead is "accepted" if at least one durable channel took it.
  */
 import { inquirySchema, toEnum, ROLE_LABEL, TYPE_LABEL, STAGE_LABEL } from "./schema.ts";
+import { checkUploads, type Upload } from "./files.ts";
 import { ui } from "../../i18n/ui.ts";
 
 export type Deps = {
@@ -18,6 +19,8 @@ export type Deps = {
   fallback: (record: StoredInquiry) => Promise<void>;
   /** Inbox that receives new inquiries. */
   lead: () => string | null;
+  /** Stores the attachments; returns one line per file. Throws on failure. */
+  saveFiles: (submissionId: string, files: Upload[]) => Promise<string[]>;
   mail: (m: { to: string; replyTo?: string; subject: string; text: string }) => Promise<void>;
   now: () => Date;
   log: (level: "info" | "warn" | "error", msg: string, extra?: Record<string, unknown>) => void;
@@ -40,6 +43,8 @@ export type StoredInquiry = {
   description: string;
   drawingsUrl: string;
   budget: string;
+  /** One line per attached file. */
+  attachments: string;
   source: string;
   status: "new";
   assignedTo: string;
@@ -50,7 +55,7 @@ export type Result =
   | { status: 400 | 422; body: { ok: false; error: string; fieldErrors?: Record<string, string> } }
   | { status: 429 | 503; body: { ok: false; error: string } };
 
-export type Request = { fields: Record<string, unknown>; ip: string; botToken?: string };
+export type Request = { fields: Record<string, unknown>; ip: string; botToken?: string; files?: Upload[] };
 
 export async function handleInquiry(req: Request, d: Deps): Promise<Result> {
   const L = ui(req.fields.locale === "fr" ? "fr" : "en");
@@ -69,6 +74,9 @@ export async function handleInquiry(req: Request, d: Deps): Promise<Result> {
     return { status: 422, body: { ok: false, error: tr("Please check the highlighted fields."), fieldErrors } };
   }
   const input = parsed.data;
+  const files = req.files ?? [];
+  const rejected = checkUploads(files);
+  if (rejected) return { status: 422, body: { ok: false, error: rejected } };
 
   // 3. Rate limit (per IP and per email), then bot verification.
   if (!d.rateLimit(`ip:${req.ip}`) || !d.rateLimit(`email:${input.email.toLowerCase()}`))
@@ -78,9 +86,21 @@ export async function handleInquiry(req: Request, d: Deps): Promise<Result> {
 
   // 4. Persist.
   const lead = d.lead();
+  // Files first: an inquiry must never be confirmed while its drawings were lost.
+  let attachments: string[] = [];
+  if (files.length) {
+    try {
+      attachments = await d.saveFiles(input.submissionId, files);
+    } catch (e) {
+      d.log("error", "saving attachments failed", { submissionId: input.submissionId, err: String(e) });
+      return { status: 503, body: { ok: false, error: tr("We could not record your project right now. Please try again in a few minutes.") } };
+    }
+  }
+
   const { website: _honeypot, ...fields } = input;
   const record: StoredInquiry = {
     ...fields,
+    attachments: attachments.join("\n"),
     role: toEnum(input.role),
     projectType: toEnum(input.projectType),
     designStage: toEnum(input.designStage),
@@ -124,6 +144,7 @@ export async function handleInquiry(req: Request, d: Deps): Promise<Result> {
       `Structural delivery: ${input.deliveryDate || "-"}`,
       `Budget: ${input.budget || "-"}`,
       `Drawings: ${input.drawingsUrl || "-"}`,
+      attachments.length ? `Attached files:\n${attachments.join("\n")}` : "Attached files: -",
       "",
       input.description,
       "",
