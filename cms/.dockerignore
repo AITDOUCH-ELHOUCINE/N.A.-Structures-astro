@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+.strapi
+.tmp
+.env
+.env.*
+public/uploads/*
+backups
+exports

@@ -1,5 +1,7 @@
 name: deploy
 
+# Astro + Strapi (deploy/vps). Code only: the CMS database and media live in Docker volumes on the server
+# and are never overwritten by a deploy.
 on:
   push:
     branches: [main]
@@ -11,23 +13,23 @@ permissions:
 
 env:
   VPS_HOST: ${{ secrets.VPS_HOST }}
-  VPS_USER: ${{ secrets.VPS_USER }}
-  APP_DIR: /opt/na-structures-astro
+  APP_DIR: /opt/na-structures-full
   APP_PORT: "8099"
+  COMPOSE: docker compose --env-file ../app.env -f deploy/vps/docker-compose.yml
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build the image (validation, tests, build, budgets)
-        run: docker build --build-arg PUBLIC_SITE_URL=http://127.0.0.1:4321 -t na-structures-astro:ci .
-      - name: Smoke test
+      - name: Build the CMS image
+        run: docker build -t cms:ci cms
+      - name: Build the web image (unit tests run inside)
+        run: DOCKER_BUILDKIT=1 docker build -f deploy/vps/web.Dockerfile -t web:ci .
+      - name: Build the pages from the checked-in content and check links
         run: |
-          docker run -d --name smoke -p 127.0.0.1:4321:4321 na-structures-astro:ci
-          for path in /api/health / /start-a-project /projects; do
-            curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-all-errors -o /dev/null "http://127.0.0.1:4321$path"
-          done
+          docker run --rm -e CONTENT_SOURCE=local -e PUBLIC_SITE_URL=http://127.0.0.1 web:ci \
+            sh -c "npx astro build && node scripts/check-links.mjs"
 
   deploy:
     needs: check
@@ -40,6 +42,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Set up SSH
         env:
+          VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
           for v in VPS_HOST VPS_USER VPS_SSH_KEY; do
@@ -50,18 +53,15 @@ jobs:
           chmod 600 ~/.ssh/deploy
           printf '%s %s\n' "$VPS_HOST" "$(cat deploy/host_key.pub)" > ~/.ssh/known_hosts
           printf 'Host vps\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' "$VPS_HOST" "$VPS_USER" > ~/.ssh/config
-      - name: Make sure the port is free or already ours
-        run: |
-          ssh vps "if ss -Hltn 'sport = :$APP_PORT' | grep -q . && ! docker ps --format '{{.Names}} {{.Ports}}' | grep -q '^na-structures-astro .*:$APP_PORT->'; then echo 'Port $APP_PORT is used by another service'; exit 1; fi"
       - name: Upload
         run: |
+          ssh vps "test -f '$APP_DIR/app.env'" || { echo "::error::$APP_DIR/app.env is missing on the server"; exit 1; }
           tar czf - --exclude=.git --exclude=.github --exclude=node_modules . \
             | ssh vps "set -e; rm -rf '$APP_DIR/next'; mkdir -p '$APP_DIR/next'; tar xzf - -C '$APP_DIR/next'; rm -rf '$APP_DIR/app'; mv '$APP_DIR/next' '$APP_DIR/app'"
       - name: Build and restart only this project
-        env:
-          SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
         run: |
-          url="${SITE_URL:-http://$VPS_HOST:$APP_PORT}"
-          ssh vps "cd '$APP_DIR/app' && PUBLIC_SITE_URL='$url' APP_ENV_FILE='$APP_DIR/app.env' NA_PORT=$APP_PORT docker compose up -d --build --wait"
+          # One image at a time: the server is shared and has little free memory.
+          ssh vps "cd '$APP_DIR/app' && $COMPOSE build cms && $COMPOSE build web && $COMPOSE up -d --wait --wait-timeout 600 && $COMPOSE up -d --force-recreate --no-deps proxy"
       - name: Verify on the server
-        run: ssh vps "curl --fail --silent --show-error -o /dev/null http://127.0.0.1:$APP_PORT/api/health && curl --fail --silent --show-error -o /dev/null http://127.0.0.1:$APP_PORT/"
+        run: |
+          ssh vps "for p in / /start-a-project /projects /api/health; do curl --fail --silent --show-error --retry 20 --retry-delay 3 --retry-all-errors -o /dev/null http://127.0.0.1:$APP_PORT\$p || exit 1; done"

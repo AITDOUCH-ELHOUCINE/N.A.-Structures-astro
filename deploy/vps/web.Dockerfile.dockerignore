@@ -1,5 +1,6 @@
 **
 !web/**
+!deploy/vps/supervisor.mjs
 web/node_modules
 web/dist
 web/.astro
