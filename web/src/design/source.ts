@@ -18,6 +18,8 @@ export const templates = new Map(
 let cache: Promise<Site> | undefined;
 
 export function loadSite(): Promise<Site> {
+  // In `astro dev` read again on every request, so a published edit shows on refresh.
+  if (import.meta.env.DEV) return load();
   return (cache ??= load());
 }
 

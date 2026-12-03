@@ -1,5 +1,63 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface DesignLink extends Struct.ComponentSchema {
+  collectionName: 'components_design_links';
+  info: {
+    displayName: 'Link';
+    icon: 'link';
+  };
+  attributes: {
+    hint: Schema.Attribute.String;
+    href: Schema.Attribute.String;
+    key: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface DesignMedia extends Struct.ComponentSchema {
+  collectionName: 'components_design_media';
+  info: {
+    displayName: 'Media';
+    icon: 'picture';
+  };
+  attributes: {
+    file: Schema.Attribute.Media<'images' | 'videos' | 'files'>;
+    hint: Schema.Attribute.String;
+    key: Schema.Attribute.String & Schema.Attribute.Required;
+    path: Schema.Attribute.String;
+  };
+}
+
+export interface DesignSection extends Struct.ComponentSchema {
+  collectionName: 'components_design_sections';
+  info: {
+    description: 'One block of a page. Edit texts, media and links; template ties it to the markup in the web repository.';
+    displayName: 'Section';
+    icon: 'layout';
+  };
+  attributes: {
+    links: Schema.Attribute.Component<'design.link', true>;
+    media: Schema.Attribute.Component<'design.media', true>;
+    name: Schema.Attribute.String;
+    raw: Schema.Attribute.Text;
+    shared: Schema.Attribute.String;
+    template: Schema.Attribute.String;
+    texts: Schema.Attribute.Component<'design.text', true>;
+  };
+}
+
+export interface DesignText extends Struct.ComponentSchema {
+  collectionName: 'components_design_texts';
+  info: {
+    displayName: 'Text';
+    icon: 'pencil';
+  };
+  attributes: {
+    hint: Schema.Attribute.String;
+    key: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.Text;
+  };
+}
+
 export interface SectionsCards extends Struct.ComponentSchema {
   collectionName: 'components_sections_cardss';
   info: {
@@ -198,6 +256,10 @@ export interface SharedStep extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'design.link': DesignLink;
+      'design.media': DesignMedia;
+      'design.section': DesignSection;
+      'design.text': DesignText;
       'sections.cards': SectionsCards;
       'sections.cta': SectionsCta;
       'sections.faq': SectionsFaq;

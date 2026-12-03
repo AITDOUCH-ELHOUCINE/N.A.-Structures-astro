@@ -67,3 +67,13 @@ English is at `/`, French at `/fr/...` with the same slugs. French is **built on
 - Gate: once `approved.fr` is true, `npm run validate` (part of every build) fails on any missing page, flagged file, unresolved marker, string left identical to English (4+ words), or section structure that differs from English.
 - Interface strings (navigation, form messages, confirmation email) are in `web/src/i18n/ui.ts`. The French there is a draft and must be reviewed with the page copy.
 - Known limit: the French home page uses the generic page layout, because the English home has its copy hard-coded in `src/pages/index.astro`. Matching the bespoke layout means moving that copy into content first.
+
+## Redesign: how pages are built
+
+- `web/src/design/templates/` holds the markup, `web/src/design/content/` the editable texts, media and links.
+- `web/src/pages/[...slug].astro` renders every page from those two.
+- With `CONTENT_SOURCE=strapi` (in `web/.env`) the content comes from Strapi: types **Site page** and **Shared block**.
+- First run: `npm run seed:site --prefix cms` (CMS stopped), then `npm run develop --prefix cms` and `npm run dev --prefix web`.
+- `npm run import:design --prefix web -- <design folder>` regenerates templates and content from a static design. It overwrites `src/design` and `public/assets`.
+- Editors can change texts, images, videos and links. Adding or removing cards inside a section needs a code change.
+- The inquiry form in the new design is not connected to `/api/inquiry` yet.

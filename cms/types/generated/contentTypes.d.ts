@@ -688,6 +688,38 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiSiteBlockSiteBlock extends Struct.CollectionTypeSchema {
+  collectionName: 'site_blocks';
+  info: {
+    description: 'Blocks used on several pages (footer)';
+    displayName: 'Shared block';
+    pluralName: 'site-blocks';
+    singularName: 'site-block';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    block: Schema.Attribute.Component<'design.section', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    key: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::site-block.site-block'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiSiteFactSiteFact extends Struct.SingleTypeSchema {
   collectionName: 'site_facts';
   info: {
@@ -711,6 +743,43 @@ export interface ApiSiteFactSiteFact extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSitePageSitePage extends Struct.CollectionTypeSchema {
+  collectionName: 'site_pages';
+  info: {
+    description: 'Pages of the website';
+    displayName: 'Site page';
+    pluralName: 'site-pages';
+    singularName: 'site-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    after: Schema.Attribute.Component<'design.section', true>;
+    before: Schema.Attribute.Component<'design.section', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::site-page.site-page'
+    > &
+      Schema.Attribute.Private;
+    path: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.Component<'design.section', true>;
+    shell: Schema.Attribute.JSON;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1257,7 +1326,9 @@ declare module '@strapi/strapi' {
       'api::person.person': ApiPersonPerson;
       'api::project-inquiry.project-inquiry': ApiProjectInquiryProjectInquiry;
       'api::project.project': ApiProjectProject;
+      'api::site-block.site-block': ApiSiteBlockSiteBlock;
       'api::site-fact.site-fact': ApiSiteFactSiteFact;
+      'api::site-page.site-page': ApiSitePageSitePage;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
