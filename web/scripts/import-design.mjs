@@ -113,14 +113,28 @@ function textOf(node) {
   return (node.childNodes ?? []).map(textOf).join(' ');
 }
 
-rmSync(out, { recursive: true, force: true });
+// Only the generated folders: render.ts and friends live in src/design too.
+for (const folder of ['templates', 'content']) rmSync(join(out, folder), { recursive: true, force: true });
 mkdirSync(join(out, 'templates'), { recursive: true });
 mkdirSync(join(out, 'content'), { recursive: true });
 
 const templates = new Map(); // hash -> name
 const shared = new Map(); // key -> section
 
+/** The static design only pretends to send its form: wire it to the real gateway. */
+function wireForm(section) {
+  const before = section.template;
+  section.template = section.template
+    .replace(/<script>[\s\S]*?<\/script>/, '<script src="/scripts/inquiry.js"></script>')
+    .replace(/<input type="file"[^>]*>/, '')
+    .replace(/<p style="margin:20px[^>]*>\{\{t\d+\}\}<\/p>/, '<p class="kt-form-status" role="alert" hidden style="margin:20px 0 0;color:#a1260d"></p>')
+    .replace(/ style="margin-top:10px"/, '');
+  if (section.template === before) throw new Error('the inquiry form changed: update wireForm');
+  section.texts = section.texts.filter((t) => section.template.includes(`{{${t.key}}}`));
+}
+
 function register(section) {
+  if (section.cls === 'kt-form') wireForm(section);
   const hash = createHash('sha1').update(section.template).digest('hex').slice(0, 8);
   if (!templates.has(hash)) {
     const name = `${section.cls}-${hash}`;

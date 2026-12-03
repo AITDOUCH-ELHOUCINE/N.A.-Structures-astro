@@ -15,7 +15,7 @@ const url = (process.env.STRAPI_URL ?? 'http://localhost:1337').replace(/\/$/, '
 const token = process.env.STRAPI_EXPORT_TOKEN;
 if (!token) { console.error('STRAPI_EXPORT_TOKEN is not set'); process.exit(1); }
 
-const cols = ['receivedAt', 'status', 'assignedTo', 'role', 'region', 'name', 'firm', 'email', 'scale', 'timeline', 'projectType', 'drawingsUrl', 'source', 'submissionId'];
+const cols = ['receivedAt', 'status', 'assignedTo', 'name', 'company', 'email', 'phone', 'role', 'location', 'projectType', 'projectSize', 'designStage', 'deliveryDate', 'budget', 'drawingsUrl', 'description', 'source', 'submissionId'];
 const rows = [];
 for (let page = 1; ; page++) {
   const res = await fetch(`${url}/api/project-inquiries?pagination[page]=${page}&pagination[pageSize]=100&sort=receivedAt:asc`, { headers: { Authorization: `Bearer ${token}` } });

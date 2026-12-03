@@ -4,11 +4,11 @@ import assert from "node:assert/strict";
 import { handleInquiry, type Deps, type StoredInquiry } from "../src/server/inquiry/handler.ts";
 
 const good = {
-  role: "architect", region: "mountain-west", scale: "8,000 sq ft", timeline: "Spring 2027",
-  projectType: "New residence with a cantilevered steel frame", name: "Jane Architect",
-  firm: "Studio X", email: "jane@studiox.com", drawingsUrl: "", submissionId: "abc12345-def", source: "", website: "",
+  name: "Jane Architect", company: "Studio X", email: "jane@studiox.com", phone: "", role: "architect",
+  location: "Denver, Colorado, USA", projectType: "new-residence", projectSize: "8,000 sq ft",
+  designStage: "design-development", deliveryDate: "Spring 2027", description: "Cantilevered steel frame",
+  drawingsUrl: "", budget: "", submissionId: "abc12345-def", source: "", website: "",
 };
-
 function setup(over: Partial<Deps> = {}) {
   const stored: StoredInquiry[] = [], fallback: StoredInquiry[] = [], mails: { to: string; subject: string; text: string }[] = [];
   const deps: Deps = {
@@ -16,7 +16,7 @@ function setup(over: Partial<Deps> = {}) {
     rateLimit: () => true,
     store: async (r) => (stored.push(r), "created"),
     fallback: async (r) => void fallback.push(r),
-    leadFor: (region) => (region === "mountain-west" ? "mw@example.com" : "default@example.com"),
+    lead: () => "lead@example.com",
     mail: async (m) => void mails.push(m),
     now: () => new Date("2026-11-19T12:00:00Z"),
     log: () => {},
@@ -27,14 +27,16 @@ function setup(over: Partial<Deps> = {}) {
 }
 const run = (fields: Record<string, unknown>, deps: Deps) => handleInquiry({ fields, ip: "1.2.3.4" }, deps);
 
-test("valid inquiry is stored with Strapi enums, routed to the regional lead, and acknowledged", async () => {
+test("valid inquiry is stored with Strapi enums, sent to the lead inbox, and acknowledged", async () => {
   const { deps, stored, mails } = setup();
   const r = await run(good, deps);
   assert.equal(r.status, 200);
   assert.equal(stored[0].role, "architect");
-  assert.equal(stored[0].region, "mountain_west");
-  assert.equal(stored[0].assignedTo, "mw@example.com");
-  assert.deepEqual(mails.map((m) => m.to), ["mw@example.com", "jane@studiox.com"]);
+  assert.equal(stored[0].designStage, "design_development");
+  assert.equal(stored[0].projectType, "new_residence");
+  assert.equal(stored[0].assignedTo, "lead@example.com");
+  assert.ok(!("website" in stored[0]));
+  assert.deepEqual(mails.map((m) => m.to), ["lead@example.com", "jane@studiox.com"]);
   assert.ok(!mails[1].text.includes("[X business days]"));
 });
 
@@ -47,9 +49,9 @@ test("honeypot returns success but stores and sends nothing", async () => {
 
 test("invalid input returns 422 with field errors", async () => {
   const { deps, stored } = setup();
-  const r = await run({ ...good, email: "nope", role: "wizard", scale: "" }, deps);
+  const r = await run({ ...good, email: "nope", role: "wizard", location: "" }, deps);
   assert.equal(r.status, 422);
-  if (r.status === 422) assert.deepEqual(Object.keys(r.body.fieldErrors!).sort(), ["email", "role", "scale"]);
+  if (r.status === 422) assert.deepEqual(Object.keys(r.body.fieldErrors!).sort(), ["email", "location", "role"]);
   assert.equal(stored.length, 0);
 });
 
@@ -75,7 +77,7 @@ test("Strapi down: falls back to durable store, still emails the lead, still suc
   const { deps, fallback, mails } = setup({ store: async () => { throw new Error("down"); } });
   assert.equal((await run(good, deps)).status, 200);
   assert.equal(fallback.length, 1);
-  assert.equal(mails[0].to, "mw@example.com");
+  assert.equal(mails[0].to, "lead@example.com");
 });
 
 test("Strapi down and fallback down: lead email alone keeps the lead (success)", async () => {
@@ -104,12 +106,11 @@ test("SLA text appears only when configured", async () => {
   assert.match(mails[1].text, /within 2 business days/);
 });
 
-test("'other' region falls back to the default inbox", async () => {
-  const { deps, mails } = setup();
-  await run({ ...good, region: "other" }, deps);
-  assert.equal(mails[0].to, "default@example.com");
+test("a drawings link must be a web address", async () => {
+  const { deps, stored } = setup();
+  assert.equal((await run({ ...good, drawingsUrl: "javascript:alert(1)" }, deps)).status, 422);
+  assert.equal(stored.length, 0);
 });
-
 test("French locale: validation messages and acknowledgement email are French", async () => {
   const { deps, mails } = setup();
   const bad = await run({ ...good, locale: "fr", email: "nope" }, deps);

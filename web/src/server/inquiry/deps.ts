@@ -86,17 +86,15 @@ async function mail(m: Parameters<Deps["mail"]>[0]) {
   if (!res.ok) throw new Error(`Postmark ${res.status}`);
 }
 
-/** LEAD_EMAIL_AMERICAN_EAST, LEAD_EMAIL_MOUNTAIN_WEST, LEAD_EMAIL_SOUTHWEST_WEST, then LEAD_EMAIL_DEFAULT. */
-const leadFor: Deps["leadFor"] = (region) =>
-  env(`LEAD_EMAIL_${region.toUpperCase().replace(/-/g, "_")}`) ?? env("LEAD_EMAIL_DEFAULT") ?? null;
-
+/** The location is free text, so every inquiry goes to one inbox, which forwards to the regional lead. */
+const lead: Deps["lead"] = () => env("LEAD_EMAIL_DEFAULT") ?? null;
 export function productionDeps(): Deps {
   return {
     verifyBot: verifyTurnstile,
     rateLimit: limiter,
     store: storeInStrapi,
     fallback: fileFallback,
-    leadFor,
+    lead,
     mail,
     now: () => new Date(),
     log,

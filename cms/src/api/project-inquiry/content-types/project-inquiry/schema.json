@@ -11,49 +11,19 @@
     "draftAndPublish": false
   },
   "attributes": {
-    "role": {
-      "type": "enumeration",
-      "enum": [
-        "architect",
-        "general_contractor",
-        "owners_representative",
-        "other"
-      ],
-      "required": true
-    },
-    "region": {
-      "type": "enumeration",
-      "enum": [
-        "american_east",
-        "mountain_west",
-        "southwest_west",
-        "other"
-      ],
-      "required": true
-    },
-    "scale": {
-      "type": "string"
-    },
-    "timeline": {
-      "type": "string"
-    },
-    "projectType": {
-      "type": "text"
-    },
-    "name": {
-      "type": "string",
-      "required": true
-    },
-    "firm": {
-      "type": "string"
-    },
-    "email": {
-      "type": "email",
-      "required": true
-    },
-    "drawingsUrl": {
-      "type": "string"
-    },
+    "name": { "type": "string", "required": true },
+    "company": { "type": "string" },
+    "email": { "type": "email", "required": true },
+    "phone": { "type": "string" },
+    "role": { "type": "enumeration", "enum": ["architect", "general_contractor", "owners_representative", "engineer", "owner", "other"], "required": true },
+    "location": { "type": "string", "required": true },
+    "projectType": { "type": "enumeration", "enum": ["new_residence", "addition_renovation", "other"], "required": true },
+    "projectSize": { "type": "string" },
+    "designStage": { "type": "enumeration", "enum": ["concept", "design_development", "construction_documents", "estimating", "other"], "required": true },
+    "deliveryDate": { "type": "string" },
+    "description": { "type": "text" },
+    "drawingsUrl": { "type": "string" },
+    "budget": { "type": "string" },
     "submissionId": {
       "type": "string",
       "unique": true,

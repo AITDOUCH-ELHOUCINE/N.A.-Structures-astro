@@ -13,6 +13,8 @@ const require = createRequire(import.meta.url);
 const { createStrapi, compileStrapi } = require('@strapi/strapi');
 
 const force = process.argv.includes('--force');
+// --only=/start-a-project limits the run to one page, leaving edits elsewhere alone.
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).replace(/^.*(?=\/)/, '');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const web = join(root, '../web');
 const read = (file) => JSON.parse(readFileSync(join(web, 'src/design', file), 'utf8'));
@@ -71,6 +73,7 @@ const count = {};
 try {
   for (const file of readdirSync(join(web, 'src/design/content'))) {
     const page = read(`content/${file}`);
+    if (only && page.path !== only) continue;
     const { path, title, description, before, sections, after, ...shell } = page;
     const data = { path, title, description, shell };
     for (const [field, blocks] of Object.entries({ before, sections, after })) {
@@ -81,7 +84,7 @@ try {
     count[result] = (count[result] ?? 0) + 1;
     console.log(`${result} ${path}`);
   }
-  for (const [key, b] of Object.entries(read('shared.json'))) {
+  for (const [key, b] of only ? [] : Object.entries(read('shared.json'))) {
     await save('api::site-block.site-block', { key }, { key, block: await block(b) });
   }
   console.log(`Pages: ${JSON.stringify(count)}; media files: ${[...uploaded.values()].filter(Boolean).length}`);

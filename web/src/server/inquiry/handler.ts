@@ -3,10 +3,10 @@
  * tested without Strapi, email or the network (see scripts/test-inquiry.ts).
  *
  * Order: bot checks -> validate -> rate limit -> persist (Strapi, else durable
- * fallback) -> notify the regional lead -> acknowledge the submitter.
+ * fallback) -> notify the lead inbox -> acknowledge the submitter.
  * A lead is "accepted" if at least one durable channel took it.
  */
-import { inquirySchema, toEnum, ROLE_LABEL, REGION_LABEL, type InquiryInput } from "./schema.ts";
+import { inquirySchema, toEnum, ROLE_LABEL, TYPE_LABEL, STAGE_LABEL } from "./schema.ts";
 import { ui } from "../../i18n/ui.ts";
 
 export type Deps = {
@@ -16,8 +16,8 @@ export type Deps = {
   /** Throws on failure. Resolves "duplicate" when submissionId already exists. */
   store: (record: StoredInquiry) => Promise<"created" | "duplicate">;
   fallback: (record: StoredInquiry) => Promise<void>;
-  /** Lead address for a region, or the default inbox. */
-  leadFor: (region: InquiryInput["region"]) => string | null;
+  /** Inbox that receives new inquiries. */
+  lead: () => string | null;
   mail: (m: { to: string; replyTo?: string; subject: string; text: string }) => Promise<void>;
   now: () => Date;
   log: (level: "info" | "warn" | "error", msg: string, extra?: Record<string, unknown>) => void;
@@ -27,21 +27,24 @@ export type Deps = {
 
 export type StoredInquiry = {
   submissionId: string;
-  role: string;
-  region: string;
-  scale: string;
-  timeline: string;
-  projectType: string;
   name: string;
-  firm: string;
+  company: string;
   email: string;
+  phone: string;
+  role: string;
+  location: string;
+  projectType: string;
+  projectSize: string;
+  designStage: string;
+  deliveryDate: string;
+  description: string;
   drawingsUrl: string;
+  budget: string;
   source: string;
   status: "new";
   assignedTo: string;
   receivedAt: string;
 };
-
 export type Result =
   | { status: 200; body: { ok: true } }
   | { status: 400 | 422; body: { ok: false; error: string; fieldErrors?: Record<string, string> } }
@@ -74,24 +77,17 @@ export async function handleInquiry(req: Request, d: Deps): Promise<Result> {
     return { status: 400, body: { ok: false, error: tr("We could not verify that you are human. Please reload and try again.") } };
 
   // 4. Persist.
-  const lead = d.leadFor(input.region);
+  const lead = d.lead();
+  const { website: _honeypot, ...fields } = input;
   const record: StoredInquiry = {
-    submissionId: input.submissionId,
+    ...fields,
     role: toEnum(input.role),
-    region: toEnum(input.region),
-    scale: input.scale,
-    timeline: input.timeline,
-    projectType: input.projectType,
-    name: input.name,
-    firm: input.firm,
-    email: input.email,
-    drawingsUrl: input.drawingsUrl,
-    source: input.source,
+    projectType: toEnum(input.projectType),
+    designStage: toEnum(input.designStage),
     status: "new",
     assignedTo: lead ?? "",
     receivedAt: d.now().toISOString(),
   };
-
   let durable = false;
   try {
     const r = await d.store(record);
@@ -110,27 +106,32 @@ export async function handleInquiry(req: Request, d: Deps): Promise<Result> {
     }
   }
 
-  // 5. Notify the regional lead (also a durable channel).
+  // 5. Notify the lead inbox (also a durable channel).
   if (lead) {
     const text = [
       `New project inquiry (${record.submissionId})`,
       "",
-      `Role: ${ROLE_LABEL[input.role]}`,
-      `Region: ${REGION_LABEL[input.region]}`,
-      `Scale: ${input.scale}`,
-      `Timeline: ${input.timeline}`,
-      `Project: ${input.projectType}`,
-      "",
       `Name: ${input.name}`,
-      `Firm: ${input.firm || "-"}`,
+      `Company: ${input.company}`,
       `Email: ${input.email}`,
-      `Drawings: ${input.drawingsUrl || "-"}`,
-      input.source ? `Source: ${input.source}` : "",
+      `Phone: ${input.phone || "-"}`,
+      `Role: ${ROLE_LABEL[input.role]}`,
       "",
+      `Location: ${input.location}`,
+      `Project type: ${TYPE_LABEL[input.projectType]}`,
+      `Size: ${input.projectSize || "-"}`,
+      `Design stage: ${STAGE_LABEL[input.designStage]}`,
+      `Structural delivery: ${input.deliveryDate || "-"}`,
+      `Budget: ${input.budget || "-"}`,
+      `Drawings: ${input.drawingsUrl || "-"}`,
+      "",
+      input.description,
+      "",
+      input.source ? `Source: ${input.source}` : "",
       `Received ${record.receivedAt}`,
-    ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
+    ].join("\n");
     try {
-      await d.mail({ to: lead, replyTo: input.email, subject: `Project inquiry: ${input.name} (${ROLE_LABEL[input.role]}, ${REGION_LABEL[input.region]})`, text });
+      await d.mail({ to: lead, replyTo: input.email, subject: `Project inquiry: ${input.name} (${ROLE_LABEL[input.role]}, ${input.location})`, text });
       durable = true;
     } catch (e) {
       d.log("error", "lead email failed", { submissionId: record.submissionId, err: String(e) });

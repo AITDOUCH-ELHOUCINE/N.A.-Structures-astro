@@ -282,7 +282,7 @@
   },
   {
    "name": "kt-form",
-   "template": "kt-form-213deb26",
+   "template": "kt-form-50672249",
    "texts": [
     {
      "key": "t0",
@@ -528,11 +528,6 @@
      "key": "t48",
      "hint": "button: Submit Project Inquiry",
      "value": "Submit Project Inquiry"
-    },
-    {
-     "key": "t49",
-     "hint": "p: Demonstration form: nothing is sent or stored.",
-     "value": "Demonstration form: nothing is sent or stored."
     },
     {
      "key": "t50",

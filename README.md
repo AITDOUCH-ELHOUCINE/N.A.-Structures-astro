@@ -76,4 +76,4 @@ English is at `/`, French at `/fr/...` with the same slugs. French is **built on
 - First run: `npm run seed:site --prefix cms` (CMS stopped), then `npm run develop --prefix cms` and `npm run dev --prefix web`.
 - `npm run import:design --prefix web -- <design folder>` regenerates templates and content from a static design. It overwrites `src/design` and `public/assets`.
 - Editors can change texts, images, videos and links. Adding or removing cards inside a section needs a code change.
-- The inquiry form in the new design is not connected to `/api/inquiry` yet.
+- The inquiry form posts to `/api/inquiry` (`web/public/scripts/inquiry.js`). Inquiries are saved in Strapi when `STRAPI_API_TOKEN` is set in `web/.env` (custom token: project-inquiry create only), otherwise in `.data/inquiries-fallback.jsonl`. Email needs `LEAD_EMAIL_DEFAULT`, `POSTMARK_TOKEN` and `MAIL_FROM`. No file uploads: visitors paste a link. Leave `TURNSTILE_SECRET` empty until the widget is added to the form.

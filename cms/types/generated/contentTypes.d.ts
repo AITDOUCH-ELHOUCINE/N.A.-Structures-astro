@@ -615,31 +615,52 @@ export interface ApiProjectInquiryProjectInquiry
   };
   attributes: {
     assignedTo: Schema.Attribute.String;
+    budget: Schema.Attribute.String;
+    company: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    deliveryDate: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    designStage: Schema.Attribute.Enumeration<
+      [
+        'concept',
+        'design_development',
+        'construction_documents',
+        'estimating',
+        'other',
+      ]
+    > &
+      Schema.Attribute.Required;
     drawingsUrl: Schema.Attribute.String;
     email: Schema.Attribute.Email & Schema.Attribute.Required;
-    firm: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::project-inquiry.project-inquiry'
     > &
       Schema.Attribute.Private;
+    location: Schema.Attribute.String & Schema.Attribute.Required;
     name: Schema.Attribute.String & Schema.Attribute.Required;
-    projectType: Schema.Attribute.Text;
+    phone: Schema.Attribute.String;
+    projectSize: Schema.Attribute.String;
+    projectType: Schema.Attribute.Enumeration<
+      ['new_residence', 'addition_renovation', 'other']
+    > &
+      Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
     receivedAt: Schema.Attribute.DateTime;
-    region: Schema.Attribute.Enumeration<
-      ['american_east', 'mountain_west', 'southwest_west', 'other']
-    > &
-      Schema.Attribute.Required;
     role: Schema.Attribute.Enumeration<
-      ['architect', 'general_contractor', 'owners_representative', 'other']
+      [
+        'architect',
+        'general_contractor',
+        'owners_representative',
+        'engineer',
+        'owner',
+        'other',
+      ]
     > &
       Schema.Attribute.Required;
-    scale: Schema.Attribute.String;
     source: Schema.Attribute.String;
     status: Schema.Attribute.Enumeration<
       ['new', 'reviewed', 'replied', 'won', 'lost']
@@ -648,7 +669,6 @@ export interface ApiProjectInquiryProjectInquiry
     submissionId: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
-    timeline: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
